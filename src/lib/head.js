@@ -4,7 +4,7 @@ import { esc } from "./site.js";
 // Builds the <head> exactly in the baseline site's order/format:
 // charset, viewport, robots, title, description, canonical, OG, Twitter,
 // icons, manifest, /css/style.css, JSON-LD blocks, (project pages: fonts + project.css).
-export function buildHead({ title, desc, path, ogImage, robots, lds = [], projectFonts = false }) {
+export function buildHead({ title, desc, path, ogImage, robots, lds = [], projectFonts = false, preloadImage = "" }) {
   const robotsMeta = robots || "index, follow, max-image-preview:large, max-snippet:-1";
   const ldHtml = lds
     .map((ld) => `<script type="application/ld+json">${JSON.stringify(ld)}</script>`)
@@ -28,6 +28,7 @@ export function buildHead({ title, desc, path, ogImage, robots, lds = [], projec
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+${preloadImage ? `<link rel="preload" as="image" href="${esc(preloadImage)}" fetchpriority="high">` : ""}
 <link rel="stylesheet" href="/css/style.css">
 ${ldHtml}${fonts}`;
 }

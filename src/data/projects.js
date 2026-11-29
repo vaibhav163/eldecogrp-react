@@ -477,7 +477,7 @@ export const PROJECTS = [
     "/assets/images/projects/eldeco-whispers-of-wonder/gallery-5.webp",
     "/assets/images/projects/eldeco-whispers-of-wonder/gallery-6.webp"
    ],
-   "extra": "/assets/images/projects/eldeco-whispers-of-wonder/masterplan.png"
+   "extra": "/assets/images/projects/eldeco-whispers-of-wonder/masterplan.webp"
   },
   "faqs": [
    {
@@ -565,7 +565,7 @@ export const PROJECTS = [
     "/assets/images/projects/eldeco-ballads-of-bliss/gallery-3.webp",
     "/assets/images/projects/eldeco-ballads-of-bliss/gallery-4.webp"
    ],
-   "extra": "/assets/images/projects/eldeco-ballads-of-bliss/masterplan.png"
+   "extra": "/assets/images/projects/eldeco-ballads-of-bliss/masterplan.webp"
   },
   "faqs": [
    {

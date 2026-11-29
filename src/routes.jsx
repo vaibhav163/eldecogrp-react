@@ -43,6 +43,7 @@ export function getRoute(rawPath) {
       head: {
         title: CONTENT.home.title, desc: CONTENT.home.desc, path: "/",
         ogImage: CONTENT.home.ogImage,
+        preloadImage: "/assets/images/projects/eldeco-live-by-the-greens/hero.webp",
         lds: [CONTENT.home.graph, faqLd(CONTENT.home.faqs)],
       },
       element: <HomePage />,

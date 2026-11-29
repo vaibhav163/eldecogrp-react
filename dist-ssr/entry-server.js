@@ -479,7 +479,7 @@ const PROJECTS = [
         "/assets/images/projects/eldeco-whispers-of-wonder/gallery-5.webp",
         "/assets/images/projects/eldeco-whispers-of-wonder/gallery-6.webp"
       ],
-      "extra": "/assets/images/projects/eldeco-whispers-of-wonder/masterplan.png"
+      "extra": "/assets/images/projects/eldeco-whispers-of-wonder/masterplan.webp"
     },
     "faqs": [
       {
@@ -567,7 +567,7 @@ const PROJECTS = [
         "/assets/images/projects/eldeco-ballads-of-bliss/gallery-3.webp",
         "/assets/images/projects/eldeco-ballads-of-bliss/gallery-4.webp"
       ],
-      "extra": "/assets/images/projects/eldeco-ballads-of-bliss/masterplan.png"
+      "extra": "/assets/images/projects/eldeco-ballads-of-bliss/masterplan.webp"
     },
     "faqs": [
       {
@@ -2877,6 +2877,7 @@ function getRoute(rawPath) {
         desc: CONTENT.home.desc,
         path: "/",
         ogImage: CONTENT.home.ogImage,
+        preloadImage: "/assets/images/projects/eldeco-live-by-the-greens/hero.webp",
         lds: [CONTENT.home.graph, faqLd(CONTENT.home.faqs)]
       },
       element: /* @__PURE__ */ jsx(HomePage, {})
@@ -2978,7 +2979,7 @@ function allRoutes() {
 function App({ path }) {
   return getRoute(path).element;
 }
-function buildHead({ title, desc, path, ogImage, robots, lds = [], projectFonts = false }) {
+function buildHead({ title, desc, path, ogImage, robots, lds = [], projectFonts = false, preloadImage = "" }) {
   const robotsMeta = robots || "index, follow, max-image-preview:large, max-snippet:-1";
   const ldHtml = lds.map((ld) => `<script type="application/ld+json">${JSON.stringify(ld)}<\/script>`).join("");
   const fonts = projectFonts ? '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/project.css">' : "";
@@ -2995,6 +2996,7 @@ function buildHead({ title, desc, path, ogImage, robots, lds = [], projectFonts 
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+${preloadImage ? `<link rel="preload" as="image" href="${esc(preloadImage)}" fetchpriority="high">` : ""}
 <link rel="stylesheet" href="/css/style.css">
 ${ldHtml}${fonts}`;
 }
