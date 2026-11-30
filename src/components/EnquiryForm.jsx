@@ -5,10 +5,11 @@ import { enquiryWhatsAppUrl, sendEnquiryEmail, showToast, trackConversion } from
 // Enquiry form — submits through EmailJS so the lead arrives by email.
 // If the email send fails, it falls back to opening WhatsApp with the same
 // details (the site's original behaviour), so no enquiry is ever lost.
-export default function EnquiryForm({ project = "", variant = "standard" }) {
+export default function EnquiryForm({ project = "", variant = "standard", onSuccess = null }) {
   const formRef = useRef(null);
   const [sending, setSending] = useState(false);
   const proj = variant === "proj";
+  const popup = variant === "popup";
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -23,12 +24,14 @@ export default function EnquiryForm({ project = "", variant = "standard" }) {
       interest: (fd.get("interest") || "").toString(),
       message: (fd.get("message") || "").toString(),
     };
+    if (fd.get("consent")) d.message = (d.message ? d.message + " " : "") + "Consent: Yes — call/SMS/email/WhatsApp.";
     setSending(true);
     const ok = await sendEnquiryEmail(projectName, d);
     if (ok) {
       trackConversion("generate_lead", { project: projectName });
       showToast("Thank you! Your enquiry has been sent — our team will contact you shortly.");
       form.reset();
+      if (onSuccess) onSuccess();
     } else {
       trackConversion("generate_lead", { project: projectName });
       showToast("Couldn't send online — opening WhatsApp…");
@@ -81,6 +84,56 @@ export default function EnquiryForm({ project = "", variant = "standard" }) {
           </button>
           <p className="form-note">Submitting sends your enquiry to us instantly. No spam, ever.</p>
         </div>
+      </form>
+    );
+  }
+
+  if (popup) {
+    return (
+      <form ref={formRef} className="enquiry-form leadpop-form" data-project={project} onSubmit={onSubmit}>
+        <label>
+          Interested in
+          <select name="interest" defaultValue="">
+            <option value="">Select configuration</option>
+            <option>2 BHK</option>
+            <option>3 BHK</option>
+            <option>4 BHK</option>
+            <option>Penthouse / Duplex</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <div className="leadpop-grid">
+          <label>
+            Your Name
+            <input type="text" name="name" required placeholder="Your name" autoComplete="name" />
+          </label>
+          <label>
+            Your Mobile Number
+            <span className="leadpop-phone">
+              <span className="leadpop-cc">+91</span>
+              <input type="tel" name="phone" required pattern="[0-9+ -]{10,15}" placeholder="10-digit mobile number" autoComplete="tel" />
+            </span>
+          </label>
+          <label>
+            Your Email Address
+            <input type="email" name="email" placeholder="you@example.com" autoComplete="email" />
+          </label>
+          <label>
+            Message
+            <input type="text" name="message" placeholder="I am interested in…" />
+          </label>
+        </div>
+        <label className="leadpop-consent">
+          <input type="checkbox" name="consent" defaultChecked required />
+          <span>
+            I authorize company representatives to Call, SMS, Email or WhatsApp me about its products and offers.
+            This consent overrides any registration for DNC/NDNC.
+          </span>
+        </label>
+        <button type="submit" className="leadpop-submit" disabled={sending}>
+          {sending ? "Sending…" : "Submit"}
+        </button>
+        <p className="form-note">Submitting sends your enquiry to us instantly. No spam, ever.</p>
       </form>
     );
   }

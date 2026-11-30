@@ -2053,10 +2053,11 @@ async function sendEnquiryEmail(project, d) {
     return false;
   }
 }
-function EnquiryForm({ project = "", variant = "standard" }) {
+function EnquiryForm({ project = "", variant = "standard", onSuccess = null }) {
   const formRef = useRef(null);
   const [sending, setSending] = useState(false);
   const proj = variant === "proj";
+  const popup = variant === "popup";
   async function onSubmit(e) {
     e.preventDefault();
     if (sending) return;
@@ -2070,12 +2071,14 @@ function EnquiryForm({ project = "", variant = "standard" }) {
       interest: (fd.get("interest") || "").toString(),
       message: (fd.get("message") || "").toString()
     };
+    if (fd.get("consent")) d.message = (d.message ? d.message + " " : "") + "Consent: Yes — call/SMS/email/WhatsApp.";
     setSending(true);
     const ok = await sendEnquiryEmail(projectName, d);
     if (ok) {
       trackConversion("generate_lead", { project: projectName });
       showToast("Thank you! Your enquiry has been sent — our team will contact you shortly.");
       form.reset();
+      if (onSuccess) onSuccess();
     } else {
       trackConversion("generate_lead", { project: projectName });
       showToast("Couldn't send online — opening WhatsApp…");
@@ -2123,6 +2126,48 @@ function EnquiryForm({ project = "", variant = "standard" }) {
       ] })
     ] });
   }
+  if (popup) {
+    return /* @__PURE__ */ jsxs("form", { ref: formRef, className: "enquiry-form leadpop-form", "data-project": project, onSubmit, children: [
+      /* @__PURE__ */ jsxs("label", { children: [
+        "Interested in",
+        /* @__PURE__ */ jsxs("select", { name: "interest", defaultValue: "", children: [
+          /* @__PURE__ */ jsx("option", { value: "", children: "Select configuration" }),
+          /* @__PURE__ */ jsx("option", { children: "2 BHK" }),
+          /* @__PURE__ */ jsx("option", { children: "3 BHK" }),
+          /* @__PURE__ */ jsx("option", { children: "4 BHK" }),
+          /* @__PURE__ */ jsx("option", { children: "Penthouse / Duplex" }),
+          /* @__PURE__ */ jsx("option", { children: "Other" })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "leadpop-grid", children: [
+        /* @__PURE__ */ jsxs("label", { children: [
+          "Your Name",
+          /* @__PURE__ */ jsx("input", { type: "text", name: "name", required: true, placeholder: "Your name", autoComplete: "name" })
+        ] }),
+        /* @__PURE__ */ jsxs("label", { children: [
+          "Your Mobile Number",
+          /* @__PURE__ */ jsxs("span", { className: "leadpop-phone", children: [
+            /* @__PURE__ */ jsx("span", { className: "leadpop-cc", children: "+91" }),
+            /* @__PURE__ */ jsx("input", { type: "tel", name: "phone", required: true, pattern: "[0-9+ -]{10,15}", placeholder: "10-digit mobile number", autoComplete: "tel" })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsxs("label", { children: [
+          "Your Email Address",
+          /* @__PURE__ */ jsx("input", { type: "email", name: "email", placeholder: "you@example.com", autoComplete: "email" })
+        ] }),
+        /* @__PURE__ */ jsxs("label", { children: [
+          "Message",
+          /* @__PURE__ */ jsx("input", { type: "text", name: "message", placeholder: "I am interested in…" })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs("label", { className: "leadpop-consent", children: [
+        /* @__PURE__ */ jsx("input", { type: "checkbox", name: "consent", defaultChecked: true, required: true }),
+        /* @__PURE__ */ jsx("span", { children: "I authorize company representatives to Call, SMS, Email or WhatsApp me about its products and offers. This consent overrides any registration for DNC/NDNC." })
+      ] }),
+      /* @__PURE__ */ jsx("button", { type: "submit", className: "leadpop-submit", disabled: sending, children: sending ? "Sending…" : "Submit" }),
+      /* @__PURE__ */ jsx("p", { className: "form-note", children: "Submitting sends your enquiry to us instantly. No spam, ever." })
+    ] });
+  }
   return /* @__PURE__ */ jsxs("form", { ref: formRef, className: "enquiry-form", "data-project": project, onSubmit, children: [
     /* @__PURE__ */ jsx("h3", { children: "Express Your Interest" }),
     /* @__PURE__ */ jsx("p", { className: "form-sub", children: "Get price, floor plans & a site visit on WhatsApp." }),
@@ -2131,19 +2176,25 @@ function EnquiryForm({ project = "", variant = "standard" }) {
     /* @__PURE__ */ jsx("p", { className: "form-note", children: "Submitting sends your enquiry to us instantly. No spam, ever." })
   ] });
 }
+const DEFAULT_HERO = "/assets/images/projects/eldeco-live-by-the-greens/hero.webp";
 function LeadPopup() {
   const [open, setOpen] = useState(false);
-  const [projectName, setProjectName] = useState("General Enquiry — Eldeco Projects");
+  const [projectName, setProjectName] = useState("Eldeco Group Projects");
+  const [hero, setHero] = useState(DEFAULT_HERO);
   useEffect(() => {
     const path = window.location.pathname;
     let eligible = false;
-    let name = "General Enquiry — Eldeco Projects";
+    let name = "Eldeco Group Projects";
+    let heroImg = DEFAULT_HERO;
     if (path === "/" || path === "/index.html") eligible = true;
     const pm = path.match(/^\/projects\/([a-z0-9-]+)\.html$/);
     if (pm) {
       eligible = true;
       const p = PROJECTS.find((x) => x.slug === pm[1]);
-      if (p) name = p.name;
+      if (p) {
+        name = p.name;
+        if (p.images && p.images.hero) heroImg = p.images.hero;
+      }
     }
     if (/^\/areas\/[a-z0-9-]+\.html$/.test(path)) eligible = true;
     if (!eligible) return;
@@ -2155,6 +2206,7 @@ function LeadPopup() {
     if (seen) return;
     const t = setTimeout(() => {
       setProjectName(name);
+      setHero(heroImg);
       setOpen(true);
       try {
         sessionStorage.setItem("leadpop-seen", "1");
@@ -2172,9 +2224,12 @@ function LeadPopup() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
   if (!open) return null;
-  return /* @__PURE__ */ jsx("div", { className: "leadpop-overlay", onClick: () => setOpen(false), role: "presentation", children: /* @__PURE__ */ jsxs("div", { className: "leadpop-wrap", role: "dialog", "aria-modal": "true", "aria-label": "Enquire now", onClick: (e) => e.stopPropagation(), children: [
+  return /* @__PURE__ */ jsx("div", { className: "leadpop-overlay", onClick: () => setOpen(false), role: "presentation", children: /* @__PURE__ */ jsxs("div", { className: "leadpop-wrap leadpop-v2", role: "dialog", "aria-modal": "true", "aria-label": "Enquire now", onClick: (e) => e.stopPropagation(), children: [
     /* @__PURE__ */ jsx("button", { type: "button", className: "leadpop-close", "aria-label": "Close popup", onClick: () => setOpen(false), children: "×" }),
-    /* @__PURE__ */ jsx(EnquiryForm, { project: projectName })
+    /* @__PURE__ */ jsx("div", { className: "leadpop-media", "aria-hidden": "true", children: /* @__PURE__ */ jsx("img", { src: hero, alt: "" }) }),
+    /* @__PURE__ */ jsx("h2", { className: "leadpop-h", children: projectName }),
+    /* @__PURE__ */ jsx("p", { className: "leadpop-sub", children: "Find your dream home today with our expert assistance." }),
+    /* @__PURE__ */ jsx(EnquiryForm, { project: projectName, variant: "popup", onSuccess: () => setOpen(false) })
   ] }) });
 }
 function Header() {

@@ -6,20 +6,30 @@ import EnquiryForm from "./EnquiryForm.jsx";
 // on the home page, a project page or an area page. Reuses the site's own
 // EnquiryForm, so leads go through the same EmailJS send with the same
 // WhatsApp fallback; on project pages the project is preselected.
+// Design v2 (2026-11-30, per user's reference): project photo header,
+// project name as the heading, two-column fields, pre-ticked consent,
+// rust Submit.
+const DEFAULT_HERO = "/assets/images/projects/eldeco-live-by-the-greens/hero.webp";
+
 export default function LeadPopup() {
   const [open, setOpen] = useState(false);
-  const [projectName, setProjectName] = useState("General Enquiry — Eldeco Projects");
+  const [projectName, setProjectName] = useState("Eldeco Group Projects");
+  const [hero, setHero] = useState(DEFAULT_HERO);
 
   useEffect(() => {
     const path = window.location.pathname;
     let eligible = false;
-    let name = "General Enquiry — Eldeco Projects";
+    let name = "Eldeco Group Projects";
+    let heroImg = DEFAULT_HERO;
     if (path === "/" || path === "/index.html") eligible = true;
     const pm = path.match(/^\/projects\/([a-z0-9-]+)\.html$/);
     if (pm) {
       eligible = true;
       const p = PROJECTS.find((x) => x.slug === pm[1]);
-      if (p) name = p.name;
+      if (p) {
+        name = p.name;
+        if (p.images && p.images.hero) heroImg = p.images.hero;
+      }
     }
     if (/^\/areas\/[a-z0-9-]+\.html$/.test(path)) eligible = true;
     if (!eligible) return;
@@ -30,6 +40,7 @@ export default function LeadPopup() {
     if (seen) return;
     const t = setTimeout(() => {
       setProjectName(name);
+      setHero(heroImg);
       setOpen(true);
       try {
         sessionStorage.setItem("leadpop-seen", "1");
@@ -51,11 +62,16 @@ export default function LeadPopup() {
 
   return (
     <div className="leadpop-overlay" onClick={() => setOpen(false)} role="presentation">
-      <div className="leadpop-wrap" role="dialog" aria-modal="true" aria-label="Enquire now" onClick={(e) => e.stopPropagation()}>
+      <div className="leadpop-wrap leadpop-v2" role="dialog" aria-modal="true" aria-label="Enquire now" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="leadpop-close" aria-label="Close popup" onClick={() => setOpen(false)}>
           ×
         </button>
-        <EnquiryForm project={projectName} />
+        <div className="leadpop-media" aria-hidden="true">
+          <img src={hero} alt="" />
+        </div>
+        <h2 className="leadpop-h">{projectName}</h2>
+        <p className="leadpop-sub">Find your dream home today with our expert assistance.</p>
+        <EnquiryForm project={projectName} variant="popup" onSuccess={() => setOpen(false)} />
       </div>
     </div>
   );
