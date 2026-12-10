@@ -43,7 +43,7 @@ export default function HomePage() {
             <div className="stat"><b>Since 1985</b>40+ Years of Legacy</div>
             <div className="stat"><b>175+</b>Projects Delivered</div>
             <div className="stat"><b>30,000+</b>Happy Families</div>
-            <div className="stat"><b>22</b>Projects in Noida Region Listed Here</div>
+            <div className="stat"><b>23</b>Projects in Noida Region Listed Here</div>
           </div>
         </div>
       </section>

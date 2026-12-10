@@ -64,7 +64,7 @@ export default function ProjectPage({ p }) {
           {p.rera ? (
             <span className="badge badge-rera">RERA: {p.rera}</span>
           ) : (
-            <span className="badge badge-rera">Completed Project</span>
+            <span className="badge badge-rera">{p.status === "Completed" ? "Completed Project" : "RERA: Coming Soon"}</span>
           )}
         </div>
       </section>
@@ -117,8 +117,10 @@ export default function ProjectPage({ p }) {
               </p>
             ) : (
               <p className="rera-line">
-                This is a completed project listed on the{" "}
-                <a href={p.official} target="_blank" rel="noopener">official Eldeco Group website</a>. No RERA number is published for it on the official page — verify project details at{" "}
+                {p.status === "Completed"
+                  ? "This is a completed project listed on the "
+                  : "No RERA number is published for this project on the official page yet — details sourced from the "}
+                <a href={p.official} target="_blank" rel="noopener">official Eldeco Group website</a>.{p.status === "Completed" ? " No RERA number is published for it on the official page — verify project details at " : " Verify the latest registration status at "}
                 <a href="https://www.up-rera.in/" target="_blank" rel="noopener">up-rera.in</a>.
               </p>
             )}

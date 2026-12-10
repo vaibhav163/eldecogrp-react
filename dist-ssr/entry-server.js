@@ -319,6 +319,87 @@ const PROJECTS = [
     "completedHtml": null
   },
   {
+    "slug": "eldeco-quintessence",
+    "name": "Eldeco Quintessence",
+    "area": "Greater Noida",
+    "location": "Sigma 3, Greater Noida",
+    "config": "3 & 4 BHK Apartments",
+    "status": "New Launch",
+    "rera": "",
+    "launch": "",
+    "official": "https://www.eldecogroup.com/residential/eldeco-quintessence",
+    "overview": "3 & 4 BHK apartments in Sigma 3, Greater Noida, as listed on the official Eldeco Group project page. The official page highlights a swimming pool, kids pool, sports courts, gym, creche and a kid's play area, with Fortis Hospital 4 km away and the Delta 1 and Pari Chowk metro stations 6 km away. Price and RERA details are not published on the official page yet — enquire on call or WhatsApp for the latest update.",
+    "amenities": [
+      "Swimming Pool",
+      "Kids Pool",
+      "Table Tennis",
+      "Badminton Court",
+      "Squash Court",
+      "Pickleball Court",
+      "Gym",
+      "Creche",
+      "Aerobics",
+      "Kid's Play Area"
+    ],
+    "locationAdv": [
+      [
+        "Fortis Hospital",
+        "4 km"
+      ],
+      [
+        "Delta 1 Metro Station",
+        "6 km"
+      ],
+      [
+        "Pari Chowk Metro Station",
+        "6 km"
+      ],
+      [
+        "Yamuna Expressway",
+        "7 km"
+      ],
+      [
+        "Noida-Greater Noida Expressway",
+        "7 km"
+      ],
+      [
+        "Buddh International Circuit",
+        "15 km"
+      ]
+    ],
+    "extraLabel": "",
+    "images": {
+      "hero": "/assets/images/projects/eldeco-quintessence/hero.webp",
+      "gallery": [],
+      "extra": ""
+    },
+    "faqs": [
+      {
+        "q": "What is the price of Eldeco Quintessence?",
+        "a": "The price of Eldeco Quintessence (Sigma 3, Greater Noida) is on request — no price is published on the official Eldeco Group project page yet. Call or WhatsApp us on +91 8799756026 to get the latest price, payment plan and availability for the 3 & 4 BHK Apartments."
+      },
+      {
+        "q": "What is the RERA registration number of Eldeco Quintessence?",
+        "a": "No RERA registration number is published on the official Eldeco Group project page for Eldeco Quintessence yet. Please verify the latest registration status at up-rera.in before booking, or call or WhatsApp us on +91 8799756026 for the current update."
+      },
+      {
+        "q": "Where is Eldeco Quintessence located and how well connected is it?",
+        "a": "Eldeco Quintessence is located at Sigma 3, Greater Noida. Location advantages listed on the official Eldeco page: Fortis Hospital 4 km; Delta 1 Metro Station 6 km; Pari Chowk Metro Station 6 km; Yamuna Expressway 7 km; Noida-Greater Noida Expressway 7 km; Buddh International Circuit 15 km."
+      },
+      {
+        "q": "What configurations does Eldeco Quintessence offer?",
+        "a": "As per the official Eldeco Group project page, Eldeco Quintessence offers 3 & 4 BHK Apartments in Sigma 3, Greater Noida, with amenities including a swimming pool, kids pool, table tennis, badminton, squash and pickleball courts, gym, creche, aerobics and a kid's play area. Floor plans are shared on WhatsApp on enquiry."
+      }
+    ],
+    "related": [
+      "eldeco-7-peaks-residences",
+      "eldeco-la-vida-bella",
+      "eldeco-mystic-greens",
+      "eldeco-golf-view-apartments"
+    ],
+    "completedHtml": null
+  },
+  {
     "slug": "eldeco-echoes-of-eden",
     "name": "Eldeco Echoes Of Eden",
     "area": "Yamuna Expressway",
@@ -1761,7 +1842,7 @@ const CONTENT = {
     "faqs": [
       {
         "q": "Which Eldeco projects are available in Noida, Greater Noida and Yamuna Expressway?",
-        "a": "This site lists 22 Eldeco Group projects in the Noida region: 11 in Noida, 8 in Greater Noida and 3 on Yamuna Expressway. The ongoing and new-launch projects are Eldeco Live By The Greens (Sector 150, Noida), Eldeco La Vida Bella (Sector 12, Greater Noida), Eldeco 7 Peaks Residences (Omicron 1A, Greater Noida), and Eldeco Echoes Of Eden, Eldeco Whispers Of Wonder and Eldeco Ballads Of Bliss (Sector 22D, Yamuna Expressway)."
+        "a": "This site lists 23 Eldeco Group projects in the Noida region: 11 in Noida, 9 in Greater Noida and 3 on Yamuna Expressway. The ongoing and new-launch projects are Eldeco Live By The Greens (Sector 150, Noida), Eldeco La Vida Bella (Sector 12, Greater Noida), Eldeco 7 Peaks Residences (Omicron 1A, Greater Noida), Eldeco Quintessence (Sigma 3, Greater Noida), and Eldeco Echoes Of Eden, Eldeco Whispers Of Wonder and Eldeco Ballads Of Bliss (Sector 22D, Yamuna Expressway)."
       },
       {
         "q": "What is the price of Eldeco projects listed here?",
@@ -1794,7 +1875,7 @@ const CONTENT = {
     },
     {
       "title": "Eldeco Projects in Greater Noida",
-      "text": "8 projects — Eldeco La Vida Bella (Sector 12), the new-launch Eldeco 7 Peaks Residences (Omicron 1A) and completed homes in Omicron 1, Omega 1 and Sector Pi.",
+      "text": "9 projects — Eldeco La Vida Bella (Sector 12), the new-launch Eldeco 7 Peaks Residences (Omicron 1A) and Eldeco Quintessence (Sigma 3), and completed homes in Omicron 1, Omega 1 and Sector Pi.",
       "href": "/areas/greater-noida.html",
       "label": "View Greater Noida Projects →"
     },
@@ -1823,7 +1904,7 @@ const CONTENT = {
       "desc": "Explore Eldeco Group projects in Greater Noida — La Vida Bella in Sector 12, new-launch 7 Peaks Residences in Omicron 1A, plus completed homes in Omicron 1, Omega 1 and Sector Pi. RERA details, price on request, enquire on WhatsApp.",
       "ogImage": "https://www.eldecogrp.com/assets/images/projects/eldeco-la-vida-bella/hero.webp",
       "h1": "Eldeco Projects in Greater Noida",
-      "lead": "8 Eldeco Group residential projects in Greater Noida — with official RERA details, amenities, location advantages and price on request.",
+      "lead": "9 Eldeco Group residential projects in Greater Noida — with official RERA details, amenities, location advantages and price on request.",
       "introHtml": "<p>Eldeco Group — developing homes across North India since 1985, with 175+ projects delivered and 30,000+ happy families — has 8 residential projects listed in Greater Noida. The ongoing Eldeco La Vida Bella in Sector 12 offers 3 &amp; 4 BR premium residences (RERA: UPRERAPRJ136219/04/2024), just 0.1 km from the Noida–Greater Noida Link Road and 5 km from Knowledge Park V. The new-launch Eldeco 7 Peaks Residences in Omicron 1A offers 3 &amp; 4 BR oxy-rich residences (RERA: UPRERAPRJ106523/01/2026), 6 km from Delta 1 Metro Station and 7.7 km from Pari Chowk Metro Station.</p><p>Eldeco&#x27;s completed Greater Noida projects include Mystic Greens (Omicron 1), Golf View Apartments (Omega 1) and The Castle, Riviera, Residency Greens and Green Meadows in Sector Pi. Compare configurations, amenities and location advantages on each project page, and enquire on WhatsApp for the latest price and availability.</p>"
     },
     {
@@ -1922,12 +2003,12 @@ const LANDING_PAGES = [
     slug: "eldeco-new-launch-projects-in-greater-noida",
     label: "Eldeco New Launch Projects in Greater Noida",
     h1: "Eldeco New Launch Projects in Greater Noida",
-    title: "Eldeco New Launch Projects in Greater Noida — 7 Peaks Residences, Omicron 1A | Authorized Channel Partner",
-    desc: "Eldeco new launch projects in Greater Noida — currently 7 Peaks Residences, 3 & 4 BR homes in Omicron 1A (RERA UPRERAPRJ106523/01/2026). Price on request; enquire on WhatsApp for floor plans and site visits.",
-    lead: "The latest Eldeco Group launch in Greater Noida, with official RERA details and price on request.",
+    title: "Eldeco New Launch Projects in Greater Noida — 7 Peaks & Quintessence | Authorized Channel Partner",
+    desc: "Eldeco new launch projects in Greater Noida — 7 Peaks Residences in Omicron 1A (RERA UPRERAPRJ106523/01/2026) and Eldeco Quintessence, 3 & 4 BHK apartments in Sigma 3. Price on request; enquire on WhatsApp for floor plans and site visits.",
+    lead: "The latest Eldeco Group launches in Greater Noida, with official details and price on request.",
     matches: () => pick((p) => isNewLaunch(p) && inArea("Greater Noida")(p)),
     matchHeading: "New Launch Eldeco Projects in Greater Noida",
-    intro: (m) => `<p>Right now there is <strong>${m.length} Eldeco new launch project in Greater Noida</strong> on our list — <strong>Eldeco 7 Peaks Residences</strong> in Omicron 1A, offering 3 &amp; 4 BR residences (launched 28 January 2026, RERA UPRERAPRJ106523/01/2026). Prices are on request — call or WhatsApp us on <strong>8799756026</strong> for the latest price, floor plans, payment plan and a site visit.</p><p>We list only real, officially announced Eldeco projects on this page. If a new Eldeco launch is announced in Greater Noida, it will appear here; meanwhile, the ongoing Greater Noida project and the new launches on the Yamuna Expressway below are the closest alternatives.</p>`,
+    intro: (m) => `<p>Right now there are <strong>${m.length} Eldeco new launch projects in Greater Noida</strong> on our list — <strong>Eldeco 7 Peaks Residences</strong> in Omicron 1A, offering 3 &amp; 4 BR residences (launched 28 January 2026, RERA UPRERAPRJ106523/01/2026), and <strong>Eldeco Quintessence</strong> in Sigma 3, offering 3 &amp; 4 BHK apartments (price and RERA details are not published on the official page yet). Prices are on request — call or WhatsApp us on <strong>8799756026</strong> for the latest price, floor plans, payment plan and a site visit.</p><p>We list only real, officially announced Eldeco projects on this page. If a new Eldeco launch is announced in Greater Noida, it will appear here; meanwhile, the ongoing Greater Noida project and the new launches on the Yamuna Expressway below are the closest alternatives.</p>`,
     alternatives: () => pick((p) => p.status === "Ongoing" && inArea("Greater Noida")(p) || isNewLaunch(p) && inArea("Yamuna Expressway")(p)),
     altHeading: "Also Worth a Look — Ongoing in Greater Noida & New Launches on Yamuna Expressway"
   },
@@ -2012,7 +2093,7 @@ const LANDING_PAGES = [
     lead: "An honest update on Eldeco commercial projects in Noida, Greater Noida and Yamuna Expressway.",
     matches: () => pick(isCommercial),
     matchHeading: "Eldeco Commercial Projects",
-    emptyText: "We currently have no Eldeco commercial project listed in Noida, Greater Noida or on the Yamuna Expressway. All 22 Eldeco projects on this website are residential. If you have a commercial requirement — shop, office or showroom space — call or WhatsApp 8799756026 and we will check what is available and get back to you. The residential options below are listed only as alternatives in case they are useful.",
+    emptyText: "We currently have no Eldeco commercial project listed in Noida, Greater Noida or on the Yamuna Expressway. All 23 Eldeco projects on this website are residential. If you have a commercial requirement — shop, office or showroom space — call or WhatsApp 8799756026 and we will check what is available and get back to you. The residential options below are listed only as alternatives in case they are useful.",
     intro: () => `<p>Buyers regularly ask us about <strong>Eldeco commercial projects</strong> — shops, offices and showroom space in Noida, Greater Noida and on the Yamuna Expressway. To be straightforward: <strong>we do not have any Eldeco commercial project on our list at the moment.</strong> Every Eldeco project featured on this website is residential, and we would rather tell you that plainly than fill this page with unrelated listings.</p><p>If you share your commercial requirement with us on call or WhatsApp at <strong>8799756026</strong> — location, size and budget — we will check current availability and inform you. Meanwhile, Eldeco's ongoing and new-launch residential projects are listed below.</p>`,
     alternatives: () => pick(isLive),
     altHeading: "Residential Alternatives — Eldeco Ongoing & New Launch Projects"
@@ -2613,7 +2694,7 @@ function HomePage() {
           "Happy Families"
         ] }),
         /* @__PURE__ */ jsxs("div", { className: "stat", children: [
-          /* @__PURE__ */ jsx("b", { children: "22" }),
+          /* @__PURE__ */ jsx("b", { children: "23" }),
           "Projects in Noida Region Listed Here"
         ] })
       ] })
@@ -2773,7 +2854,7 @@ function ProjectPage({ p }) {
         p.rera ? /* @__PURE__ */ jsxs("span", { className: "badge badge-rera", children: [
           "RERA: ",
           p.rera
-        ] }) : /* @__PURE__ */ jsx("span", { className: "badge badge-rera", children: "Completed Project" })
+        ] }) : /* @__PURE__ */ jsx("span", { className: "badge badge-rera", children: p.status === "Completed" ? "Completed Project" : "RERA: Coming Soon" })
       ] })
     ] }),
     /* @__PURE__ */ jsx("div", { className: "p-config", children: /* @__PURE__ */ jsx("div", { className: "wrap p-config-row", children: cfgItems.map(([k, v]) => /* @__PURE__ */ jsxs("div", { className: "p-cfg-box", children: [
@@ -2843,11 +2924,10 @@ function ProjectPage({ p }) {
           /* @__PURE__ */ jsx("a", { href: p.official, target: "_blank", rel: "noopener", children: "official Eldeco Group project page" }),
           "."
         ] }) : /* @__PURE__ */ jsxs("p", { className: "rera-line", children: [
-          "This is a completed project listed on the",
-          " ",
+          p.status === "Completed" ? "This is a completed project listed on the " : "No RERA number is published for this project on the official page yet — details sourced from the ",
           /* @__PURE__ */ jsx("a", { href: p.official, target: "_blank", rel: "noopener", children: "official Eldeco Group website" }),
-          ". No RERA number is published for it on the official page — verify project details at",
-          " ",
+          ".",
+          p.status === "Completed" ? " No RERA number is published for it on the official page — verify project details at " : " Verify the latest registration status at ",
           /* @__PURE__ */ jsx("a", { href: "https://www.up-rera.in/", target: "_blank", rel: "noopener", children: "up-rera.in" }),
           "."
         ] })

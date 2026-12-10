@@ -185,7 +185,7 @@ export const CONTENT = {
   "faqs": [
    {
     "q": "Which Eldeco projects are available in Noida, Greater Noida and Yamuna Expressway?",
-    "a": "This site lists 22 Eldeco Group projects in the Noida region: 11 in Noida, 8 in Greater Noida and 3 on Yamuna Expressway. The ongoing and new-launch projects are Eldeco Live By The Greens (Sector 150, Noida), Eldeco La Vida Bella (Sector 12, Greater Noida), Eldeco 7 Peaks Residences (Omicron 1A, Greater Noida), and Eldeco Echoes Of Eden, Eldeco Whispers Of Wonder and Eldeco Ballads Of Bliss (Sector 22D, Yamuna Expressway)."
+    "a": "This site lists 23 Eldeco Group projects in the Noida region: 11 in Noida, 9 in Greater Noida and 3 on Yamuna Expressway. The ongoing and new-launch projects are Eldeco Live By The Greens (Sector 150, Noida), Eldeco La Vida Bella (Sector 12, Greater Noida), Eldeco 7 Peaks Residences (Omicron 1A, Greater Noida), Eldeco Quintessence (Sigma 3, Greater Noida), and Eldeco Echoes Of Eden, Eldeco Whispers Of Wonder and Eldeco Ballads Of Bliss (Sector 22D, Yamuna Expressway)."
    },
    {
     "q": "What is the price of Eldeco projects listed here?",
@@ -218,7 +218,7 @@ export const CONTENT = {
   },
   {
    "title": "Eldeco Projects in Greater Noida",
-   "text": "8 projects — Eldeco La Vida Bella (Sector 12), the new-launch Eldeco 7 Peaks Residences (Omicron 1A) and completed homes in Omicron 1, Omega 1 and Sector Pi.",
+   "text": "9 projects — Eldeco La Vida Bella (Sector 12), the new-launch Eldeco 7 Peaks Residences (Omicron 1A) and Eldeco Quintessence (Sigma 3), and completed homes in Omicron 1, Omega 1 and Sector Pi.",
    "href": "/areas/greater-noida.html",
    "label": "View Greater Noida Projects →"
   },
@@ -247,7 +247,7 @@ export const CONTENT = {
    "desc": "Explore Eldeco Group projects in Greater Noida — La Vida Bella in Sector 12, new-launch 7 Peaks Residences in Omicron 1A, plus completed homes in Omicron 1, Omega 1 and Sector Pi. RERA details, price on request, enquire on WhatsApp.",
    "ogImage": "https://www.eldecogrp.com/assets/images/projects/eldeco-la-vida-bella/hero.webp",
    "h1": "Eldeco Projects in Greater Noida",
-   "lead": "8 Eldeco Group residential projects in Greater Noida — with official RERA details, amenities, location advantages and price on request.",
+   "lead": "9 Eldeco Group residential projects in Greater Noida — with official RERA details, amenities, location advantages and price on request.",
    "introHtml": "<p>Eldeco Group — developing homes across North India since 1985, with 175+ projects delivered and 30,000+ happy families — has 8 residential projects listed in Greater Noida. The ongoing Eldeco La Vida Bella in Sector 12 offers 3 &amp; 4 BR premium residences (RERA: UPRERAPRJ136219/04/2024), just 0.1 km from the Noida–Greater Noida Link Road and 5 km from Knowledge Park V. The new-launch Eldeco 7 Peaks Residences in Omicron 1A offers 3 &amp; 4 BR oxy-rich residences (RERA: UPRERAPRJ106523/01/2026), 6 km from Delta 1 Metro Station and 7.7 km from Pari Chowk Metro Station.</p><p>Eldeco&#x27;s completed Greater Noida projects include Mystic Greens (Omicron 1), Golf View Apartments (Omega 1) and The Castle, Riviera, Residency Greens and Green Meadows in Sector Pi. Compare configurations, amenities and location advantages on each project page, and enquire on WhatsApp for the latest price and availability.</p>"
   },
   {

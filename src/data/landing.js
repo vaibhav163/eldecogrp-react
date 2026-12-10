@@ -40,13 +40,13 @@ export const LANDING_PAGES = [
     label: "Eldeco New Launch Projects in Greater Noida",
     h1: "Eldeco New Launch Projects in Greater Noida",
     title:
-      "Eldeco New Launch Projects in Greater Noida — 7 Peaks Residences, Omicron 1A | Authorized Channel Partner",
-    desc: "Eldeco new launch projects in Greater Noida — currently 7 Peaks Residences, 3 & 4 BR homes in Omicron 1A (RERA UPRERAPRJ106523/01/2026). Price on request; enquire on WhatsApp for floor plans and site visits.",
-    lead: "The latest Eldeco Group launch in Greater Noida, with official RERA details and price on request.",
+      "Eldeco New Launch Projects in Greater Noida — 7 Peaks & Quintessence | Authorized Channel Partner",
+    desc: "Eldeco new launch projects in Greater Noida — 7 Peaks Residences in Omicron 1A (RERA UPRERAPRJ106523/01/2026) and Eldeco Quintessence, 3 & 4 BHK apartments in Sigma 3. Price on request; enquire on WhatsApp for floor plans and site visits.",
+    lead: "The latest Eldeco Group launches in Greater Noida, with official details and price on request.",
     matches: () => pick((p) => isNewLaunch(p) && inArea("Greater Noida")(p)),
     matchHeading: "New Launch Eldeco Projects in Greater Noida",
     intro: (m) =>
-      `<p>Right now there is <strong>${m.length} Eldeco new launch project in Greater Noida</strong> on our list — <strong>Eldeco 7 Peaks Residences</strong> in Omicron 1A, offering 3 &amp; 4 BR residences (launched 28 January 2026, RERA UPRERAPRJ106523/01/2026). Prices are on request — call or WhatsApp us on <strong>8799756026</strong> for the latest price, floor plans, payment plan and a site visit.</p>` +
+      `<p>Right now there are <strong>${m.length} Eldeco new launch projects in Greater Noida</strong> on our list — <strong>Eldeco 7 Peaks Residences</strong> in Omicron 1A, offering 3 &amp; 4 BR residences (launched 28 January 2026, RERA UPRERAPRJ106523/01/2026), and <strong>Eldeco Quintessence</strong> in Sigma 3, offering 3 &amp; 4 BHK apartments (price and RERA details are not published on the official page yet). Prices are on request — call or WhatsApp us on <strong>8799756026</strong> for the latest price, floor plans, payment plan and a site visit.</p>` +
       `<p>We list only real, officially announced Eldeco projects on this page. If a new Eldeco launch is announced in Greater Noida, it will appear here; meanwhile, the ongoing Greater Noida project and the new launches on the Yamuna Expressway below are the closest alternatives.</p>`,
     alternatives: () =>
       pick((p) => (p.status === "Ongoing" && inArea("Greater Noida")(p)) || (isNewLaunch(p) && inArea("Yamuna Expressway")(p))),
@@ -157,7 +157,7 @@ export const LANDING_PAGES = [
     matches: () => pick(isCommercial),
     matchHeading: "Eldeco Commercial Projects",
     emptyText:
-      "We currently have no Eldeco commercial project listed in Noida, Greater Noida or on the Yamuna Expressway. All 22 Eldeco projects on this website are residential. If you have a commercial requirement — shop, office or showroom space — call or WhatsApp 8799756026 and we will check what is available and get back to you. The residential options below are listed only as alternatives in case they are useful.",
+      "We currently have no Eldeco commercial project listed in Noida, Greater Noida or on the Yamuna Expressway. All 23 Eldeco projects on this website are residential. If you have a commercial requirement — shop, office or showroom space — call or WhatsApp 8799756026 and we will check what is available and get back to you. The residential options below are listed only as alternatives in case they are useful.",
     intro: () =>
       `<p>Buyers regularly ask us about <strong>Eldeco commercial projects</strong> — shops, offices and showroom space in Noida, Greater Noida and on the Yamuna Expressway. To be straightforward: <strong>we do not have any Eldeco commercial project on our list at the moment.</strong> Every Eldeco project featured on this website is residential, and we would rather tell you that plainly than fill this page with unrelated listings.</p>` +
       `<p>If you share your commercial requirement with us on call or WhatsApp at <strong>8799756026</strong> — location, size and budget — we will check current availability and inform you. Meanwhile, Eldeco's ongoing and new-launch residential projects are listed below.</p>`,

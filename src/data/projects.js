@@ -317,6 +317,87 @@ export const PROJECTS = [
   "completedHtml": null
  },
  {
+  "slug": "eldeco-quintessence",
+  "name": "Eldeco Quintessence",
+  "area": "Greater Noida",
+  "location": "Sigma 3, Greater Noida",
+  "config": "3 & 4 BHK Apartments",
+  "status": "New Launch",
+  "rera": "",
+  "launch": "",
+  "official": "https://www.eldecogroup.com/residential/eldeco-quintessence",
+  "overview": "3 & 4 BHK apartments in Sigma 3, Greater Noida, as listed on the official Eldeco Group project page. The official page highlights a swimming pool, kids pool, sports courts, gym, creche and a kid's play area, with Fortis Hospital 4 km away and the Delta 1 and Pari Chowk metro stations 6 km away. Price and RERA details are not published on the official page yet — enquire on call or WhatsApp for the latest update.",
+  "amenities": [
+   "Swimming Pool",
+   "Kids Pool",
+   "Table Tennis",
+   "Badminton Court",
+   "Squash Court",
+   "Pickleball Court",
+   "Gym",
+   "Creche",
+   "Aerobics",
+   "Kid's Play Area"
+  ],
+  "locationAdv": [
+   [
+    "Fortis Hospital",
+    "4 km"
+   ],
+   [
+    "Delta 1 Metro Station",
+    "6 km"
+   ],
+   [
+    "Pari Chowk Metro Station",
+    "6 km"
+   ],
+   [
+    "Yamuna Expressway",
+    "7 km"
+   ],
+   [
+    "Noida-Greater Noida Expressway",
+    "7 km"
+   ],
+   [
+    "Buddh International Circuit",
+    "15 km"
+   ]
+  ],
+  "extraLabel": "",
+  "images": {
+   "hero": "/assets/images/projects/eldeco-quintessence/hero.webp",
+   "gallery": [],
+   "extra": ""
+  },
+  "faqs": [
+   {
+    "q": "What is the price of Eldeco Quintessence?",
+    "a": "The price of Eldeco Quintessence (Sigma 3, Greater Noida) is on request — no price is published on the official Eldeco Group project page yet. Call or WhatsApp us on +91 8799756026 to get the latest price, payment plan and availability for the 3 & 4 BHK Apartments."
+   },
+   {
+    "q": "What is the RERA registration number of Eldeco Quintessence?",
+    "a": "No RERA registration number is published on the official Eldeco Group project page for Eldeco Quintessence yet. Please verify the latest registration status at up-rera.in before booking, or call or WhatsApp us on +91 8799756026 for the current update."
+   },
+   {
+    "q": "Where is Eldeco Quintessence located and how well connected is it?",
+    "a": "Eldeco Quintessence is located at Sigma 3, Greater Noida. Location advantages listed on the official Eldeco page: Fortis Hospital 4 km; Delta 1 Metro Station 6 km; Pari Chowk Metro Station 6 km; Yamuna Expressway 7 km; Noida-Greater Noida Expressway 7 km; Buddh International Circuit 15 km."
+   },
+   {
+    "q": "What configurations does Eldeco Quintessence offer?",
+    "a": "As per the official Eldeco Group project page, Eldeco Quintessence offers 3 & 4 BHK Apartments in Sigma 3, Greater Noida, with amenities including a swimming pool, kids pool, table tennis, badminton, squash and pickleball courts, gym, creche, aerobics and a kid's play area. Floor plans are shared on WhatsApp on enquiry."
+   }
+  ],
+  "related": [
+   "eldeco-7-peaks-residences",
+   "eldeco-la-vida-bella",
+   "eldeco-mystic-greens",
+   "eldeco-golf-view-apartments"
+  ],
+  "completedHtml": null
+ },
+ {
   "slug": "eldeco-echoes-of-eden",
   "name": "Eldeco Echoes Of Eden",
   "area": "Yamuna Expressway",
