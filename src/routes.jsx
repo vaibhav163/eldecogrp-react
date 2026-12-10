@@ -1,10 +1,12 @@
 import React from "react";
 import { PROJECTS } from "./data/projects.js";
 import { CONTENT } from "./data/content.js";
+import { LANDING_PAGES, landingBySlug } from "./data/landing.js";
 import { DOMAIN } from "./config.js";
 import HomePage from "./pages/HomePage.jsx";
 import ProjectPage from "./pages/ProjectPage.jsx";
 import AreaPage from "./pages/AreaPage.jsx";
+import LandingPage from "./pages/LandingPage.jsx";
 import { AboutPage, ContactPage, NotFoundPage } from "./pages/SimplePages.jsx";
 import {
   areaPageName,
@@ -20,10 +22,14 @@ const bySlug = Object.fromEntries(PROJECTS.map((p) => [p.slug, p]));
 
 function itemListLd(area) {
   const projects = PROJECTS.filter((p) => p.area === area.area);
+  return projectListLd(area.h1, projects);
+}
+
+function projectListLd(name, projects) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: area.h1,
+    name,
     numberOfItems: projects.length,
     itemListElement: projects.map((p, i) => ({
       "@type": "ListItem",
@@ -77,6 +83,20 @@ export function getRoute(rawPath) {
       };
     }
   }
+  const landingMatch = path.match(/^\/([a-z0-9-]+)\.html$/);
+  if (landingMatch && landingBySlug[landingMatch[1]]) {
+    const page = landingBySlug[landingMatch[1]];
+    const matches = page.matches();
+    return {
+      path, file: `${page.slug}.html`, bodyClass: "",
+      head: {
+        title: page.title, desc: page.desc, path,
+        ogImage: matches.length ? DOMAIN + matches[0].images.hero : CONTENT.home.ogImage,
+        lds: [ldBreadcrumb([["Home", "/"], [page.h1, path]]), projectListLd(page.h1, matches)],
+      },
+      element: <LandingPage page={page} />,
+    };
+  }
   if (path === "/about.html") {
     return {
       path, file: "about.html", bodyClass: "",
@@ -116,6 +136,7 @@ export function allRoutes() {
     ...CONTENT.areas.map((a) => `/areas/${a.slug}.html`),
     "/about.html",
     "/contact.html",
+    ...LANDING_PAGES.map((p) => `/${p.slug}.html`),
     ...PROJECTS.map((p) => `/projects/${p.slug}.html`),
     "/404.html",
   ];

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { PROJECTS } from "../data/projects.js";
+import { LANDING_PAGES } from "../data/landing.js";
 import { DISCLAIMER, PHONE, WA } from "../config.js";
 import { showToast } from "../lib/site.js";
 import LeadPopup from "./LeadPopup.jsx";
@@ -178,6 +179,16 @@ export function Footer() {
               <li><a href="/contact.html">Contact Us</a></li>
               <li><a href="https://www.eldecogroup.com/" target="_blank" rel="noopener">Official Eldeco Group Website</a></li>
               <li><a href="https://www.up-rera.in/" target="_blank" rel="noopener">Verify RERA at up-rera.in</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Popular Searches</h4>
+            <ul>
+              {LANDING_PAGES.map((p) => (
+                <li key={p.slug}>
+                  <a href={`/${p.slug}.html`}>{p.label}</a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

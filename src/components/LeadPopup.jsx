@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { PROJECTS } from "../data/projects.js";
+import { landingBySlug } from "../data/landing.js";
 import EnquiryForm from "./EnquiryForm.jsx";
 
 // Lead-capture popup — appears once per session, ~6 seconds after landing
-// on the home page, a project page or an area page. Reuses the site's own
+// on the home page, a project page, an area page or an SEO landing page.
+// Reuses the site's own
 // EnquiryForm, so leads go through the same EmailJS send with the same
 // WhatsApp fallback; on project pages the project is preselected.
 // Design v2 (2026-11-30, per user's reference): project photo header,
@@ -32,6 +34,15 @@ export default function LeadPopup() {
       }
     }
     if (/^\/areas\/[a-z0-9-]+\.html$/.test(path)) eligible = true;
+    const lm = path.match(/^\/([a-z0-9-]+)\.html$/);
+    if (lm && landingBySlug[lm[1]]) {
+      eligible = true;
+      name = landingBySlug[lm[1]].h1;
+      const firstMatch = landingBySlug[lm[1]].matches()[0];
+      if (firstMatch && firstMatch.images && firstMatch.images.hero) {
+        heroImg = firstMatch.images.hero;
+      }
+    }
     if (!eligible) return;
     let seen = false;
     try {
