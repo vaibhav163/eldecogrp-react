@@ -367,7 +367,7 @@ export const PROJECTS = [
   ],
   "extraLabel": "",
   "images": {
-   "hero": "/assets/images/projects/eldeco-quintessence/hero.webp",
+   "hero": "/assets/images/projects/eldeco-quintessence/gallery-1.webp",
    "gallery": [
     "/assets/images/projects/eldeco-quintessence/gallery-1.webp",
     "/assets/images/projects/eldeco-quintessence/gallery-2.webp",
@@ -699,7 +699,7 @@ export const PROJECTS = [
   "locationAdv": [],
   "extraLabel": "",
   "images": {
-   "hero": "/assets/images/projects/completed-banner.webp",
+   "hero": "/assets/images/projects/eldeco-aamantran/hero.webp",
    "gallery": [],
    "extra": ""
   },
@@ -760,7 +760,7 @@ export const PROJECTS = [
   "locationAdv": [],
   "extraLabel": "",
   "images": {
-   "hero": "/assets/images/projects/completed-banner.webp",
+   "hero": "/assets/images/projects/eldeco-edge/hero.webp",
    "gallery": [],
    "extra": ""
   },
@@ -821,7 +821,7 @@ export const PROJECTS = [
   "locationAdv": [],
   "extraLabel": "",
   "images": {
-   "hero": "/assets/images/projects/completed-banner.webp",
+   "hero": "/assets/images/projects/eldeco-inspire/hero.webp",
    "gallery": [],
    "extra": ""
   },
@@ -882,7 +882,7 @@ export const PROJECTS = [
   "locationAdv": [],
   "extraLabel": "",
   "images": {
-   "hero": "/assets/images/projects/completed-banner.webp",
+   "hero": "/assets/images/projects/eldeco-magnolia-park/hero.webp",
    "gallery": [],
    "extra": ""
   },
@@ -943,7 +943,7 @@ export const PROJECTS = [
   "locationAdv": [],
   "extraLabel": "",
   "images": {
-   "hero": "/assets/images/projects/completed-banner.webp",
+   "hero": "/assets/images/projects/eldeco-the-studio/hero.webp",
    "gallery": [],
    "extra": ""
   },
@@ -1004,7 +1004,7 @@ export const PROJECTS = [
   "locationAdv": [],
   "extraLabel": "",
   "images": {
-   "hero": "/assets/images/projects/completed-banner.webp",
+   "hero": "/assets/images/projects/eldeco-sylvan-view/hero.webp",
    "gallery": [],
    "extra": ""
   },
@@ -1065,7 +1065,7 @@ export const PROJECTS = [
   "locationAdv": [],
   "extraLabel": "",
   "images": {
-   "hero": "/assets/images/projects/completed-banner.webp",
+   "hero": "/assets/images/projects/eldeco-olympia/hero.webp",
    "gallery": [],
    "extra": ""
   },
@@ -1126,7 +1126,7 @@ export const PROJECTS = [
   "locationAdv": [],
   "extraLabel": "",
   "images": {
-   "hero": "/assets/images/projects/completed-banner.webp",
+   "hero": "/assets/images/projects/eldeco-utopia/hero.webp",
    "gallery": [],
    "extra": ""
   },
@@ -1187,7 +1187,7 @@ export const PROJECTS = [
   "locationAdv": [],
   "extraLabel": "",
   "images": {
-   "hero": "/assets/images/projects/completed-banner.webp",
+   "hero": "/assets/images/projects/eldeco-the-klasse/hero.webp",
    "gallery": [],
    "extra": ""
   },
@@ -1248,7 +1248,7 @@ export const PROJECTS = [
   "locationAdv": [],
   "extraLabel": "",
   "images": {
-   "hero": "/assets/images/projects/completed-banner.webp",
+   "hero": "/assets/images/projects/eldeco-ananda/hero.webp",
    "gallery": [],
    "extra": ""
   },
@@ -1309,7 +1309,7 @@ export const PROJECTS = [
   "locationAdv": [],
   "extraLabel": "",
   "images": {
-   "hero": "/assets/images/projects/completed-banner.webp",
+   "hero": "/assets/images/projects/eldeco-mystic-greens/hero.webp",
    "gallery": [],
    "extra": ""
   },
@@ -1367,7 +1367,7 @@ export const PROJECTS = [
   "locationAdv": [],
   "extraLabel": "",
   "images": {
-   "hero": "/assets/images/projects/completed-banner.webp",
+   "hero": "/assets/images/projects/eldeco-golf-view-apartments/hero.webp",
    "gallery": [],
    "extra": ""
   },
@@ -1425,7 +1425,7 @@ export const PROJECTS = [
   "locationAdv": [],
   "extraLabel": "",
   "images": {
-   "hero": "/assets/images/projects/completed-banner.webp",
+   "hero": "/assets/images/projects/eldeco-the-castle/hero.webp",
    "gallery": [],
    "extra": ""
   },
@@ -1483,7 +1483,7 @@ export const PROJECTS = [
   "locationAdv": [],
   "extraLabel": "",
   "images": {
-   "hero": "/assets/images/projects/completed-banner.webp",
+   "hero": "/assets/images/projects/eldeco-riviera/hero.webp",
    "gallery": [],
    "extra": ""
   },
@@ -1541,7 +1541,7 @@ export const PROJECTS = [
   "locationAdv": [],
   "extraLabel": "",
   "images": {
-   "hero": "/assets/images/projects/completed-banner.webp",
+   "hero": "/assets/images/projects/eldeco-residency-greens/hero.webp",
    "gallery": [],
    "extra": ""
   },
@@ -1599,7 +1599,7 @@ export const PROJECTS = [
   "locationAdv": [],
   "extraLabel": "",
   "images": {
-   "hero": "/assets/images/projects/completed-banner.webp",
+   "hero": "/assets/images/projects/eldeco-green-meadows/hero.webp",
    "gallery": [],
    "extra": ""
   },

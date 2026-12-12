@@ -21,6 +21,9 @@ body.proj .wrap{max-width:1200px}
 .p-banner-price strong{color:#ffd95e}
 .p-banner-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .p-banner-badges{position:relative;z-index:2;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+/* Quintessence: banner image carries its own baked-in title at the top — keep it visible, box sits lower */
+.p-banner--titled{background-position:center top;justify-content:flex-end;padding-top:190px}
+.p-banner--titled::before{background:linear-gradient(rgba(0,0,0,.05) 0%,rgba(0,0,0,.18) 45%,rgba(0,0,0,.48) 100%)}
 .p-btn{display:inline-block;font-family:'Marcellus',serif;text-transform:uppercase;letter-spacing:.5px;font-size:.95rem;padding:12px 26px;background:#02994a;color:#fff;text-decoration:none;border:1px solid #02994a;transition:all .3s ease;cursor:pointer}
 .p-btn:hover{background:#006161;border-color:#006161;color:#fff}
 .p-btn-light{background:#fff;color:#35312f;border-color:#fff}
@@ -109,6 +112,7 @@ body.proj .sticky-cta a.enq{background:#fff7e8;color:#123939}
 @media(max-width:900px){
  .p-sec{padding:2.4rem 0}
  .p-banner{min-height:auto;aspect-ratio:auto;padding:64px 14px 40px}
+ .p-banner--titled{background-size:175% auto;background-position:center top;background-repeat:no-repeat;background-color:#e9f1ec;padding-top:150px}
  .p-banner-box{padding:2rem 1.2rem}
  .p-banner-box h1{font-size:1.9rem}
  .p-config-row{background:#02994a;padding:0;display:grid;grid-template-columns:1fr 1fr}

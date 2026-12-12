@@ -310,6 +310,74 @@ export const CONTENT = {
    1920,
    1080
   ],
+  "/assets/images/projects/eldeco-aamantran/hero.webp": [
+   1084,
+   835
+  ],
+  "/assets/images/projects/eldeco-edge/hero.webp": [
+   1084,
+   835
+  ],
+  "/assets/images/projects/eldeco-inspire/hero.webp": [
+   1084,
+   835
+  ],
+  "/assets/images/projects/eldeco-magnolia-park/hero.webp": [
+   1084,
+   835
+  ],
+  "/assets/images/projects/eldeco-the-studio/hero.webp": [
+   1084,
+   835
+  ],
+  "/assets/images/projects/eldeco-sylvan-view/hero.webp": [
+   1084,
+   835
+  ],
+  "/assets/images/projects/eldeco-olympia/hero.webp": [
+   1084,
+   835
+  ],
+  "/assets/images/projects/eldeco-utopia/hero.webp": [
+   1084,
+   835
+  ],
+  "/assets/images/projects/eldeco-the-klasse/hero.webp": [
+   1084,
+   835
+  ],
+  "/assets/images/projects/eldeco-ananda/hero.webp": [
+   1084,
+   835
+  ],
+  "/assets/images/projects/eldeco-mystic-greens/hero.webp": [
+   1084,
+   835
+  ],
+  "/assets/images/projects/eldeco-golf-view-apartments/hero.webp": [
+   1084,
+   835
+  ],
+  "/assets/images/projects/eldeco-the-castle/hero.webp": [
+   1084,
+   835
+  ],
+  "/assets/images/projects/eldeco-riviera/hero.webp": [
+   1084,
+   835
+  ],
+  "/assets/images/projects/eldeco-residency-greens/hero.webp": [
+   1084,
+   835
+  ],
+  "/assets/images/projects/eldeco-green-meadows/hero.webp": [
+   1084,
+   835
+  ],
+  "/assets/images/projects/eldeco-quintessence/gallery-1.webp": [
+   1400,
+   732
+  ],
   "/assets/images/projects/completed-banner.webp": [
    1258,
    817

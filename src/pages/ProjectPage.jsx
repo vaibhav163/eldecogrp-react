@@ -45,7 +45,7 @@ export default function ProjectPage({ p }) {
           [p.name, ""],
         ]}
       />
-      <section className="p-banner" style={{ backgroundImage: `url('${hero}')` }}>
+      <section className={`p-banner${p.slug === "eldeco-quintessence" ? " p-banner--titled" : ""}`} style={{ backgroundImage: `url('${hero}')` }}>
         <div className="p-banner-box">
           <p className="p-banner-over">{p.config}</p>
           <h1>{p.name}</h1>
