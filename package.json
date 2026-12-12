@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "dev": "vite",
     "export-data": "python3 tools/export_data.py",
     "build": "npm run build:client && npm run build:server && node scripts/prerender.mjs",
     "build:client": "vite build",
