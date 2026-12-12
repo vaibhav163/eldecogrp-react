@@ -147,6 +147,86 @@ export const LANDING_PAGES = [
     altHeading: null,
   },
   {
+    slug: "2-bhk-flats-in-noida",
+    label: "2 BHK Flats in Noida",
+    h1: "2 BHK Flats in Noida by Eldeco",
+    title:
+      "2 BHK Flats in Noida by Eldeco — Sector 150, 119 & 93A Options | Authorized Channel Partner",
+    desc: "Eldeco 2 BHK flats in Noida — ongoing Live By The Greens in Sector 150 plus completed 2 BHK options in Sector 119 and Sector 93A Expressway. Price on request; enquire on WhatsApp.",
+    lead: "Every Eldeco project in Noida that offers a 2 BHK configuration — ongoing first, then completed.",
+    matches: () => pick((p) => inArea("Noida")(p) && hasBhk(2)(p)),
+    matchHeading: "Eldeco Projects in Noida with 2 BHK Flats",
+    intro: (m) => {
+      const live = m.filter(isLive).length;
+      return (
+        `<p>There are <strong>${m.length} Eldeco projects in Noida with a 2 BHK option</strong> on our list. Of these, <strong>${live} is ongoing</strong> — Live By The Greens in Sector 150 (2 &amp; 3 BR) — and the remaining ${m.length - live} are completed projects in Sector 119 and Sector 93A Expressway, where 2 BHK units may be available in resale or ready-to-move inventory. Each card below shows the project status clearly.</p>` +
+        `<p>Prices are on request and availability in completed projects changes often — call or WhatsApp <strong>8799756026</strong> to check current 2 BHK availability and price before planning a visit.</p>`
+      );
+    },
+    alternatives: () =>
+      pick((p) => isLive(p) && !inArea("Noida")(p) && hasBhk(2)(p)),
+    altHeading: "Also Worth a Look — Ongoing & New Launch 2 BHK Options Nearby",
+  },
+  {
+    slug: "3-bhk-flats-in-greater-noida",
+    label: "3 BHK Flats in Greater Noida",
+    h1: "3 BHK Flats in Greater Noida by Eldeco",
+    title:
+      "3 BHK Flats in Greater Noida by Eldeco — New Launch, Ongoing & Completed | Authorized Channel Partner",
+    desc: "Eldeco 3 BHK flats in Greater Noida — new launches 7 Peaks Residences (Omicron 1A) and Quintessence (Sigma 3), ongoing La Vida Bella, plus completed options. Price on request; enquire on WhatsApp.",
+    lead: "Every Eldeco project in Greater Noida that offers a 3 BHK configuration — new launch first, then ongoing and completed.",
+    matches: () => pick((p) => inArea("Greater Noida")(p) && hasBhk(3)(p)),
+    matchHeading: "Eldeco Projects in Greater Noida with 3 BHK Flats",
+    intro: (m) => {
+      const nl = m.filter(isNewLaunch).length;
+      const live = m.filter(isLive).length;
+      return (
+        `<p>There are <strong>${m.length} Eldeco projects in Greater Noida with a 3 BHK option</strong> on our list. <strong>${nl} are new launches</strong> — 7 Peaks Residences in Omicron 1A and Quintessence in Sigma 3 — <strong>${live - nl} is ongoing</strong> (La Vida Bella, Sector 12), and the remaining ${m.length - live} are completed projects in Omicron 1 and Sector Pi, where 3 BHK units may be available in resale or ready-to-move inventory.</p>` +
+        `<p>Prices are on request — call or WhatsApp <strong>8799756026</strong> for the latest 3 BHK price, floor plans, payment plan and a site visit.</p>`
+      );
+    },
+    alternatives: () =>
+      pick((p) => isLive(p) && !inArea("Greater Noida")(p) && hasBhk(3)(p)),
+    altHeading: "Also Worth a Look — Ongoing & New Launch 3 BHK Options in Noida and Yamuna Expressway",
+  },
+  {
+    slug: "4-bhk-flats-in-greater-noida",
+    label: "4 BHK Flats in Greater Noida",
+    h1: "4 BHK Flats in Greater Noida by Eldeco",
+    title:
+      "4 BHK Flats in Greater Noida by Eldeco — 7 Peaks, Quintessence & La Vida Bella | Authorized Channel Partner",
+    desc: "Eldeco 4 BHK flats in Greater Noida — new launches 7 Peaks Residences in Omicron 1A and Quintessence in Sigma 3, plus ongoing La Vida Bella in Sector 12. Price on request; enquire on WhatsApp.",
+    lead: "Every Eldeco project in Greater Noida that offers a 4 BHK configuration — new launch first, then ongoing.",
+    matches: () => pick((p) => inArea("Greater Noida")(p) && hasBhk(4)(p)),
+    matchHeading: "Eldeco Projects in Greater Noida with 4 BHK Flats",
+    intro: (m) => {
+      const nl = m.filter(isNewLaunch).length;
+      return (
+        `<p>There are <strong>${m.length} Eldeco projects in Greater Noida with a 4 BHK option</strong> on our list, and all of them are live projects — <strong>${nl} new launches</strong> (7 Peaks Residences in Omicron 1A and Quintessence in Sigma 3) and the ongoing La Vida Bella in Sector 12. There is no completed Eldeco project in Greater Noida with a 4 BHK configuration on our list.</p>` +
+        `<p>Prices are on request — call or WhatsApp <strong>8799756026</strong> for the latest 4 BHK price, floor plans, payment plan and a site visit.</p>`
+      );
+    },
+    alternatives: () =>
+      pick((p) => isLive(p) && !inArea("Greater Noida")(p) && hasBhk(4)(p)),
+    altHeading: "Also Worth a Look — Ongoing & New Launch 4 BHK Options Nearby",
+  },
+  {
+    slug: "upcoming-eldeco-projects-2027",
+    label: "Upcoming Eldeco Projects 2027",
+    h1: "Upcoming Eldeco Projects to Watch in 2027",
+    title:
+      "Upcoming Eldeco Projects 2027 — New Launches in Greater Noida & Yamuna Expressway | Authorized Channel Partner",
+    desc: "Upcoming Eldeco projects to watch in 2027 — current new launches 7 Peaks Residences, Quintessence, Echoes Of Eden, Whispers Of Wonder and Ballads Of Bliss. Price on request; enquire on WhatsApp.",
+    lead: "Eldeco's current new-launch projects in Greater Noida and on the Yamuna Expressway — the upcoming options to watch in 2027.",
+    matches: () => pick(isNewLaunch),
+    matchHeading: "Eldeco New Launch Projects to Watch in 2027",
+    intro: (m) =>
+      `<p>If you are planning a home purchase in <strong>2027</strong>, these are the <strong>${m.length} Eldeco new-launch projects</strong> currently on our list — <strong>7 Peaks Residences</strong> (Omicron 1A, Greater Noida), <strong>Eldeco Quintessence</strong> (Sigma 3, Greater Noida), and <strong>Echoes Of Eden</strong>, <strong>Whispers Of Wonder</strong> and <strong>Ballads Of Bliss</strong> in Sector 22D on the Yamuna Expressway.</p>` +
+      `<p>To be straightforward: Eldeco has not officially announced a separate list of 2027 launches, and we do not publish rumoured launch dates. The projects below are the real, officially listed new launches you can enquire about today; if Eldeco announces a new project for 2027, it will be added here. Prices are on request and RERA details are given on each project page where officially published — call or WhatsApp <strong>8799756026</strong> for price, floor plans and site visits, or to be notified of the next Eldeco launch.</p>`,
+    alternatives: () => pick((p) => p.status === "Ongoing"),
+    altHeading: "Also Worth a Look — Ongoing Eldeco Projects",
+  },
+  {
     slug: "commercial-projects",
     label: "Commercial Projects",
     h1: "Eldeco Commercial Projects",

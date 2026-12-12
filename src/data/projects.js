@@ -368,7 +368,11 @@ export const PROJECTS = [
   "extraLabel": "",
   "images": {
    "hero": "/assets/images/projects/eldeco-quintessence/hero.webp",
-   "gallery": [],
+   "gallery": [
+    "/assets/images/projects/eldeco-quintessence/gallery-1.webp",
+    "/assets/images/projects/eldeco-quintessence/gallery-2.webp",
+    "/assets/images/projects/eldeco-quintessence/gallery-3.webp"
+   ],
    "extra": ""
   },
   "faqs": [

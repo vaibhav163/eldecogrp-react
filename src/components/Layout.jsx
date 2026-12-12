@@ -20,6 +20,7 @@ export function Header() {
             <a href="/areas/noida.html">Noida</a>
             <a href="/areas/greater-noida.html">Greater Noida</a>
             <a href="/areas/yamuna-expressway.html">Yamuna Expressway</a>
+            <a href="/blogs.html">Blogs</a>
             <a href="/about.html">About Eldeco</a>
             <a href="/contact.html">Contact</a>
           </nav>
@@ -176,6 +177,7 @@ export function Footer() {
             <ul>
               <li><a href="/">Home</a></li>
               <li><a href="/projects.html">All Eldeco Projects</a></li>
+              <li><a href="/blogs.html">Blogs</a></li>
               <li><a href="/about.html">About Eldeco Group</a></li>
               <li><a href="/contact.html">Contact Us</a></li>
               <li><a href="https://www.eldecogroup.com/" target="_blank" rel="noopener">Official Eldeco Group Website</a></li>

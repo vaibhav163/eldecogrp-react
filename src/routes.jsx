@@ -2,12 +2,14 @@ import React from "react";
 import { PROJECTS } from "./data/projects.js";
 import { CONTENT } from "./data/content.js";
 import { LANDING_PAGES, landingBySlug } from "./data/landing.js";
+import { BLOGS, blogBySlug } from "./data/blogs.js";
 import { DOMAIN } from "./config.js";
 import HomePage from "./pages/HomePage.jsx";
 import ProjectPage from "./pages/ProjectPage.jsx";
 import AreaPage from "./pages/AreaPage.jsx";
 import LandingPage from "./pages/LandingPage.jsx";
 import ProjectsPage from "./pages/ProjectsPage.jsx";
+import { BlogListPage, BlogPostPage } from "./pages/BlogPages.jsx";
 import { AboutPage, ContactPage, NotFoundPage } from "./pages/SimplePages.jsx";
 import {
   areaPageName,
@@ -100,6 +102,44 @@ export function getRoute(rawPath) {
       element: <ProjectsPage />,
     };
   }
+  if (path === "/blogs.html") {
+    return {
+      path, file: "blogs.html", bodyClass: "",
+      head: {
+        title: "Eldeco Group Project Blogs — Launches, Updates & Buying Guides | Authorized Channel Partner",
+        desc: "Eldeco Group project blogs — new launch overviews, project updates and buying guides for Noida, Greater Noida & Yamuna Expressway, with verified details only.",
+        path, ogImage: CONTENT.home.ogImage,
+        lds: [ldBreadcrumb([["Home", "/"], ["Blogs", path]])],
+      },
+      element: <BlogListPage />,
+    };
+  }
+  const blogMatch = path.match(/^\/blogs\/([a-z0-9-]+)\.html$/);
+  if (blogMatch && blogBySlug[blogMatch[1]]) {
+    const post = blogBySlug[blogMatch[1]];
+    return {
+      path, file: `blogs/${post.slug}.html`, bodyClass: "",
+      head: {
+        title: post.metaTitle, desc: post.desc, path,
+        ogImage: DOMAIN + post.cover,
+        lds: [
+          ldBreadcrumb([["Home", "/"], ["Blogs", "/blogs.html"], [post.title, path]]),
+          {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: post.title,
+            description: post.desc,
+            image: DOMAIN + post.cover,
+            datePublished: post.date,
+            author: { "@type": "Organization", name: "eldecogrp.com — Authorized Channel Partner" },
+            mainEntityOfPage: `${DOMAIN}${path}`,
+          },
+          faqLd(post.faqs),
+        ],
+      },
+      element: <BlogPostPage post={post} />,
+    };
+  }
   const landingMatch = path.match(/^\/([a-z0-9-]+)\.html$/);
   if (landingMatch && landingBySlug[landingMatch[1]]) {
     const page = landingBySlug[landingMatch[1]];
@@ -155,6 +195,8 @@ export function allRoutes() {
     "/about.html",
     "/contact.html",
     ...LANDING_PAGES.map((p) => `/${p.slug}.html`),
+    "/blogs.html",
+    ...BLOGS.map((b) => `/blogs/${b.slug}.html`),
     ...PROJECTS.map((p) => `/projects/${p.slug}.html`),
     "/404.html",
   ];

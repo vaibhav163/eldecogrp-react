@@ -208,7 +208,7 @@ export default function ProjectPage({ p }) {
             <div className="p-gallery-grid">
               {gallery.map((g) => (
                 <figure className="p-gal-item" key={g}>
-                  <img loading="lazy" src={g} alt={`${p.name}, ${p.location} — gallery image`} />
+                  <img loading="lazy" src={g} alt={`${p.name}, ${p.location} — artistic impression`} />
                 </figure>
               ))}
             </div>
