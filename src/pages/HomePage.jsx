@@ -37,7 +37,7 @@ export default function HomePage() {
           <p className="lead">
             Homes by Eldeco Group — North India's trusted developer since 1985 — across Sector 150 Noida, Greater Noida and the Yamuna Expressway corridor near the upcoming Noida International Airport.
           </p>
-          <a className="btn btn-primary" href="#projects">Explore Projects</a>{" "}
+          <a className="btn btn-primary" href="/projects.html">Explore Projects</a>{" "}
           <a className="btn btn-wa" href={`https://wa.me/${WA}`} target="_blank" rel="noopener">Chat on WhatsApp</a>
           <div className="stats">
             <div className="stat"><b>Since 1985</b>40+ Years of Legacy</div>

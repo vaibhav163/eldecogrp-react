@@ -1699,9 +1699,9 @@ const CONTENT = {
         },
         {
           "@type": "ItemList",
-          "@id": "https://www.eldecogrp.com/#projects",
+          "@id": "https://www.eldecogrp.com/projects.html#projects",
           "name": "Eldeco Group Projects in Noida, Greater Noida & Yamuna Expressway",
-          "numberOfItems": 22,
+          "numberOfItems": 23,
           "itemListElement": [
             {
               "@type": "ListItem",
@@ -1834,6 +1834,12 @@ const CONTENT = {
               "position": 22,
               "name": "Eldeco Green Meadows",
               "url": "https://www.eldecogrp.com/projects/eldeco-green-meadows.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 23,
+              "name": "Eldeco Quintessence",
+              "url": "https://www.eldecogrp.com/projects/eldeco-quintessence.html"
             }
           ]
         }
@@ -2390,7 +2396,7 @@ function LeadPopup() {
     let eligible = false;
     let name = "Eldeco Group Projects";
     let heroImg = DEFAULT_HERO;
-    if (path === "/" || path === "/index.html") eligible = true;
+    if (path === "/" || path === "/index.html" || path === "/projects.html") eligible = true;
     const pm = path.match(/^\/projects\/([a-z0-9-]+)\.html$/);
     if (pm) {
       eligible = true;
@@ -2450,7 +2456,7 @@ function Header() {
     /* @__PURE__ */ jsx("a", { className: "brand", href: "/", children: /* @__PURE__ */ jsx("img", { src: "/assets/images/logo/eldeco-logo.png", alt: "Eldeco Group", className: "logo", width: "2080", height: "363" }) }),
     /* @__PURE__ */ jsxs("nav", { className: "main-nav", children: [
       /* @__PURE__ */ jsx("a", { href: "/", children: "Home" }),
-      /* @__PURE__ */ jsx("a", { href: "/#projects", children: "Projects" }),
+      /* @__PURE__ */ jsx("a", { href: "/projects.html", children: "Projects" }),
       /* @__PURE__ */ jsx("a", { href: "/areas/noida.html", children: "Noida" }),
       /* @__PURE__ */ jsx("a", { href: "/areas/greater-noida.html", children: "Greater Noida" }),
       /* @__PURE__ */ jsx("a", { href: "/areas/yamuna-expressway.html", children: "Yamuna Expressway" }),
@@ -2590,6 +2596,7 @@ function Footer() {
           /* @__PURE__ */ jsx("h4", { children: "Quick Links" }),
           /* @__PURE__ */ jsxs("ul", { children: [
             /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", { href: "/", children: "Home" }) }),
+            /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", { href: "/projects.html", children: "All Eldeco Projects" }) }),
             /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", { href: "/about.html", children: "About Eldeco Group" }) }),
             /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", { href: "/contact.html", children: "Contact Us" }) }),
             /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", { href: "https://www.eldecogroup.com/", target: "_blank", rel: "noopener", children: "Official Eldeco Group Website" }) }),
@@ -2677,7 +2684,7 @@ function HomePage() {
       /* @__PURE__ */ jsx("span", { className: "badge badge-alt", children: "Authorized Channel Partner" }),
       /* @__PURE__ */ jsx("h1", { children: "Eldeco Group Projects in Noida, Greater Noida & Yamuna Expressway" }),
       /* @__PURE__ */ jsx("p", { className: "lead", children: "Homes by Eldeco Group — North India's trusted developer since 1985 — across Sector 150 Noida, Greater Noida and the Yamuna Expressway corridor near the upcoming Noida International Airport." }),
-      /* @__PURE__ */ jsx("a", { className: "btn btn-primary", href: "#projects", children: "Explore Projects" }),
+      /* @__PURE__ */ jsx("a", { className: "btn btn-primary", href: "/projects.html", children: "Explore Projects" }),
       " ",
       /* @__PURE__ */ jsx("a", { className: "btn btn-wa", href: `https://wa.me/${WA}`, target: "_blank", rel: "noopener", children: "Chat on WhatsApp" }),
       /* @__PURE__ */ jsxs("div", { className: "stats", children: [
@@ -3127,6 +3134,101 @@ function LandingPage({ page }) {
     /* @__PURE__ */ jsx(Footer, {})
   ] });
 }
+const AREAS = ["Noida", "Greater Noida", "Yamuna Expressway"];
+function ProjectsPage() {
+  const [q, setQ] = useState("");
+  const [area, setArea] = useState("");
+  const [status, setStatus] = useState("");
+  const shown = useMemo(() => {
+    const needle = q.toLowerCase();
+    return PROJECTS.map((p) => {
+      const txt = `${p.name} ${p.location} ${p.config} ${p.area}`.toLowerCase();
+      const ok = (!needle || txt.includes(needle)) && (!area || p.area === area) && (!status || p.status === status);
+      return { p, ok };
+    });
+  }, [q, area, status]);
+  const shownCount = shown.filter((s) => s.ok).length;
+  const countIn = (a) => PROJECTS.filter((p) => p.area === a).length;
+  return /* @__PURE__ */ jsxs(Fragment, { children: [
+    /* @__PURE__ */ jsx(Header, {}),
+    /* @__PURE__ */ jsxs("main", { children: [
+      /* @__PURE__ */ jsx("section", { className: "hero", children: /* @__PURE__ */ jsxs("div", { className: "wrap", children: [
+        /* @__PURE__ */ jsx("span", { className: "badge badge-alt", children: "Authorized Channel Partner" }),
+        /* @__PURE__ */ jsx("h1", { children: "All Eldeco Group Projects in Noida, Greater Noida & Yamuna Expressway" }),
+        /* @__PURE__ */ jsxs("p", { className: "lead", children: [
+          "All ",
+          PROJECTS.length,
+          " Eldeco Group projects listed here — ",
+          countIn("Noida"),
+          " in Noida,",
+          " ",
+          countIn("Greater Noida"),
+          " in Greater Noida and ",
+          countIn("Yamuna Expressway"),
+          " on Yamuna Expressway. Prices are on request; enquire on WhatsApp for the latest price, floor plans and availability."
+        ] }),
+        /* @__PURE__ */ jsx("a", { className: "btn btn-primary", href: "#projects", children: "View Projects" }),
+        " ",
+        /* @__PURE__ */ jsx("a", { className: "btn btn-wa", href: `https://wa.me/${WA}`, target: "_blank", rel: "noopener", children: "Chat on WhatsApp" })
+      ] }) }),
+      /* @__PURE__ */ jsx("div", { className: "wrap", children: /* @__PURE__ */ jsx(Breadcrumbs, { items: [["Home", "/"], ["All Eldeco Projects", ""]] }) }),
+      /* @__PURE__ */ jsx("section", { id: "projects", children: /* @__PURE__ */ jsxs("div", { className: "wrap", children: [
+        /* @__PURE__ */ jsxs("h2", { children: [
+          "Eldeco Projects — ",
+          PROJECTS.length,
+          " Projects"
+        ] }),
+        /* @__PURE__ */ jsxs("div", { className: "controls", children: [
+          /* @__PURE__ */ jsx(
+            "input",
+            {
+              type: "search",
+              id: "q",
+              placeholder: "Search project, sector or configuration…",
+              "aria-label": "Search projects",
+              value: q,
+              onChange: (e) => setQ(e.target.value)
+            }
+          ),
+          /* @__PURE__ */ jsxs("select", { id: "f-area", "aria-label": "Filter by area", value: area, onChange: (e) => setArea(e.target.value), children: [
+            /* @__PURE__ */ jsx("option", { value: "", children: "All Areas" }),
+            AREAS.map((a) => /* @__PURE__ */ jsx("option", { children: a }, a))
+          ] }),
+          /* @__PURE__ */ jsxs("select", { id: "f-status", "aria-label": "Filter by status", value: status, onChange: (e) => setStatus(e.target.value), children: [
+            /* @__PURE__ */ jsx("option", { value: "", children: "All Status" }),
+            /* @__PURE__ */ jsx("option", { children: "Ongoing" }),
+            /* @__PURE__ */ jsx("option", { children: "New Launch" }),
+            /* @__PURE__ */ jsx("option", { children: "Completed" })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsx("div", { id: "project-grid", className: "grid", children: shown.map(({ p, ok }) => /* @__PURE__ */ jsx(ProjectCard, { p, style: ok ? void 0 : { display: "none" } }, p.slug)) }),
+        /* @__PURE__ */ jsxs("div", { id: "empty-state", className: "empty-state", hidden: shownCount !== 0, children: [
+          /* @__PURE__ */ jsx("h3", { children: "No projects match your search" }),
+          /* @__PURE__ */ jsx("p", { children: "Try a different sector or configuration — or ask us on WhatsApp, we'll find the right Eldeco home for you." }),
+          /* @__PURE__ */ jsx("a", { className: "btn btn-wa", href: `https://wa.me/${WA}`, target: "_blank", rel: "noopener", children: "Ask on WhatsApp" })
+        ] })
+      ] }) }),
+      /* @__PURE__ */ jsx("section", { id: "enquire", children: /* @__PURE__ */ jsxs("div", { className: "wrap two-col", children: [
+        /* @__PURE__ */ jsxs("div", { children: [
+          /* @__PURE__ */ jsx("h2", { children: "Enquire Now" }),
+          /* @__PURE__ */ jsx("p", { children: "Tell us which Eldeco project you're considering — we'll reply on WhatsApp with the latest price, floor plans and availability." }),
+          /* @__PURE__ */ jsxs("p", { children: [
+            "📞 Call: ",
+            /* @__PURE__ */ jsxs("a", { href: `tel:+91${PHONE}`, children: [
+              "+91 ",
+              PHONE
+            ] }),
+            /* @__PURE__ */ jsx("br", {}),
+            "💬 WhatsApp: ",
+            /* @__PURE__ */ jsx("a", { href: `https://wa.me/${WA}`, target: "_blank", rel: "noopener", children: "Chat now" })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsx("aside", { children: /* @__PURE__ */ jsx(EnquiryForm, { project: "General Enquiry — Eldeco Projects" }) })
+      ] }) })
+    ] }),
+    /* @__PURE__ */ jsx(Footer, {})
+  ] });
+}
 function AboutPage() {
   return /* @__PURE__ */ jsxs(Fragment, { children: [
     /* @__PURE__ */ jsx(Header, {}),
@@ -3159,7 +3261,7 @@ function NotFoundPage() {
       /* @__PURE__ */ jsx("p", { children: "Oops, this page does not exist. Explore Eldeco Group projects in Noida, Greater Noida & Yamuna Expressway instead." }),
       /* @__PURE__ */ jsx("a", { className: "btn btn-primary", href: "/", children: "Go to Home Page" }),
       " ",
-      /* @__PURE__ */ jsx("a", { className: "btn", href: "/#projects", children: "View Projects" })
+      /* @__PURE__ */ jsx("a", { className: "btn", href: "/projects.html", children: "View Projects" })
     ] }) }),
     /* @__PURE__ */ jsx(Footer, {})
   ] });
@@ -3240,6 +3342,27 @@ function getRoute(rawPath) {
       };
     }
   }
+  if (path === "/projects.html") {
+    return {
+      path,
+      file: "projects.html",
+      bodyClass: "",
+      head: {
+        title: "All Eldeco Group Projects in Noida, Greater Noida & Yamuna Expressway | Authorized Channel Partner",
+        desc: "All 23 Eldeco Group projects in Noida, Greater Noida & Yamuna Expressway — new launch, ongoing and completed homes with RERA details. Price on request, enquire on WhatsApp.",
+        path,
+        ogImage: CONTENT.home.ogImage,
+        lds: [
+          ldBreadcrumb([["Home", "/"], ["All Eldeco Projects", path]]),
+          {
+            ...projectListLd("All Eldeco Group Projects in Noida, Greater Noida & Yamuna Expressway", PROJECTS),
+            "@id": `${DOMAIN}/projects.html#projects`
+          }
+        ]
+      },
+      element: /* @__PURE__ */ jsx(ProjectsPage, {})
+    };
+  }
   const landingMatch = path.match(/^\/([a-z0-9-]+)\.html$/);
   if (landingMatch && landingBySlug[landingMatch[1]]) {
     const page = landingBySlug[landingMatch[1]];
@@ -3306,6 +3429,7 @@ function allRoutes() {
   const paths = [
     "/",
     ...CONTENT.areas.map((a) => `/areas/${a.slug}.html`),
+    "/projects.html",
     "/about.html",
     "/contact.html",
     ...LANDING_PAGES.map((p) => `/${p.slug}.html`),

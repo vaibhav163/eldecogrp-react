@@ -48,7 +48,7 @@ export function NotFoundPage() {
           <h1>404 — Page Not Found</h1>
           <p>Oops, this page does not exist. Explore Eldeco Group projects in Noida, Greater Noida &amp; Yamuna Expressway instead.</p>
           <a className="btn btn-primary" href="/">Go to Home Page</a>{" "}
-          <a className="btn" href="/#projects">View Projects</a>
+          <a className="btn" href="/projects.html">View Projects</a>
         </div>
       </section>
       <Footer />

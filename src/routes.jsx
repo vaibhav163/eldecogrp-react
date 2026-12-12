@@ -7,6 +7,7 @@ import HomePage from "./pages/HomePage.jsx";
 import ProjectPage from "./pages/ProjectPage.jsx";
 import AreaPage from "./pages/AreaPage.jsx";
 import LandingPage from "./pages/LandingPage.jsx";
+import ProjectsPage from "./pages/ProjectsPage.jsx";
 import { AboutPage, ContactPage, NotFoundPage } from "./pages/SimplePages.jsx";
 import {
   areaPageName,
@@ -83,6 +84,22 @@ export function getRoute(rawPath) {
       };
     }
   }
+  if (path === "/projects.html") {
+    return {
+      path, file: "projects.html", bodyClass: "",
+      head: {
+        title: "All Eldeco Group Projects in Noida, Greater Noida & Yamuna Expressway | Authorized Channel Partner",
+        desc: "All 23 Eldeco Group projects in Noida, Greater Noida & Yamuna Expressway — new launch, ongoing and completed homes with RERA details. Price on request, enquire on WhatsApp.",
+        path, ogImage: CONTENT.home.ogImage,
+        lds: [
+          ldBreadcrumb([["Home", "/"], ["All Eldeco Projects", path]]),
+          { ...projectListLd("All Eldeco Group Projects in Noida, Greater Noida & Yamuna Expressway", PROJECTS),
+            "@id": `${DOMAIN}/projects.html#projects` },
+        ],
+      },
+      element: <ProjectsPage />,
+    };
+  }
   const landingMatch = path.match(/^\/([a-z0-9-]+)\.html$/);
   if (landingMatch && landingBySlug[landingMatch[1]]) {
     const page = landingBySlug[landingMatch[1]];
@@ -134,6 +151,7 @@ export function allRoutes() {
   const paths = [
     "/",
     ...CONTENT.areas.map((a) => `/areas/${a.slug}.html`),
+    "/projects.html",
     "/about.html",
     "/contact.html",
     ...LANDING_PAGES.map((p) => `/${p.slug}.html`),

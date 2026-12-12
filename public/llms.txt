@@ -11,6 +11,7 @@
 Eldeco Group has been developing residential projects across North India since 1985, with 175+ projects delivered and 30,000+ satisfied customers (as stated on the official Eldeco website). This site lists only its projects in Noida, Greater Noida and Yamuna Expressway.
 
 ## Project areas
+- All Eldeco Projects (23 projects): https://www.eldecogrp.com/projects.html
 - Eldeco Projects in Noida (11 projects): https://www.eldecogrp.com/areas/noida.html
 - Eldeco Projects in Greater Noida (9 projects): https://www.eldecogrp.com/areas/greater-noida.html
 - Eldeco Projects in Yamuna Expressway (3 projects): https://www.eldecogrp.com/areas/yamuna-expressway.html

@@ -4,7 +4,8 @@ import { landingBySlug } from "../data/landing.js";
 import EnquiryForm from "./EnquiryForm.jsx";
 
 // Lead-capture popup — appears once per session, ~6 seconds after landing
-// on the home page, a project page, an area page or an SEO landing page.
+// on the home page, the all-projects page, a project page, an area page
+// or an SEO landing page.
 // Reuses the site's own
 // EnquiryForm, so leads go through the same EmailJS send with the same
 // WhatsApp fallback; on project pages the project is preselected.
@@ -23,7 +24,7 @@ export default function LeadPopup() {
     let eligible = false;
     let name = "Eldeco Group Projects";
     let heroImg = DEFAULT_HERO;
-    if (path === "/" || path === "/index.html") eligible = true;
+    if (path === "/" || path === "/index.html" || path === "/projects.html") eligible = true;
     const pm = path.match(/^\/projects\/([a-z0-9-]+)\.html$/);
     if (pm) {
       eligible = true;

@@ -42,9 +42,9 @@ export const CONTENT = {
     },
     {
      "@type": "ItemList",
-     "@id": "https://www.eldecogrp.com/#projects",
+     "@id": "https://www.eldecogrp.com/projects.html#projects",
      "name": "Eldeco Group Projects in Noida, Greater Noida & Yamuna Expressway",
-     "numberOfItems": 22,
+     "numberOfItems": 23,
      "itemListElement": [
       {
        "@type": "ListItem",
@@ -177,6 +177,12 @@ export const CONTENT = {
        "position": 22,
        "name": "Eldeco Green Meadows",
        "url": "https://www.eldecogrp.com/projects/eldeco-green-meadows.html"
+      },
+      {
+       "@type": "ListItem",
+       "position": 23,
+       "name": "Eldeco Quintessence",
+       "url": "https://www.eldecogrp.com/projects/eldeco-quintessence.html"
       }
      ]
     }
