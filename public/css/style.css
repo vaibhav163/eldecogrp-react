@@ -70,8 +70,6 @@ section{padding:52px 0}section.band{background:var(--bg)}h2{font-size:1.7rem;mar
 .sticky-cta{position:fixed;bottom:0;left:0;right:0;display:none;z-index:60}
 .sticky-cta a{flex:1;text-align:center;padding:14px;background:var(--gold);color:#231d00;font-weight:800;text-decoration:none}
 .sticky-cta a.wa{background:#25d366}
-.cookie-banner{position:fixed;left:12px;right:12px;bottom:64px;background:#fff;border:1px solid #d8ded9;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:16px;z-index:70;max-width:560px}
-.cookie-actions{display:flex;gap:10px;margin-top:8px}.link-btn{background:none;border:none;color:var(--green);text-decoration:underline;cursor:pointer;font:inherit}
 .toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 20px;border-radius:999px;z-index:80}
 .float-cta{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:65}
 .float-cta a{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.35rem;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .2s ease}

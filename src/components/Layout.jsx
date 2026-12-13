@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { PROJECTS } from "../data/projects.js";
 import { LANDING_PAGES } from "../data/landing.js";
 import { DISCLAIMER, PHONE, WA } from "../config.js";
-import { showToast } from "../lib/site.js";
 import LeadPopup from "./LeadPopup.jsx";
 
 export function Header() {
@@ -64,76 +63,6 @@ function Toast() {
   return (
     <div id="toast" className="toast" role="status" aria-live="polite" hidden={!visible}>
       {msg}
-    </div>
-  );
-}
-
-function CookieBanner() {
-  const [show, setShow] = useState(false);
-  const [prefsOpen, setPrefsOpen] = useState(false);
-  const [analytics, setAnalytics] = useState(false);
-  const [marketing, setMarketing] = useState(false);
-  useEffect(() => {
-    try {
-      if (!localStorage.getItem("cookie-consent")) setShow(true);
-    } catch (e) {
-      setShow(true);
-    }
-  }, []);
-  const setConsent = (v) => {
-    try {
-      localStorage.setItem("cookie-consent", JSON.stringify(v));
-    } catch (e) {}
-    setShow(false);
-    showToast("Cookie preferences saved.");
-  };
-  return (
-    <div id="cookie-banner" className="cookie-banner" hidden={!show}>
-      <p>
-        We use cookies to improve your experience and measure enquiries.{" "}
-        <button
-          id="cookie-prefs-btn"
-          type="button"
-          className="link-btn"
-          onClick={() => setPrefsOpen(!prefsOpen)}
-        >
-          Preferences
-        </button>
-      </p>
-      <div className="cookie-actions">
-        <button
-          id="cookie-accept"
-          type="button"
-          className="btn btn-primary"
-          onClick={() => setConsent({ essential: true, analytics: true, marketing: true })}
-        >
-          Accept all
-        </button>
-        <button
-          id="cookie-reject"
-          type="button"
-          className="btn"
-          onClick={() => setConsent({ essential: true, analytics: false, marketing: false })}
-        >
-          Essential only
-        </button>
-      </div>
-      <div id="cookie-prefs" hidden={!prefsOpen}>
-        <label>
-          <input type="checkbox" id="ck-analytics" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} /> Analytics cookies
-        </label>
-        <label>
-          <input type="checkbox" id="ck-marketing" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} /> Marketing cookies
-        </label>
-        <button
-          id="cookie-save"
-          type="button"
-          className="btn btn-primary"
-          onClick={() => setConsent({ essential: true, analytics, marketing })}
-        >
-          Save preferences
-        </button>
-      </div>
     </div>
   );
 }
@@ -210,7 +139,6 @@ export function Footer() {
         <a className="fc-call" href={`tel:+91${PHONE}`} aria-label="Call us">📞</a>
         <a className="fc-wa" href={`https://wa.me/${WA}`} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
       </div>
-      <CookieBanner />
       <Toast />
       <LeadPopup />
     </>
