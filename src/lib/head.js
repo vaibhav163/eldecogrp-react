@@ -16,6 +16,14 @@ export function buildHead({ title, desc, path, ogImage, robots, lds = [], projec
       '<link rel="stylesheet" href="/css/project.css">'
     : "";
   return `<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SQVEVCLS63"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SQVEVCLS63');
+</script>
 <meta name="robots" content="${esc(robotsMeta)}">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">

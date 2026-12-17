@@ -4,6 +4,146 @@
 // published as confirmed facts.
 export const BLOGS = [
   {
+    slug: "eldeco-whispers-of-wonder-sector-22d-yamuna-expressway",
+    projectSlug: "eldeco-whispers-of-wonder",
+    title: "Eldeco Whispers of Wonder: New Residential Launch in Sector 22D, Yamuna Expressway, Greater Noida",
+    metaTitle: "Eldeco Whispers of Wonder Sector 22D Yamuna Expressway — 3 BR VRV Homes, Price & RERA | Eldeco Blogs",
+    desc: "Eldeco Whispers of Wonder in Sector 22D, Yamuna Expressway, Greater Noida offers 3 BR VRV air-conditioned homes. Launched 2 September 2025, RERA UPRERAPRJ752382/09/2025, price on request — amenities, location and FAQs inside.",
+    date: "2026-12-17",
+    dateLabel: "17 December 2026",
+    cover: "/assets/images/blogs/eldeco-whispers-of-wonder-sector-22d.webp",
+    coverAlt: "Eldeco Whispers of Wonder, Sector 22D, Yamuna Expressway, Greater Noida — entrance and residential towers, artistic impression",
+    excerpt:
+      "Eldeco Whispers of Wonder brings 3 BR VRV air-conditioned homes to Sector 22D on the Yamuna Expressway, with a swimming pool, box cricket, mini football court, amphitheatre and palm tree avenue. Here are the verified project details, amenities, location advantages and RERA registration.",
+    faqs: [
+      {
+        q: "Where is Eldeco Whispers of Wonder located?",
+        a: "Eldeco Whispers of Wonder is located in Sector 22D, Yamuna Expressway, Greater Noida, Uttar Pradesh.",
+      },
+      {
+        q: "What apartment configurations are available?",
+        a: "The project offers 3 BR VRV air-conditioned homes.",
+      },
+      {
+        q: "What is the RERA registration number?",
+        a: "The project is registered under UP RERA with registration number UPRERAPRJ752382/09/2025.",
+      },
+      {
+        q: "What amenities are available?",
+        a: "The project features a swimming pool, gym, open gym, squash court, box cricket, mini football court, amphitheatre, kids' play area, palm tree avenue and multipurpose hall, among other facilities.",
+      },
+      {
+        q: "What is the price of Eldeco Whispers of Wonder?",
+        a: "The project price is available on request. Buyers can contact the sales team for the latest pricing and availability.",
+      },
+      {
+        q: "What are the nearby landmarks?",
+        a: "Nearby destinations include Jaypee Sports City, Sardar Patel Vidyalaya, Buddh International Circuit, Krishna Hospital, Gaurs International School and Galgotias University.",
+      },
+      {
+        q: "How can I enquire about the project?",
+        a: "Interested buyers can visit the official project information page or contact the sales team to request project details, floor plans, pricing information and a site visit.",
+      },
+    ],
+    bodyHtml: `
+<p>The residential real estate landscape along the Yamuna Expressway is attracting attention as Greater Noida continues to develop its infrastructure and residential facilities. With growing interest in well-connected residential locations, homebuyers are exploring properties that offer modern amenities, comfortable living spaces and convenient access to everyday facilities.</p>
+<p>Adding to the residential developments in this region is <strong>Eldeco Whispers of Wonder</strong>, a residential project by Eldeco Group located in <strong>Sector 22D, Yamuna Expressway, Greater Noida</strong>. The project offers <strong>3 BR VRV air-conditioned homes</strong>, combining contemporary residential planning with recreational facilities, landscaped surroundings and community spaces.</p>
+<p>Homebuyers exploring <a href="/projects.html"><strong>Eldeco apartments</strong></a> in Greater Noida and the Yamuna Expressway region can also explore the developer's residential portfolio, which includes a range of completed, ongoing and newly launched residential developments.</p>
+<p>Choosing an established residential community involves considering factors such as location, accessibility, recreational facilities and the surrounding neighbourhood. Buyers researching an <a href="/projects.html"><strong>Eldeco colony</strong></a> can explore different residential developments by the group to understand the available locations, configurations and lifestyle facilities.</p>
+
+<h2>Eldeco Whispers of Wonder, Greater Noida – Project Overview</h2>
+<p>Eldeco Whispers of Wonder is a residential development designed for homebuyers looking for modern living spaces in the Yamuna Expressway region. The project brings together air-conditioned residences, recreational facilities and landscaped outdoor areas to support a comfortable residential lifestyle.</p>
+<p>Located in Sector 22D, the development offers access to several educational institutions, healthcare facilities and recreational destinations in Greater Noida.</p>
+<p><strong>Project Details:</strong></p>
+<table>
+  <tbody>
+    <tr><th>Project Name</th><td>Eldeco Whispers of Wonder</td></tr>
+    <tr><th>Developer</th><td>Eldeco Group</td></tr>
+    <tr><th>Location</th><td>Sector 22D, Yamuna Expressway, Greater Noida</td></tr>
+    <tr><th>Property Type</th><td>Residential Apartments</td></tr>
+    <tr><th>Configuration</th><td>3 BR VRV Air-Conditioned Homes</td></tr>
+    <tr><th>Project Status</th><td>New Launch</td></tr>
+    <tr><th>Launch Date</th><td>2 September 2025</td></tr>
+    <tr><th>Price</th><td>On Request</td></tr>
+    <tr><th>RERA Registration</th><td>UPRERAPRJ752382/09/2025</td></tr>
+  </tbody>
+</table>
+
+<h2>A Modern Residential Concept with Thoughtfully Planned Spaces</h2>
+<p>Modern residential developments are increasingly focusing on more than just apartment interiors. Recreational spaces, landscaped surroundings and community facilities are becoming important considerations for families choosing a new home.</p>
+<p>Eldeco Whispers of Wonder brings together several lifestyle features, including landscaped green areas, a palm tree avenue, an amphitheatre and dedicated recreational facilities. These spaces provide residents with opportunities for relaxation, outdoor activities and community interaction.</p>
+<p>Homebuyers researching residential communities, including <strong>Eldeco Towne</strong>, can explore different housing options and residential developments to understand the locations and facilities available across the Eldeco portfolio.</p>
+
+<h2>Eldeco Whispers of Wonder – 3 BR VRV Air-Conditioned Homes</h2>
+<p>One of the key residential offerings at Eldeco Whispers of Wonder is its 3 BR VRV air-conditioned home configuration.</p>
+<p>VRV (Variable Refrigerant Volume) is an air-conditioning technology that regulates refrigerant flow according to cooling requirements. It is commonly used in modern buildings where flexible climate control is an important consideration.</p>
+<p>For homebuyers exploring air-conditioned apartments in Greater Noida, understanding the cooling system, its specifications and maintenance requirements can help in making an informed decision.</p>
+
+<h2>Lifestyle Amenities and Recreational Facilities</h2>
+<p>Amenities play an important role in shaping the residential experience. Eldeco Whispers of Wonder includes a range of recreational, fitness and community facilities designed to support different lifestyle preferences.</p>
+<p>The officially listed amenities include:</p>
+<ul>
+  <li><strong>Fitness facilities:</strong> Open gym and gymnasium.</li>
+  <li><strong>Sports facilities:</strong> Squash court, multipurpose court, box cricket and mini football court.</li>
+  <li><strong>Swimming pool:</strong> A dedicated swimming facility for recreation.</li>
+  <li><strong>Outdoor spaces:</strong> Peripheral greens and palm tree avenue.</li>
+  <li><strong>Community spaces:</strong> Amphitheatre and double-height multipurpose hall.</li>
+  <li><strong>Children's facilities:</strong> Dedicated kids' play area.</li>
+  <li><strong>Social recreation:</strong> Pool table room and pre-function hall.</li>
+  <li><strong>Everyday convenience:</strong> Convenience retail and school bus waiting area.</li>
+</ul>
+
+<h2>Eldeco Group's Residential Portfolio</h2>
+<p>Eldeco Group has developed several residential communities across Noida and Greater Noida. One example is <a href="/projects/eldeco-ananda.html"><strong>Eldeco Ananda apartments</strong></a>, a completed residential development located in Sector 48, Noida.</p>
+<p>Exploring previously developed properties can help homebuyers understand the group's presence across different residential locations and the range of residential options available.</p>
+
+<h2>About Eldeco Group</h2>
+<p>Before selecting a residential property, homebuyers often research the developer's background, experience and completed developments. Those looking for information about the <a href="/about.html"><strong>Eldeco Group owner</strong></a>, its leadership and corporate background can explore the company's history and organisational information on the About Eldeco Group page.</p>
+<p>The group has a presence across several North Indian cities and has developed residential townships, high-rise condominiums and other real estate developments.</p>
+
+<h2>Eldeco Whispers of Wonder Location and Connectivity</h2>
+<p>Location is one of the important factors homebuyers consider when selecting a residential property. Sector 22D, situated along the Yamuna Expressway in Greater Noida, provides access to several educational, healthcare and recreational destinations.</p>
+<p>Nearby destinations include:</p>
+<table>
+  <thead><tr><th>Nearby Destination</th><th>Approximate Distance</th></tr></thead>
+  <tbody>
+    <tr><td>Jaypee Sports City</td><td>0.5 km</td></tr>
+    <tr><td>Sardar Patel Vidyalaya (Jaypee Group)</td><td>1.1 km</td></tr>
+    <tr><td>Buddh International Circuit</td><td>3 km</td></tr>
+    <tr><td>Krishna Hospital</td><td>4.5 km</td></tr>
+    <tr><td>Gaurs International School</td><td>5.3 km</td></tr>
+    <tr><td>Galgotias University</td><td>5.9 km</td></tr>
+  </tbody>
+</table>
+<p>The Yamuna Expressway also provides regional road connectivity towards Greater Noida and Agra.</p>
+
+<h2>Eldeco Whispers of Wonder Price and Booking Details</h2>
+<p>The price of Eldeco Whispers of Wonder is currently listed as <strong>Price on Request</strong>.</p>
+<p>Homebuyers interested in purchasing a 3 BR VRV air-conditioned residence can enquire about the following details:</p>
+<ul>
+  <li>Latest apartment pricing.</li>
+  <li>Available residential units.</li>
+  <li>Approved floor plans and apartment sizes.</li>
+  <li>Payment plans and booking procedure.</li>
+  <li>Applicable additional charges.</li>
+  <li>Site visit arrangements.</li>
+</ul>
+
+<h2>RERA Registration and Project Details</h2>
+<p>Eldeco Whispers of Wonder is registered under Uttar Pradesh RERA with registration number <strong>UPRERAPRJ752382/09/2025</strong>.</p>
+<p>Prospective homebuyers should verify the project's registration details, approved plans, payment schedule and other relevant documents through the official <a href="https://www.up-rera.in/" target="_blank" rel="noopener">UP RERA portal</a> before making a booking.</p>
+
+<h2>Is Eldeco Whispers of Wonder Worth Exploring?</h2>
+<p>For homebuyers exploring residential properties along the Yamuna Expressway, Eldeco Whispers of Wonder offers a combination of 3 BR VRV air-conditioned homes, recreational facilities and a location in Sector 22D, Greater Noida.</p>
+<p>Homebuyers interested in exploring more residential opportunities can browse the complete list of <a href="/projects.html"><strong>Eldeco projects</strong></a> across Noida, Greater Noida and the Yamuna Expressway. Comparing different developments, locations, apartment configurations and amenities can help buyers identify a property that suits their requirements.</p>
+<p>To explore the project further, visit the <a href="/projects/eldeco-whispers-of-wonder.html">Eldeco Whispers of Wonder project page</a> and enquire about the latest availability and booking details.</p>
+
+<h2>Explore Eldeco Whispers of Wonder</h2>
+<p>Discover 3 BR VRV air-conditioned homes in Sector 22D, Yamuna Expressway, Greater Noida.</p>
+<p>Visit the <a href="/projects/eldeco-whispers-of-wonder.html">project page</a> and enquire today for the latest project details, pricing and availability, or call or WhatsApp <strong>8799756026</strong>.</p>
+`,
+  },
+  {
     slug: "eldeco-quintessence-new-launch-greater-noida-2027",
     title: "Eldeco Quintessence: Upcoming Luxury Residential Launch in Sigma 3, Greater Noida",
     metaTitle: "Eldeco Quintessence New Launch in Greater Noida — 3 & 4 BHK in Sigma 3 | Eldeco Blogs",

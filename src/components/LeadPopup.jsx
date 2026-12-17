@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { PROJECTS } from "../data/projects.js";
 import { landingBySlug } from "../data/landing.js";
+import { blogBySlug } from "../data/blogs.js";
 import EnquiryForm from "./EnquiryForm.jsx";
 
 // Lead-capture popup — appears once per session, ~6 seconds after landing
@@ -35,6 +36,15 @@ export default function LeadPopup() {
       }
     }
     if (/^\/areas\/[a-z0-9-]+\.html$/.test(path)) eligible = true;
+    const bm = path.match(/^\/blogs\/([a-z0-9-]+)\.html$/);
+    if (bm && blogBySlug[bm[1]] && blogBySlug[bm[1]].projectSlug) {
+      const p = PROJECTS.find((x) => x.slug === blogBySlug[bm[1]].projectSlug);
+      if (p) {
+        eligible = true;
+        name = p.name;
+        if (p.images && p.images.hero) heroImg = p.images.hero;
+      }
+    }
     const lm = path.match(/^\/([a-z0-9-]+)\.html$/);
     if (lm && landingBySlug[lm[1]]) {
       eligible = true;
