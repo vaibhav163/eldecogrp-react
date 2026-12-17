@@ -12,7 +12,7 @@ export const BLOGS = [
     date: "2026-12-17",
     dateLabel: "17 December 2026",
     cover: "/assets/images/blogs/eldeco-whispers-of-wonder-sector-22d.webp",
-    coverAlt: "Eldeco Whispers of Wonder, Sector 22D, Yamuna Expressway, Greater Noida — entrance and residential towers, artistic impression",
+    coverAlt: "Eldeco Whispers of Wonder, Sector 22D, Yamuna Expressway, Greater Noida — entrance and residential towers",
     excerpt:
       "Eldeco Whispers of Wonder brings 3 BR VRV air-conditioned homes to Sector 22D on the Yamuna Expressway, with a swimming pool, box cricket, mini football court, amphitheatre and palm tree avenue. Here are the verified project details, amenities, location advantages and RERA registration.",
     faqs: [
@@ -55,19 +55,7 @@ export const BLOGS = [
 <p>Eldeco Whispers of Wonder is a residential development designed for homebuyers looking for modern living spaces in the Yamuna Expressway region. The project brings together air-conditioned residences, recreational facilities and landscaped outdoor areas to support a comfortable residential lifestyle.</p>
 <p>Located in Sector 22D, the development offers access to several educational institutions, healthcare facilities and recreational destinations in Greater Noida.</p>
 <p><strong>Project Details:</strong></p>
-<table>
-  <tbody>
-    <tr><th>Project Name</th><td>Eldeco Whispers of Wonder</td></tr>
-    <tr><th>Developer</th><td>Eldeco Group</td></tr>
-    <tr><th>Location</th><td>Sector 22D, Yamuna Expressway, Greater Noida</td></tr>
-    <tr><th>Property Type</th><td>Residential Apartments</td></tr>
-    <tr><th>Configuration</th><td>3 BR VRV Air-Conditioned Homes</td></tr>
-    <tr><th>Project Status</th><td>New Launch</td></tr>
-    <tr><th>Launch Date</th><td>2 September 2025</td></tr>
-    <tr><th>Price</th><td>On Request</td></tr>
-    <tr><th>RERA Registration</th><td>UPRERAPRJ752382/09/2025</td></tr>
-  </tbody>
-</table>
+<figure><img src="/assets/images/blogs/eldeco-whispers-of-wonder-project-details.webp" alt="Eldeco Whispers of Wonder project details — Developer: Eldeco Group; Location: Sector 22D, Yamuna Expressway, Greater Noida; Property Type: Residential Apartments; Configuration: 3 BR VRV Air-Conditioned Homes; Project Status: New Launch; Launch Date: 2 September 2025; Price: On Request" width="1440" height="880" loading="lazy" style="width:100%;height:auto" /></figure>
 
 <h2>A Modern Residential Concept with Thoughtfully Planned Spaces</h2>
 <p>Modern residential developments are increasingly focusing on more than just apartment interiors. Recreational spaces, landscaped surroundings and community facilities are becoming important considerations for families choosing a new home.</p>
@@ -104,17 +92,7 @@ export const BLOGS = [
 <h2>Eldeco Whispers of Wonder Location and Connectivity</h2>
 <p>Location is one of the important factors homebuyers consider when selecting a residential property. Sector 22D, situated along the Yamuna Expressway in Greater Noida, provides access to several educational, healthcare and recreational destinations.</p>
 <p>Nearby destinations include:</p>
-<table>
-  <thead><tr><th>Nearby Destination</th><th>Approximate Distance</th></tr></thead>
-  <tbody>
-    <tr><td>Jaypee Sports City</td><td>0.5 km</td></tr>
-    <tr><td>Sardar Patel Vidyalaya (Jaypee Group)</td><td>1.1 km</td></tr>
-    <tr><td>Buddh International Circuit</td><td>3 km</td></tr>
-    <tr><td>Krishna Hospital</td><td>4.5 km</td></tr>
-    <tr><td>Gaurs International School</td><td>5.3 km</td></tr>
-    <tr><td>Galgotias University</td><td>5.9 km</td></tr>
-  </tbody>
-</table>
+<figure><img src="/assets/images/blogs/eldeco-whispers-of-wonder-nearby-distances.webp" alt="Eldeco Whispers of Wonder nearby destinations and approximate distances — Jaypee Sports City 0.5 km, Sardar Patel Vidyalaya (Jaypee Group) 1.1 km, Buddh International Circuit 3 km, Krishna Hospital 4.5 km, Gaurs International School 5.3 km, Galgotias University 5.9 km" width="1440" height="790" loading="lazy" style="width:100%;height:auto" /></figure>
 <p>The Yamuna Expressway also provides regional road connectivity towards Greater Noida and Agra.</p>
 
 <h2>Eldeco Whispers of Wonder Price and Booking Details</h2>

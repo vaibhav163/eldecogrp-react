@@ -65,7 +65,7 @@ export function BlogPostPage({ post }) {
             <p className="loc">{post.dateLabel}</p>
             <figure>
               <img src={post.cover} alt={post.coverAlt} style={{ width: "100%", height: "auto" }} />
-              <figcaption>Artistic impression.</figcaption>
+              
             </figure>
             <div dangerouslySetInnerHTML={{ __html: post.bodyHtml }} />
             {post.faqs && post.faqs.length > 0 && (
