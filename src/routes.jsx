@@ -5,8 +5,7 @@ import { LANDING_PAGES, NOIDA_2BHK_FAQS, NOIDA_3BHK_FAQS, GREATER_NOIDA_3BHK_FAQ
 import { BLOGS, blogBySlug } from "./data/blogs.js";
 import { DOMAIN } from "./config.js";
 import HomePage, { HOME_FAQS } from "./pages/HomePage.jsx";
-import ProjectPage from "./pages/ProjectPage.jsx";
-import LiveGreensPage, { LG_FAQS } from "./pages/LiveGreensPage.jsx";
+import ProjectTemplate, { projectFaqs } from "./pages/ProjectTemplate.jsx";
 import AreaPage from "./pages/AreaPage.jsx";
 import LandingPage, { DESIGN_FAQS } from "./pages/LandingPage.jsx";
 import ProjectsPage from "./pages/ProjectsPage.jsx";
@@ -68,9 +67,9 @@ export function getRoute(rawPath) {
       head: {
         title: projectTitle(p), desc, path,
         ogImage: DOMAIN + p.images.hero, projectFonts: true,
-        lds: [ldBreadcrumb(projectBreadcrumbItems(p)), projectListingLd(p, desc), faqLd(p.slug === "eldeco-live-by-the-greens" ? LG_FAQS : p.faqs)],
+        lds: [ldBreadcrumb(projectBreadcrumbItems(p)), projectListingLd(p, desc), faqLd(projectFaqs(p))],
       },
-      element: p.slug === "eldeco-live-by-the-greens" ? <LiveGreensPage /> : <ProjectPage p={p} />,
+      element: <ProjectTemplate p={p} />,
     };
   }
   const areaMatch = path.match(/^\/areas\/([a-z0-9-]+)\.html$/);

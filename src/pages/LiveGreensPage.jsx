@@ -290,6 +290,7 @@ const CSS = `
  .lg-logo b{font-size:1.25rem}
 }
 `;
+export const LG_CSS = CSS;
 
 const I = {
   pin: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a227" strokeWidth="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>,
@@ -312,6 +313,7 @@ const I = {
   book: <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8c877" strokeWidth="1.5"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2v14"/></svg>,
   cal: <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8c877" strokeWidth="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>,
 };
+export const LG_ICONS = I;
 
 function LeadForm({ kind }) {
   const ref = useRef(null);
