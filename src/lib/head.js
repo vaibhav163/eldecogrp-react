@@ -9,12 +9,13 @@ export function buildHead({ title, desc, path, ogImage, robots, lds = [], projec
   const ldHtml = lds
     .map((ld) => `<script type="application/ld+json">${JSON.stringify(ld)}</script>`)
     .join("");
-  const fonts = projectFonts
-    ? '<link rel="preconnect" href="https://fonts.googleapis.com">' +
-      '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
-      '<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">' +
-      '<link rel="stylesheet" href="/css/project.css">'
-    : "";
+  // New design (18 Dec 2026) uses Marcellus/Montserrat site-wide;
+  // project.css stays project-pages only.
+  const fonts =
+    '<link rel="preconnect" href="https://fonts.googleapis.com">' +
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
+    '<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">' +
+    (projectFonts ? '<link rel="stylesheet" href="/css/project.css">' : "");
   return `<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SQVEVCLS63"></script>

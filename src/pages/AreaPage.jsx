@@ -1,7 +1,8 @@
 import React from "react";
 import { PROJECTS } from "../data/projects.js";
 import { WA } from "../config.js";
-import { Header, Footer, Breadcrumbs } from "../components/Layout.jsx";
+import { Breadcrumbs } from "../components/Layout.jsx";
+import { NewHeader, NewFooter, ND_CSS } from "../components/NewLayout.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
 import { AreaDesignPage } from "./LandingPage.jsx";
 
@@ -13,8 +14,9 @@ export default function AreaPage({ area }) {
 function LegacyAreaPage({ area }) {
   const projects = PROJECTS.filter((p) => p.area === area.area);
   return (
-    <>
-      <Header />
+    <div className="nd">
+      <style>{ND_CSS}</style>
+      <NewHeader />
       <main>
         <section className="hero">
           <div className="wrap">
@@ -42,7 +44,7 @@ function LegacyAreaPage({ area }) {
           </div>
         </section>
       </main>
-      <Footer />
-    </>
+      <NewFooter />
+    </div>
   );
 }

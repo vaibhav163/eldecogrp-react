@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { PHONE, WA } from "../config.js";
-import { Header, Footer, Breadcrumbs } from "../components/Layout.jsx";
+import { Breadcrumbs } from "../components/Layout.jsx";
+import { NewHeader, NewFooter, ND_CSS } from "../components/NewLayout.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
 import EnquiryForm from "../components/EnquiryForm.jsx";
 import { NOIDA_2BHK_FAQS, NOIDA_3BHK_FAQS, GREATER_NOIDA_3BHK_FAQS } from "../data/landing.js";
@@ -612,8 +613,9 @@ function BhkLandingPage({ page, matchesOverride = null }) {
   const locations = typeof cfg.locations === "function" ? cfg.locations(bySlug) : cfg.locations;
 
   return (
-    <>
-      <Header />
+    <div className="nd">
+      <style>{ND_CSS}</style>
+      <NewHeader />
       <main className="noida2">
         <style>{noidaStyles}</style>
 
@@ -864,8 +866,8 @@ function BhkLandingPage({ page, matchesOverride = null }) {
       </main>
       {/* Lead popup disabled on BHK pages: they already have an enquiry
           form, so the popup would cover the hero and duplicate the form. */}
-      <Footer hidePopup />
-    </>
+      <NewFooter hidePopup />
+    </div>
   );
 }
 
@@ -884,8 +886,9 @@ export default function LandingPage({ page }) {
   const matches = page.matches();
   const alternatives = page.alternatives ? page.alternatives() : [];
   return (
-    <>
-      <Header />
+    <div className="nd">
+      <style>{ND_CSS}</style>
+      <NewHeader />
       <main>
         <section className="hero">
           <div className="wrap">
@@ -945,7 +948,7 @@ export default function LandingPage({ page }) {
           </div>
         </section>
       </main>
-      <Footer />
-    </>
+      <NewFooter />
+    </div>
   );
 }

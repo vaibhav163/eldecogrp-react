@@ -10,7 +10,7 @@ import AreaPage from "./pages/AreaPage.jsx";
 import LandingPage, { DESIGN_FAQS } from "./pages/LandingPage.jsx";
 import ProjectsPage from "./pages/ProjectsPage.jsx";
 import { BlogListPage, BlogPostPage } from "./pages/BlogPages.jsx";
-import { AboutPage, ContactPage, NotFoundPage } from "./pages/SimplePages.jsx";
+import { AboutPage, ContactPage, NotFoundPage, CONTACT_FAQS } from "./pages/SimplePages.jsx";
 import {
   areaPageName,
   faqLd,
@@ -180,7 +180,7 @@ export function getRoute(rawPath) {
       head: {
         title: CONTENT.contact.title, desc: CONTENT.contact.desc, path,
         ogImage: CONTENT.contact.ogImage,
-        lds: [ldBreadcrumb([["Home", "/"], ["Contact Us", path]])],
+        lds: [ldBreadcrumb([["Home", "/"], ["Contact Us", path]]), faqLd(CONTACT_FAQS)],
       },
       element: <ContactPage />,
     };

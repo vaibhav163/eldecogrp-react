@@ -443,7 +443,7 @@ export default function HomePage() {
         <div className="hp-stats">
           <div className="wrap">
             <div className="hp-stat"><b>Since 1985</b><span>Developer legacy</span></div>
-            <div className="hp-stat"><b>175+</b><span>Projects Delivered</span></div>
+            <div className="hp-stat"><b>200+</b><span>Projects Delivered</span></div>
             <div className="hp-stat"><b>30,000+</b><span>Families</span></div>
             <div className="hp-stat"><b>23</b><span>Regional projects listed</span></div>
           </div>
@@ -590,7 +590,7 @@ export default function HomePage() {
             <p>Explore <strong>Eldeco residential projects in Noida, Greater Noida and Yamuna Expressway</strong>, including apartments designed for different family needs, lifestyles and budgets.</p>
             <div className="hp-about-stats">
               <div><b>Since 1985</b><span>Real Estate Legacy</span></div>
-              <div><b>175+</b><span>Projects Delivered</span></div>
+              <div><b>200+</b><span>Projects Delivered</span></div>
               <div><b>30,000+</b><span>Customers</span></div>
             </div>
             <a className="btn btn-solid" href="/about.html">Read More About Eldeco Group →</a>
