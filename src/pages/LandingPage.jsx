@@ -78,6 +78,7 @@ const noidaStyles = `
 .noida2 .n-tabs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 0 34px}
 .noida2 .n-tabs button{border:1.5px solid #b9d2bd;color:var(--n-ink);background:#fff;border-radius:999px;padding:11px 30px;font:inherit;font-size:14.5px;font-weight:650;cursor:pointer;min-height:46px}
 .noida2 .n-tabs button[aria-pressed="true"]{background:var(--n-green);border-color:var(--n-green);color:#fff}
+.noida2 .n-empty-note{max-width:860px;margin:0 auto 30px;background:#fff8e6;border:1.5px solid var(--n-gold);border-radius:14px;padding:18px 22px;font-size:15.5px;line-height:1.65;color:var(--n-ink);text-align:center}
 .noida2 .n-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .noida2 .n-pcard{background:#fff;border:1px solid var(--n-line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(11,61,42,.07)}
 .noida2 .n-pcard-media{position:relative}
@@ -579,13 +580,35 @@ export const DESIGN_FAQS = Object.fromEntries(
 function BhkLandingPage({ page, matchesOverride = null }) {
   const cfg = DESIGN_PAGES[page.slug];
   const matches = matchesOverride || page.matches();
+  // Zero-match pages (e.g. New Launch in Noida, Commercial) show their
+  // clearly-labelled alternatives as the card list instead of an empty grid.
+  const display = matches.length
+    ? matches
+    : page.alternatives
+      ? page.alternatives()
+      : [];
   const [filter, setFilter] = useState("all");
   const isLive = (p) => p.status === "Ongoing" || p.status === "New Launch";
-  const visible = matches.filter(
-    (p) => filter === "all" || (filter === "ongoing" ? isLive(p) : p.status === "Completed")
-  );
-  const bySlug = Object.fromEntries(matches.map((p) => [p.slug, p]));
-  const enquireProject = bySlug[cfg.enquireSlug] || matches[0];
+  const tabs = cfg.tabs || [
+    ["all", "All Projects"],
+    ["ongoing", cfg.ongoingLabel],
+    ["completed", "Completed Projects"],
+  ];
+  const tabKind = Object.fromEntries(tabs.map(([id, , kind]) => [id, kind || id]));
+  const matchesFilter = (p, f) => {
+    const kind = tabKind[f] || f;
+    if (kind === "all") return true;
+    if (kind === "ongoing") return isLive(p);
+    if (kind === "completed") return p.status === "Completed";
+    if (kind === "newlaunch") return p.status === "New Launch";
+    if (kind === "live-ongoing") return p.status === "Ongoing";
+    if (kind.startsWith("area:")) return p.area === kind.slice(5);
+    if (kind.startsWith("loc:")) return p.location.includes(kind.slice(4));
+    return true;
+  };
+  const visible = display.filter((p) => matchesFilter(p, filter));
+  const bySlug = Object.fromEntries(display.map((p) => [p.slug, p]));
+  const enquireProject = bySlug[cfg.enquireSlug] || display[0];
   const locations = typeof cfg.locations === "function" ? cfg.locations(bySlug) : cfg.locations;
 
   return (
@@ -665,12 +688,15 @@ function BhkLandingPage({ page, matchesOverride = null }) {
         <section id="projects" className="n-section n-tint">
           <div className="n-wrap">
             <div className="n-center">
-              <p className="n-eyebrow">Explore Eldeco Residences</p>
+              <p className="n-eyebrow">{cfg.featuredEyebrow || "Explore Eldeco Residences"}</p>
               <h2>{cfg.featuredTitle}</h2>
               <p>{cfg.featuredBody}</p>
             </div>
+            {matches.length === 0 && cfg.emptyNote && (
+              <div className="n-empty-note">{cfg.emptyNote}</div>
+            )}
             <div className="n-tabs" role="group" aria-label="Filter projects by status">
-              {[["all", "All Projects"], ["ongoing", cfg.ongoingLabel], ["completed", "Completed Projects"]].map(([id, label]) => (
+              {tabs.map(([id, label]) => (
                 <button type="button" key={id} aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>
               ))}
             </div>
@@ -734,7 +760,7 @@ function BhkLandingPage({ page, matchesOverride = null }) {
               <p>{cfg.priceBody}</p>
             </div>
             <div className="n-price-feats">
-              {[["pin", "Multiple Prime Locations"], ["building", "Ongoing & Completed Projects"], ["sofa", "Modern Lifestyle Amenities"], ["coins", "Options for Different Budgets"]].map(([icon, label]) => (
+              {(cfg.priceFeats || [["pin", "Multiple Prime Locations"], ["building", "Ongoing & Completed Projects"], ["sofa", "Modern Lifestyle Amenities"], ["coins", "Options for Different Budgets"]]).map(([icon, label]) => (
                 <div className="n-price-feat" key={label}><span className="n-ico"><Ico name={icon} size={27} /></span>{label}</div>
               ))}
             </div>
@@ -803,7 +829,7 @@ function BhkLandingPage({ page, matchesOverride = null }) {
                   <EnquiryForm
                     project={cfg.formProject}
                     variant="noida2"
-                    options={matches.map((p) => p.name)}
+                    options={display.map((p) => p.name)}
                   />
                 </div>
               </aside>
