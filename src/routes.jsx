@@ -4,7 +4,7 @@ import { CONTENT } from "./data/content.js";
 import { LANDING_PAGES, NOIDA_2BHK_FAQS, NOIDA_3BHK_FAQS, GREATER_NOIDA_3BHK_FAQS, landingBySlug } from "./data/landing.js";
 import { BLOGS, blogBySlug } from "./data/blogs.js";
 import { DOMAIN } from "./config.js";
-import HomePage from "./pages/HomePage.jsx";
+import HomePage, { HOME_FAQS } from "./pages/HomePage.jsx";
 import ProjectPage from "./pages/ProjectPage.jsx";
 import AreaPage from "./pages/AreaPage.jsx";
 import LandingPage, { DESIGN_FAQS } from "./pages/LandingPage.jsx";
@@ -53,7 +53,7 @@ export function getRoute(rawPath) {
         title: CONTENT.home.title, desc: CONTENT.home.desc, path: "/",
         ogImage: CONTENT.home.ogImage,
         preloadImage: "/assets/images/projects/eldeco-live-by-the-greens/hero.webp",
-        lds: [CONTENT.home.graph, faqLd(CONTENT.home.faqs)],
+        lds: [CONTENT.home.graph, faqLd(HOME_FAQS)],
       },
       element: <HomePage />,
     };
