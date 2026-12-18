@@ -109,7 +109,7 @@ export default function EnquiryForm({ project = "", variant = "standard", onSucc
                 {o}
               </option>
             ))}
-            <option value="General Enquiry — 2 BHK Flats in Noida">General Enquiry</option>
+            <option value={`General Enquiry — ${project || "Eldeco Projects"}`}>General Enquiry</option>
           </select>
         </label>
         <label>

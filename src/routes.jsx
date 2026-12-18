@@ -7,7 +7,7 @@ import { DOMAIN } from "./config.js";
 import HomePage from "./pages/HomePage.jsx";
 import ProjectPage from "./pages/ProjectPage.jsx";
 import AreaPage from "./pages/AreaPage.jsx";
-import LandingPage from "./pages/LandingPage.jsx";
+import LandingPage, { DESIGN_FAQS } from "./pages/LandingPage.jsx";
 import ProjectsPage from "./pages/ProjectsPage.jsx";
 import { BlogListPage, BlogPostPage } from "./pages/BlogPages.jsx";
 import { AboutPage, ContactPage, NotFoundPage } from "./pages/SimplePages.jsx";
@@ -80,7 +80,7 @@ export function getRoute(rawPath) {
         path, file: `areas/${area.slug}.html`, bodyClass: "",
         head: {
           title: area.title, desc: area.desc, path, ogImage: area.ogImage,
-          lds: [ldBreadcrumb([["Home", "/"], [area.h1, path]]), itemListLd(area)],
+          lds: [ldBreadcrumb([["Home", "/"], [area.h1, path]]), itemListLd(area), ...(DESIGN_FAQS[`areas/${area.slug}`] ? [faqLd(DESIGN_FAQS[`areas/${area.slug}`])] : [])],
         },
         element: <AreaPage area={area} />,
       };
@@ -155,6 +155,9 @@ export function getRoute(rawPath) {
           ...(page.slug === "2-bhk-flats-in-noida" ? [faqLd(NOIDA_2BHK_FAQS)] : []),
           ...(page.slug === "3-bhk-flats-in-noida" ? [faqLd(NOIDA_3BHK_FAQS)] : []),
           ...(page.slug === "3-bhk-flats-in-greater-noida" ? [faqLd(GREATER_NOIDA_3BHK_FAQS)] : []),
+          ...(DESIGN_FAQS[page.slug] && !["2-bhk-flats-in-noida", "3-bhk-flats-in-noida", "3-bhk-flats-in-greater-noida"].includes(page.slug)
+            ? [faqLd(DESIGN_FAQS[page.slug])]
+            : []),
         ],
       },
       element: <LandingPage page={page} />,

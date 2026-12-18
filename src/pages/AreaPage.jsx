@@ -3,8 +3,14 @@ import { PROJECTS } from "../data/projects.js";
 import { WA } from "../config.js";
 import { Header, Footer, Breadcrumbs } from "../components/Layout.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
+import { AreaDesignPage } from "./LandingPage.jsx";
 
 export default function AreaPage({ area }) {
+  // All three area pages use the approved coded landing design.
+  return <AreaDesignPage area={area} />;
+}
+
+function LegacyAreaPage({ area }) {
   const projects = PROJECTS.filter((p) => p.area === area.area);
   return (
     <>

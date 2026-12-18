@@ -4,6 +4,8 @@ import { Header, Footer, Breadcrumbs } from "../components/Layout.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
 import EnquiryForm from "../components/EnquiryForm.jsx";
 import { NOIDA_2BHK_FAQS, NOIDA_3BHK_FAQS, GREATER_NOIDA_3BHK_FAQS } from "../data/landing.js";
+import { PROJECTS } from "../data/projects.js";
+import { NEW_DESIGN_PAGES } from "./designConfigs.jsx";
 
 // Page-scoped redesign of /2-bhk-flats-in-noida.html from the owner's
 // design-reference images. Every heading, card, button, tab, accordion and
@@ -240,6 +242,17 @@ const CONFIG_LABEL = {
   "eldeco-mystic-greens": "2 & 3 BHK Apartments",
   "eldeco-the-castle": "3 BHK Apartments",
   "eldeco-riviera": "2 & 3 BHK Apartments",
+  "eldeco-echoes-of-eden": "3 BHK VRV Air-Conditioned Homes",
+  "eldeco-whispers-of-wonder": "3 BHK VRV Air-Conditioned Homes",
+  "eldeco-ballads-of-bliss": "3 BHK Premium Residences",
+  "eldeco-magnolia-park": "Residential Apartments",
+  "eldeco-the-studio": "Studio Apartments",
+  "eldeco-utopia": "Premium Residences",
+  "eldeco-the-klasse": "Premium Residences",
+  "eldeco-ananda": "Premium Homes",
+  "eldeco-golf-view-apartments": "Residential Apartments",
+  "eldeco-residency-greens": "Residential Apartments",
+  "eldeco-green-meadows": "Residential Apartments",
 };
 
 // Config for the coded BHK landing design (approved on 2 BHK Noida,
@@ -557,9 +570,15 @@ const BHK_PAGES = {
   },
 };
 
-function BhkLandingPage({ page }) {
-  const cfg = BHK_PAGES[page.slug];
-  const matches = page.matches();
+// BHK pages above + 4 BHK / residential / area pages (designConfigs.jsx).
+const DESIGN_PAGES = { ...BHK_PAGES, ...NEW_DESIGN_PAGES };
+export const DESIGN_FAQS = Object.fromEntries(
+  Object.entries(DESIGN_PAGES).map(([slug, c]) => [slug, c.faqs])
+);
+
+function BhkLandingPage({ page, matchesOverride = null }) {
+  const cfg = DESIGN_PAGES[page.slug];
+  const matches = matchesOverride || page.matches();
   const [filter, setFilter] = useState("all");
   const isLive = (p) => p.status === "Ongoing" || p.status === "New Launch";
   const visible = matches.filter(
@@ -567,7 +586,7 @@ function BhkLandingPage({ page }) {
   );
   const bySlug = Object.fromEntries(matches.map((p) => [p.slug, p]));
   const enquireProject = bySlug[cfg.enquireSlug] || matches[0];
-  const locations = cfg.locations(bySlug);
+  const locations = typeof cfg.locations === "function" ? cfg.locations(bySlug) : cfg.locations;
 
   return (
     <>
@@ -824,9 +843,18 @@ function BhkLandingPage({ page }) {
   );
 }
 
+// Area pages (/areas/*.html) in the same coded design.
+export function AreaDesignPage({ area }) {
+  const STATUS_ORDER = { "New Launch": 0, Ongoing: 1, Completed: 2 };
+  const matches = PROJECTS.filter((p) => p.area === area.area).sort(
+    (a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status]
+  );
+  return <BhkLandingPage page={{ slug: `areas/${area.slug}` }} matchesOverride={matches} />;
+}
+
 // All other landing pages retain the existing shared template.
 export default function LandingPage({ page }) {
-  if (BHK_PAGES[page.slug]) return <BhkLandingPage page={page} />;
+  if (DESIGN_PAGES[page.slug]) return <BhkLandingPage page={page} />;
   const matches = page.matches();
   const alternatives = page.alternatives ? page.alternatives() : [];
   return (

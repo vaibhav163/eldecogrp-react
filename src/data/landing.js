@@ -286,6 +286,43 @@ export const LANDING_PAGES = [
     altHeading: "Also Worth a Look — Ongoing & New Launch 4 BHK Options Nearby",
   },
   {
+    slug: "residential-projects-in-greater-noida",
+    label: "Residential Projects in Greater Noida",
+    h1: "Residential Projects in Greater Noida",
+    title:
+      "Residential Projects in Greater Noida — Eldeco New Launch, Ongoing & Completed Homes | Authorized Channel Partner",
+    desc: "All 9 Eldeco residential projects in Greater Noida — new launches 7 Peaks Residences (Omicron 1A) and Quintessence (Sigma 3), ongoing La Vida Bella in Sector 12, plus completed homes in Sector Pi, Omicron 1 & Omega 1. Price on request; enquire on WhatsApp.",
+    lead: "All 9 Eldeco Group residential projects in Greater Noida — new launch and ongoing first, then completed.",
+    matches: () => pick((p) => inArea("Greater Noida")(p) && isResidential(p)),
+    matchHeading: "All Eldeco Residential Projects in Greater Noida",
+    intro: (m) => {
+      const nl = m.filter(isNewLaunch).length;
+      const live = m.filter(isLive).length;
+      return (
+        `<p>Eldeco Group has <strong>${m.length} residential projects in Greater Noida</strong> on our list. <strong>${nl} are new launches</strong> — 7 Peaks Residences in Omicron 1A and Quintessence in Sigma 3 — <strong>${live - nl} is ongoing</strong> (La Vida Bella, Sector 12), and the other ${m.length - live} are completed residential projects across Sector Pi, Sector Omicron 1 and Sector Omega 1.</p>` +
+        `<p>Every project below links to its detail page with configuration, amenities and location advantages. Prices are on request — call or WhatsApp <strong>8799756026</strong> for price, availability and site visits.</p>`
+      );
+    },
+    alternatives: null,
+    altHeading: null,
+  },
+  {
+    slug: "residential-projects-in-yamuna-expressway",
+    label: "Residential Projects in Yamuna Expressway",
+    h1: "Residential Projects in Yamuna Expressway",
+    title:
+      "Residential Projects in Yamuna Expressway — Eldeco New Launch Homes in Sector 22D | Authorized Channel Partner",
+    desc: "Eldeco residential projects on Yamuna Expressway — 3 new launch 3 BHK homes in Sector 22D: Echoes Of Eden, Whispers Of Wonder & Ballads Of Bliss, near Jewar Airport. RERA details, price on request; enquire on WhatsApp.",
+    lead: "All 3 Eldeco Group residential projects on the Yamuna Expressway — new launch 3 BHK homes in Sector 22D.",
+    matches: () => pick((p) => inArea("Yamuna Expressway")(p) && isResidential(p)),
+    matchHeading: "All Eldeco Residential Projects on Yamuna Expressway",
+    intro: (m) =>
+      `<p>Eldeco Group has <strong>${m.length} residential projects on the Yamuna Expressway</strong> on our list, all new launches in Sector 22D — <strong>Echoes Of Eden</strong>, <strong>Whispers Of Wonder</strong> and <strong>Ballads Of Bliss</strong>, each offering 3 BHK homes. All three are RERA-registered; the RERA number of each project is given on its detail page and can be verified at up-rera.in.</p>` +
+      `<p>Every project below links to its detail page with configuration, amenities and location advantages. Prices are on request — call or WhatsApp <strong>8799756026</strong> for price, floor plans and a site visit to Sector 22D.</p>`,
+    alternatives: null,
+    altHeading: null,
+  },
+  {
     slug: "upcoming-eldeco-projects-2027",
     label: "Upcoming Eldeco Projects 2027",
     h1: "Upcoming Eldeco Projects to Watch in 2027",
