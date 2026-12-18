@@ -3,7 +3,7 @@ import { PHONE, WA } from "../config.js";
 import { Header, Footer, Breadcrumbs } from "../components/Layout.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
 import EnquiryForm from "../components/EnquiryForm.jsx";
-import { NOIDA_2BHK_FAQS } from "../data/landing.js";
+import { NOIDA_2BHK_FAQS, NOIDA_3BHK_FAQS, GREATER_NOIDA_3BHK_FAQS } from "../data/landing.js";
 
 // Page-scoped redesign of /2-bhk-flats-in-noida.html from the owner's
 // design-reference images. Every heading, card, button, tab, accordion and
@@ -17,7 +17,7 @@ const noidaStyles = `
 .noida2 .n-section{padding:64px 0}
 .noida2 h1,.noida2 h2,.noida2 h3{color:var(--n-ink);line-height:1.16;margin:0 0 14px;overflow-wrap:break-word}
 .noida2 img{max-width:100%}
-.noida2 h1{font-size:clamp(36px,3.7vw,53px);font-weight:800;letter-spacing:-1.2px;white-space:nowrap}
+.noida2 h1{font-size:clamp(36px,3.7vw,53px);font-weight:800;letter-spacing:-1.2px;text-wrap:balance}
 .noida2 h2{font-size:clamp(28px,3.1vw,40px);font-weight:800;letter-spacing:-.6px}
 .noida2 h3{font-size:19px;font-weight:750}
 .noida2 p{font-size:16px;line-height:1.68;margin:0 0 14px;color:var(--n-muted)}
@@ -233,9 +233,332 @@ const CONFIG_LABEL = {
   "eldeco-edge": "1 – 2 BHK Apartments",
   "eldeco-inspire": "2 – 3 BHK + Study Apartments",
   "eldeco-olympia": "2 – 3 BHK Apartments",
+  "eldeco-sylvan-view": "3 – 4 BHK Duplex Penthouses",
+  "eldeco-7-peaks-residences": "3 & 4 BHK Residences",
+  "eldeco-quintessence": "3 & 4 BHK Apartments",
+  "eldeco-la-vida-bella": "3 & 4 BHK Premium Residences",
+  "eldeco-mystic-greens": "2 & 3 BHK Apartments",
+  "eldeco-the-castle": "3 BHK Apartments",
+  "eldeco-riviera": "2 & 3 BHK Apartments",
 };
 
-function Noida2BhkPage({ page }) {
+// Config for the coded BHK landing design (approved on 2 BHK Noida,
+// reused for both 3 BHK pages with text/images changed per page).
+// Every project fact below matches src/data/projects.js / landing.js.
+const BHK_PAGES = {
+  "2-bhk-flats-in-noida": {
+    city: "Noida",
+    areaHref: "/areas/noida.html",
+    crumb: "2 BHK Flats in Noida",
+    eyebrow: "Discover Your Ideal Home in Noida",
+    h1: "2 BHK Flats in Noida",
+    lead: "Explore thoughtfully designed 2 BHK apartments by Eldeco, with modern amenities, excellent connectivity and a comfortable lifestyle.",
+    heroImg: "/assets/images/landing/2bhk-hero.webp",
+    heroAlt: "Eldeco residential towers with landscaped greens in Noida",
+    strip: [["building", "Premium Apartments"], ["pin", "Prime Locations"], ["key", "Ready-to-Move Options"], ["leaf", "Modern Amenities"]],
+    whyEyebrow: "Your Next Home in Noida",
+    whyTitle: "Why Choose a 2 BHK Flat in Noida?",
+    whyImg: "/assets/images/landing/2bhk-living.webp",
+    whyAlt: "Living room of a 2 BHK flat in Noida",
+    whyBody: (
+      <>
+        Looking to buy a <strong>2 BHK flat in Noida</strong>? Noida offers a perfect mix of modern
+        infrastructure, excellent connectivity and a quality lifestyle. From{" "}
+        <strong>2 BHK apartments in Noida</strong> for end-use to investment options, the city has a wide
+        range of choices including <strong>ready-to-move 2 BHK flats in Noida</strong> and new residential
+        projects in prime locations like <strong>Sector 150, Sector 119</strong> and the{" "}
+        <strong>Noida Expressway</strong>.
+      </>
+    ),
+    benefits: [
+      ["road", "Excellent Connectivity", "Seamless access to metro, expressways and major roads."],
+      ["leaf", "Green & Planned Sectors", "Well-developed, low-density residential neighbourhoods."],
+      ["cap", "Top Social Infrastructure", "Reputed schools, hospitals, malls and everyday conveniences."],
+      ["chart", "Strong Investment Value", "Growing demand for quality homes and long-term appreciation."],
+    ],
+    popular: [
+      ["2 BHK Flats in Noida", "#projects", "all"],
+      ["2 BHK Apartments in Noida", "#projects", "all"],
+      ["Buy 2 BHK Flat in Noida", "#enquire", null],
+      ["Noida 2 BHK Flat Price", "#noida-price", null],
+      ["2 BHK Ready-to-Move Flats in Noida", "#projects", "completed"],
+    ],
+    featuredTitle: "Featured 2 BHK Projects in Noida",
+    featuredBody: (
+      <>
+        Discover Eldeco's residential projects offering well-designed <strong>2 BHK flats in Noida</strong>{" "}
+        across prime locations, with modern amenities, trusted development and a quality living environment.
+      </>
+    ),
+    ongoingLabel: "Ongoing Projects",
+    locationsTitle: "Best Locations to Buy 2 BHK Flats in Noida",
+    locationsBody: "Choose from Noida's most sought-after residential sectors, known for excellent connectivity, modern infrastructure and a high quality of living.",
+    locations: (bySlug) => [
+      {
+        name: "Sector 150", badge: "Sector 150, Noida",
+        img: bySlug["eldeco-live-by-the-greens"]?.images.hero,
+        alt: "Eldeco Live By The Greens, Sector 150, Noida",
+        text: "A green and well-planned sector with premium residential developments, wide roads and easy access to the Noida–Greater Noida Expressway.",
+        feats: [["leaf", "Green Surroundings"], ["road", "Smooth Connectivity"], ["building", "Modern Communities"]],
+        href: "/projects/eldeco-live-by-the-greens.html",
+      },
+      {
+        name: "Sector 119", badge: "Sector 119, Noida",
+        img: bySlug["eldeco-aamantran"]?.images.hero,
+        alt: "Eldeco Aamantran, Sector 119, Noida",
+        text: "A well-established residential hub in Noida with quality apartment options, social infrastructure and a peaceful living environment.",
+        feats: [["cap", "Reputed Schools"], ["shield", "Healthcare Facilities"], ["building", "Retail & Daily Needs"]],
+        href: "#projects", filter: "completed",
+      },
+      {
+        name: "Noida Expressway", badge: "Noida Expressway",
+        img: "/assets/images/landing/2bhk-expressway.webp",
+        alt: "Noida Expressway residential corridor",
+        text: "A high-growth corridor offering excellent connectivity, modern residential projects and easy access to key business and leisure hubs.",
+        feats: [["road", "Metro Access"], ["refresh", "Quick Connectivity"], ["chart", "High Growth Potential"]],
+        href: "/projects/eldeco-olympia.html",
+      },
+    ],
+    priceTitle: "2 BHK Flat Price in Noida",
+    priceBody: (
+      <>
+        Compare residential options across key locations, project status and configurations to find a{" "}
+        <strong>2 BHK home</strong> that fits your needs.
+      </>
+    ),
+    priceTableTitle: "2 BHK Flats in Noida – Price Overview",
+    priceRows: [
+      ["Sector 150, Noida", "Ongoing Project", true, "2 & 3 BHK"],
+      ["Sector 119, Noida", "Completed Project", false, "2 – 4 BHK"],
+      ["Sector 93A, Noida", "Completed Project", false, "2 – 3 BHK"],
+    ],
+    priceNote: <>Prices and availability are subject to change. Get the latest details for <strong>2 BHK flats in Noida</strong> by connecting with our team.</>,
+    ready: {
+      img: "/assets/images/landing/2bhk-ready.webp",
+      alt: "Ready-to-move 2 BHK flat living room in Noida",
+      title: "Ready-to-Move 2 BHK Flats in Noida",
+      body: "Explore completed Eldeco projects with resale and immediate possession options in prime locations.",
+      btn: "Check Availability →",
+    },
+    faqSub: "Get answers to common queries about 2 BHK flats in Noida, Eldeco projects, pricing, availability and buying process.",
+    faqs: NOIDA_2BHK_FAQS,
+    formProject: "2 BHK Flats in Noida",
+    enquireSlug: "eldeco-live-by-the-greens",
+    ctaTitle: "Explore 2 BHK Flats in Noida",
+    ctaBody: "Get the latest price, floor plans, availability and site visit assistance for Eldeco projects in Noida.",
+    ctaImg: "/assets/images/landing/2bhk-cta.webp",
+    ctaAlt: "Eldeco residential towers in Noida at dusk",
+  },
+  "3-bhk-flats-in-noida": {
+    city: "Noida",
+    areaHref: "/areas/noida.html",
+    crumb: "3 BHK Flats in Noida",
+    eyebrow: "Discover Your Ideal Home in Noida",
+    h1: "3 BHK Flats in Noida",
+    lead: "Explore spacious 3 BHK apartments by Eldeco in Sector 150, Sector 119 and Sector 93A Expressway — ongoing and ready-to-move options with modern amenities.",
+    heroImg: "/assets/images/projects/eldeco-live-by-the-greens/gallery-1.webp",
+    heroAlt: "Eldeco Live By The Greens entrance and landscaped greens, Sector 150, Noida",
+    strip: [["building", "Spacious Apartments"], ["pin", "Prime Locations"], ["key", "Ready-to-Move Options"], ["leaf", "Modern Amenities"]],
+    whyEyebrow: "Your Next Home in Noida",
+    whyTitle: "Why Choose a 3 BHK Flat in Noida?",
+    whyImg: "/assets/images/projects/eldeco-live-by-the-greens/gallery-3.webp",
+    whyAlt: "Clubhouse lounge at Eldeco Live By The Greens, Sector 150, Noida",
+    whyBody: (
+      <>
+        Looking to buy a <strong>3 BHK flat in Noida</strong>? A 3 BHK gives growing families an extra room for
+        parents, children or work from home, without leaving the city's best-connected sectors. Eldeco{" "}
+        <strong>3 BHK apartments in Noida</strong> range from the ongoing{" "}
+        <strong>Live By The Greens in Sector 150</strong> to{" "}
+        <strong>ready-to-move 3 BHK flats in Sector 119 and Sector 93A Expressway</strong> — five real projects,
+        each with its status shown clearly below.
+      </>
+    ),
+    benefits: [
+      ["road", "Excellent Connectivity", "Seamless access to metro, expressways and major roads."],
+      ["sofa", "Room for the Whole Family", "An extra bedroom for parents, kids or a home office."],
+      ["cap", "Top Social Infrastructure", "Reputed schools, hospitals, malls and everyday conveniences."],
+      ["chart", "Strong Investment Value", "Growing demand for quality homes and long-term appreciation."],
+    ],
+    popular: [
+      ["3 BHK Flats in Noida", "#projects", "all"],
+      ["3 BHK Apartments in Noida", "#projects", "all"],
+      ["Buy 3 BHK Flat in Noida", "#enquire", null],
+      ["Noida 3 BHK Flat Price", "#noida-price", null],
+      ["3 BHK Ready-to-Move Flats in Noida", "#projects", "completed"],
+    ],
+    featuredTitle: "Featured 3 BHK Projects in Noida",
+    featuredBody: (
+      <>
+        Discover Eldeco's residential projects offering well-designed <strong>3 BHK flats in Noida</strong>{" "}
+        across prime locations, with modern amenities, trusted development and a quality living environment.
+      </>
+    ),
+    ongoingLabel: "Ongoing Projects",
+    locationsTitle: "Best Locations to Buy 3 BHK Flats in Noida",
+    locationsBody: "Choose from Noida's most sought-after residential sectors, known for excellent connectivity, modern infrastructure and a high quality of living.",
+    locations: (bySlug) => [
+      {
+        name: "Sector 150", badge: "Sector 150, Noida",
+        img: "/assets/images/projects/eldeco-live-by-the-greens/gallery-2.webp",
+        alt: "Central greens at Eldeco Live By The Greens, Sector 150, Noida",
+        text: "A green, low-density sector with the ongoing Live By The Greens — wide roads and easy access to the Noida–Greater Noida Expressway.",
+        feats: [["leaf", "Green Surroundings"], ["road", "Smooth Connectivity"], ["building", "Modern Communities"]],
+        href: "/projects/eldeco-live-by-the-greens.html",
+      },
+      {
+        name: "Sector 119", badge: "Sector 119, Noida",
+        img: bySlug["eldeco-aamantran"]?.images.hero,
+        alt: "Eldeco Aamantran, Sector 119, Noida",
+        text: "A well-established residential hub with completed Eldeco projects — Aamantran and Inspire — and a peaceful living environment.",
+        feats: [["cap", "Reputed Schools"], ["shield", "Healthcare Facilities"], ["building", "Retail & Daily Needs"]],
+        href: "#projects", filter: "completed",
+      },
+      {
+        name: "Sector 93A Expressway", badge: "Sector 93A, Noida",
+        img: bySlug["eldeco-olympia"]?.images.hero,
+        alt: "Eldeco Olympia, Sector 93A Expressway, Noida",
+        text: "An expressway-facing corridor with completed Eldeco Olympia and Sylvan View duplex penthouses, close to Sector 18 and Mahamaya Flyover.",
+        feats: [["road", "Expressway Access"], ["refresh", "Quick Connectivity"], ["chart", "High Growth Potential"]],
+        href: "/projects/eldeco-olympia.html",
+      },
+    ],
+    priceTitle: "3 BHK Flat Price in Noida",
+    priceBody: (
+      <>
+        Compare residential options across key locations, project status and configurations to find a{" "}
+        <strong>3 BHK home</strong> that fits your needs.
+      </>
+    ),
+    priceTableTitle: "3 BHK Flats in Noida – Price Overview",
+    priceRows: [
+      ["Sector 150, Noida", "Ongoing Project", true, "2 & 3 BHK"],
+      ["Sector 119, Noida", "Completed Project", false, "2 – 4 BHK"],
+      ["Sector 93A, Noida", "Completed Project", false, "2 – 4 BHK"],
+    ],
+    priceNote: <>Prices and availability are subject to change. Get the latest details for <strong>3 BHK flats in Noida</strong> by connecting with our team.</>,
+    ready: {
+      img: "/assets/images/projects/eldeco-live-by-the-greens/gallery-6.webp",
+      alt: "Swimming pool at Eldeco Live By The Greens, Sector 150, Noida",
+      title: "Ready-to-Move 3 BHK Flats in Noida",
+      body: "Explore completed Eldeco projects in Sector 119 and Sector 93A with resale and immediate possession options in prime locations.",
+      btn: "Check Availability →",
+    },
+    faqSub: "Get answers to common queries about 3 BHK flats in Noida, Eldeco projects, pricing, availability and buying process.",
+    faqs: NOIDA_3BHK_FAQS,
+    formProject: "3 BHK Flats in Noida",
+    enquireSlug: "eldeco-live-by-the-greens",
+    ctaTitle: "Explore 3 BHK Flats in Noida",
+    ctaBody: "Get the latest price, floor plans, availability and site visit assistance for Eldeco projects in Noida.",
+    ctaImg: "/assets/images/projects/eldeco-live-by-the-greens/hero.webp",
+    ctaAlt: "Eldeco Live By The Greens towers in Sector 150, Noida at dusk",
+  },
+  "3-bhk-flats-in-greater-noida": {
+    city: "Greater Noida",
+    areaHref: "/areas/greater-noida.html",
+    crumb: "3 BHK Flats in Greater Noida",
+    eyebrow: "Discover Your Ideal Home in Greater Noida",
+    h1: "3 BHK Flats in Greater Noida",
+    lead: "Explore new launch, ongoing and ready-to-move 3 BHK apartments by Eldeco in Omicron 1A, Sigma 3, Sector 12 and Sector Pi, Greater Noida.",
+    heroImg: "/assets/images/projects/eldeco-7-peaks-residences/hero.webp",
+    heroAlt: "Eldeco 7 Peaks Residences towers in Omicron 1A, Greater Noida",
+    strip: [["building", "New Launch Options"], ["pin", "Prime Locations"], ["key", "Ready-to-Move Options"], ["leaf", "Modern Amenities"]],
+    whyEyebrow: "Your Next Home in Greater Noida",
+    whyTitle: "Why Choose a 3 BHK Flat in Greater Noida?",
+    whyImg: "/assets/images/projects/eldeco-7-peaks-residences/gallery-6.webp",
+    whyAlt: "Living room at Eldeco 7 Peaks Residences, Omicron 1A, Greater Noida",
+    whyBody: (
+      <>
+        Looking to buy a <strong>3 BHK flat in Greater Noida</strong>? Greater Noida offers wider roads, greener
+        sectors and newer projects than most of NCR. Eldeco <strong>3 BHK apartments in Greater Noida</strong>{" "}
+        include two <strong>new launches — 7 Peaks Residences in Omicron 1A and Quintessence in Sigma 3</strong>,
+        the ongoing <strong>La Vida Bella in Sector 12</strong>, and completed options in Omicron 1 and Sector Pi.
+      </>
+    ),
+    benefits: [
+      ["road", "Excellent Connectivity", "Noida–Greater Noida Expressway, metro and major roads."],
+      ["leaf", "Green & Planned Sectors", "Wide roads, parks and low-density neighbourhoods."],
+      ["cap", "Top Social Infrastructure", "Reputed schools, hospitals, malls and everyday conveniences."],
+      ["chart", "Strong Investment Value", "New launches with growing demand and appreciation potential."],
+    ],
+    popular: [
+      ["3 BHK Flats in Greater Noida", "#projects", "all"],
+      ["3 BHK Apartments in Greater Noida", "#projects", "all"],
+      ["Buy 3 BHK Flat in Greater Noida", "#enquire", null],
+      ["Greater Noida 3 BHK Flat Price", "#noida-price", null],
+      ["3 BHK New Launch in Greater Noida", "#projects", "ongoing"],
+    ],
+    featuredTitle: "Featured 3 BHK Projects in Greater Noida",
+    featuredBody: (
+      <>
+        Discover Eldeco's residential projects offering well-designed{" "}
+        <strong>3 BHK flats in Greater Noida</strong> across prime locations, with modern amenities, trusted
+        development and a quality living environment.
+      </>
+    ),
+    ongoingLabel: "New Launch & Ongoing",
+    locationsTitle: "Best Locations to Buy 3 BHK Flats in Greater Noida",
+    locationsBody: "Choose from Greater Noida's most sought-after residential sectors, known for excellent connectivity, modern infrastructure and a high quality of living.",
+    locations: (bySlug) => [
+      {
+        name: "Omicron 1A", badge: "Omicron 1A, Greater Noida",
+        img: "/assets/images/projects/eldeco-7-peaks-residences/gallery-4.webp",
+        alt: "Pool deck at Eldeco 7 Peaks Residences, Omicron 1A, Greater Noida",
+        text: "Home to the new launch 7 Peaks Residences, near the Pari Chowk side of Greater Noida with expressway and metro connectivity.",
+        feats: [["leaf", "Green Surroundings"], ["road", "Smooth Connectivity"], ["building", "Modern Communities"]],
+        href: "/projects/eldeco-7-peaks-residences.html",
+      },
+      {
+        name: "Sigma 3", badge: "Sigma 3, Greater Noida",
+        img: bySlug["eldeco-quintessence"]?.images.hero,
+        alt: "Eldeco Quintessence, Sigma 3, Greater Noida",
+        text: "The new launch Eldeco Quintessence brings 3 & 4 BHK apartments to Sigma 3, close to Pari Chowk, hospitals and the expressways.",
+        feats: [["cap", "Reputed Schools"], ["shield", "Healthcare Facilities"], ["building", "Retail & Daily Needs"]],
+        href: "/projects/eldeco-quintessence.html",
+      },
+      {
+        name: "Sector 12", badge: "Sector 12, Greater Noida",
+        img: bySlug["eldeco-la-vida-bella"]?.images.hero,
+        alt: "Eldeco La Vida Bella, Sector 12, Greater Noida",
+        text: "An established Greater Noida sector with the ongoing La Vida Bella 3 & 4 BHK premium residences and settled social infrastructure.",
+        feats: [["road", "Metro Access"], ["refresh", "Quick Connectivity"], ["chart", "High Growth Potential"]],
+        href: "/projects/eldeco-la-vida-bella.html",
+      },
+    ],
+    priceTitle: "3 BHK Flat Price in Greater Noida",
+    priceBody: (
+      <>
+        Compare residential options across key locations, project status and configurations to find a{" "}
+        <strong>3 BHK home</strong> that fits your needs.
+      </>
+    ),
+    priceTableTitle: "3 BHK Flats in Greater Noida – Price Overview",
+    priceRows: [
+      ["Omicron 1A, Greater Noida", "New Launch", true, "3 & 4 BHK"],
+      ["Sigma 3, Greater Noida", "New Launch", true, "3 & 4 BHK"],
+      ["Sector 12, Greater Noida", "Ongoing Project", true, "3 & 4 BHK"],
+      ["Sector Pi, Greater Noida", "Completed Project", false, "2 – 3 BHK"],
+    ],
+    priceNote: <>Prices and availability are subject to change. Get the latest details for <strong>3 BHK flats in Greater Noida</strong> by connecting with our team.</>,
+    ready: {
+      img: "/assets/images/projects/eldeco-7-peaks-residences/gallery-2.webp",
+      alt: "Lagoon-style pool and greens at Eldeco 7 Peaks Residences, Greater Noida",
+      title: "New Launch 3 BHK Flats in Greater Noida",
+      body: "Explore the new launch 7 Peaks Residences and Quintessence, plus ready-to-move options in Omicron 1 and Sector Pi.",
+      btn: "Check Availability →",
+    },
+    faqSub: "Get answers to common queries about 3 BHK flats in Greater Noida, Eldeco projects, pricing, availability and buying process.",
+    faqs: GREATER_NOIDA_3BHK_FAQS,
+    formProject: "3 BHK Flats in Greater Noida",
+    enquireSlug: "eldeco-7-peaks-residences",
+    ctaTitle: "Explore 3 BHK Flats in Greater Noida",
+    ctaBody: "Get the latest price, floor plans, availability and site visit assistance for Eldeco projects in Greater Noida.",
+    ctaImg: "/assets/images/projects/eldeco-quintessence/gallery-1.webp",
+    ctaAlt: "Eldeco Quintessence, Sigma 3, Greater Noida",
+  },
+};
+
+function BhkLandingPage({ page }) {
+  const cfg = BHK_PAGES[page.slug];
   const matches = page.matches();
   const [filter, setFilter] = useState("all");
   const isLive = (p) => p.status === "Ongoing" || p.status === "New Launch";
@@ -243,44 +566,8 @@ function Noida2BhkPage({ page }) {
     (p) => filter === "all" || (filter === "ongoing" ? isLive(p) : p.status === "Completed")
   );
   const bySlug = Object.fromEntries(matches.map((p) => [p.slug, p]));
-  const heroProject = bySlug["eldeco-live-by-the-greens"] || matches[0];
-
-  const locations = [
-    {
-      name: "Sector 150",
-      badge: "Sector 150, Noida",
-      img: bySlug["eldeco-live-by-the-greens"]?.images.hero,
-      alt: "Eldeco Live By The Greens, Sector 150, Noida",
-      text: "A green and well-planned sector with premium residential developments, wide roads and easy access to the Noida–Greater Noida Expressway.",
-      feats: [["leaf", "Green Surroundings"], ["road", "Smooth Connectivity"], ["building", "Modern Communities"]],
-      href: "/projects/eldeco-live-by-the-greens.html",
-    },
-    {
-      name: "Sector 119",
-      badge: "Sector 119, Noida",
-      img: bySlug["eldeco-aamantran"]?.images.hero,
-      alt: "Eldeco Aamantran, Sector 119, Noida",
-      text: "A well-established residential hub in Noida with quality apartment options, social infrastructure and a peaceful living environment.",
-      feats: [["cap", "Reputed Schools"], ["shield", "Healthcare Facilities"], ["building", "Retail & Daily Needs"]],
-      href: "#projects",
-      onClick: () => setFilter("completed"),
-    },
-    {
-      name: "Noida Expressway",
-      badge: "Noida Expressway",
-      img: "/assets/images/landing/2bhk-expressway.webp",
-      alt: "Noida Expressway residential corridor",
-      text: "A high-growth corridor offering excellent connectivity, modern residential projects and easy access to key business and leisure hubs.",
-      feats: [["road", "Metro Access"], ["refresh", "Quick Connectivity"], ["chart", "High Growth Potential"]],
-      href: "/projects/eldeco-olympia.html",
-    },
-  ];
-
-  const priceRows = [
-    ["Sector 150, Noida", "Ongoing Project", true, "2 & 3 BHK"],
-    ["Sector 119, Noida", "Completed Project", false, "2 – 4 BHK"],
-    ["Sector 93A, Noida", "Completed Project", false, "2 – 3 BHK"],
-  ];
+  const enquireProject = bySlug[cfg.enquireSlug] || matches[0];
+  const locations = cfg.locations(bySlug);
 
   return (
     <>
@@ -293,15 +580,12 @@ function Noida2BhkPage({ page }) {
           <div className="n-hero-grid">
             <div className="n-hero-copy">
               <nav className="n-crumb" aria-label="Breadcrumb">
-                <a href="/">⌂ Home</a> &nbsp;›&nbsp; <a href="/areas/noida.html">Noida</a> &nbsp;›&nbsp;{" "}
-                <strong>2 BHK Flats in Noida</strong>
+                <a href="/">⌂ Home</a> &nbsp;›&nbsp; <a href={cfg.areaHref}>{cfg.city}</a> &nbsp;›&nbsp;{" "}
+                <strong>{cfg.crumb}</strong>
               </nav>
-              <p className="n-eyebrow n-rule">Discover Your Ideal Home in Noida</p>
-              <h1>2 BHK Flats in Noida</h1>
-              <p className="n-lead">
-                Explore thoughtfully designed 2 BHK apartments by Eldeco, with modern amenities, excellent
-                connectivity and a comfortable lifestyle.
-              </p>
+              <p className="n-eyebrow n-rule">{cfg.eyebrow}</p>
+              <h1>{cfg.h1}</h1>
+              <p className="n-lead">{cfg.lead}</p>
               <div className="n-actions">
                 <a className="n-btn" href="#projects">Explore Projects →</a>
                 <a className="n-btn n-btn-outline" href="#enquire">Get Price Details</a>
@@ -312,7 +596,7 @@ function Noida2BhkPage({ page }) {
               </a>
             </div>
             <div className="n-hero-photo">
-              <img src="/assets/images/landing/2bhk-hero.webp" alt="Eldeco residential towers with landscaped greens in Noida" fetchPriority="high" />
+              <img src={cfg.heroImg} alt={cfg.heroAlt} fetchPriority="high" />
             </div>
           </div>
         </section>
@@ -320,7 +604,7 @@ function Noida2BhkPage({ page }) {
         {/* Feature strip */}
         <div className="n-strip">
           <div className="n-wrap">
-            {[["building", "Premium Apartments"], ["pin", "Prime Locations"], ["key", "Ready-to-Move Options"], ["leaf", "Modern Amenities"]].map(([icon, label]) => (
+            {cfg.strip.map(([icon, label]) => (
               <div className="n-strip-item" key={label}><Ico name={icon} size={30} /><span>{label}</span></div>
             ))}
           </div>
@@ -331,26 +615,14 @@ function Noida2BhkPage({ page }) {
           <div className="n-wrap">
             <div className="n-split">
               <div className="n-why-photo">
-                <img src="/assets/images/landing/2bhk-living.webp" alt="Living room of a 2 BHK flat in Noida" loading="lazy" />
+                <img src={cfg.whyImg} alt={cfg.whyAlt} loading="lazy" />
               </div>
               <div>
-                <p className="n-eyebrow n-rule">Your Next Home in Noida</p>
-                <h2>Why Choose a 2 BHK Flat in Noida?</h2>
-                <p>
-                  Looking to buy a <strong>2 BHK flat in Noida</strong>? Noida offers a perfect mix of modern
-                  infrastructure, excellent connectivity and a quality lifestyle. From{" "}
-                  <strong>2 BHK apartments in Noida</strong> for end-use to investment options, the city has a wide
-                  range of choices including <strong>ready-to-move 2 BHK flats in Noida</strong> and new residential
-                  projects in prime locations like <strong>Sector 150, Sector 119</strong> and the{" "}
-                  <strong>Noida Expressway</strong>.
-                </p>
+                <p className="n-eyebrow n-rule">{cfg.whyEyebrow}</p>
+                <h2>{cfg.whyTitle}</h2>
+                <p>{cfg.whyBody}</p>
                 <div className="n-benefits">
-                  {[
-                    ["road", "Excellent Connectivity", "Seamless access to metro, expressways and major roads."],
-                    ["leaf", "Green & Planned Sectors", "Well-developed, low-density residential neighbourhoods."],
-                    ["cap", "Top Social Infrastructure", "Reputed schools, hospitals, malls and everyday conveniences."],
-                    ["chart", "Strong Investment Value", "Growing demand for quality homes and long-term appreciation."],
-                  ].map(([icon, title, desc]) => (
+                  {cfg.benefits.map(([icon, title, desc]) => (
                     <div className="n-benefit" key={title}>
                       <span className="n-ico"><Ico name={icon} size={27} /></span>
                       <div><h3>{title}</h3><p>{desc}</p></div>
@@ -363,11 +635,9 @@ function Noida2BhkPage({ page }) {
             {/* Popular searches */}
             <div className="n-popular">
               <span className="n-pop-label">Popular Searches</span>
-              <a href="#projects" onClick={() => setFilter("all")}>2 BHK Flats in Noida</a>
-              <a href="#projects" onClick={() => setFilter("all")}>2 BHK Apartments in Noida</a>
-              <a href="#enquire">Buy 2 BHK Flat in Noida</a>
-              <a href="#noida-price">Noida 2 BHK Flat Price</a>
-              <a href="#projects" onClick={() => setFilter("completed")}>2 BHK Ready-to-Move Flats in Noida</a>
+              {cfg.popular.map(([label, href, f]) => (
+                <a key={label} href={href} onClick={f ? () => setFilter(f) : undefined}>{label}</a>
+              ))}
             </div>
           </div>
         </section>
@@ -377,14 +647,11 @@ function Noida2BhkPage({ page }) {
           <div className="n-wrap">
             <div className="n-center">
               <p className="n-eyebrow">Explore Eldeco Residences</p>
-              <h2>Featured 2 BHK Projects in Noida</h2>
-              <p>
-                Discover Eldeco's residential projects offering well-designed <strong>2 BHK flats in Noida</strong>{" "}
-                across prime locations, with modern amenities, trusted development and a quality living environment.
-              </p>
+              <h2>{cfg.featuredTitle}</h2>
+              <p>{cfg.featuredBody}</p>
             </div>
             <div className="n-tabs" role="group" aria-label="Filter projects by status">
-              {[["all", "All Projects"], ["ongoing", "Ongoing Projects"], ["completed", "Completed Projects"]].map(([id, label]) => (
+              {[["all", "All Projects"], ["ongoing", cfg.ongoingLabel], ["completed", "Completed Projects"]].map(([id, label]) => (
                 <button type="button" key={id} aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>
               ))}
             </div>
@@ -413,11 +680,8 @@ function Noida2BhkPage({ page }) {
           <div className="n-wrap">
             <div className="n-center">
               <p className="n-eyebrow">Explore Prime Locations</p>
-              <h2>Best Locations to Buy 2 BHK Flats in Noida</h2>
-              <p>
-                Choose from Noida's most sought-after residential sectors, known for excellent connectivity, modern
-                infrastructure and a high quality of living.
-              </p>
+              <h2>{cfg.locationsTitle}</h2>
+              <p>{cfg.locationsBody}</p>
             </div>
             <div className="n-grid3">
               {locations.map((loc) => (
@@ -434,7 +698,7 @@ function Noida2BhkPage({ page }) {
                         <div key={label}><Ico name={icon} size={22} />{label}</div>
                       ))}
                     </div>
-                    <a className="n-btn" href={loc.href} onClick={loc.onClick}>Explore Projects →</a>
+                    <a className="n-btn" href={loc.href} onClick={loc.filter ? () => setFilter(loc.filter) : undefined}>Explore Projects →</a>
                   </div>
                 </article>
               ))}
@@ -447,11 +711,8 @@ function Noida2BhkPage({ page }) {
           <div className="n-wrap">
             <div className="n-center">
               <p className="n-eyebrow">Price Guide &amp; Availability</p>
-              <h2>2 BHK Flat Price in Noida</h2>
-              <p>
-                Compare residential options across key locations, project status and configurations to find a{" "}
-                <strong>2 BHK home</strong> that fits your needs.
-              </p>
+              <h2>{cfg.priceTitle}</h2>
+              <p>{cfg.priceBody}</p>
             </div>
             <div className="n-price-feats">
               {[["pin", "Multiple Prime Locations"], ["building", "Ongoing & Completed Projects"], ["sofa", "Modern Lifestyle Amenities"], ["coins", "Options for Different Budgets"]].map(([icon, label]) => (
@@ -461,14 +722,14 @@ function Noida2BhkPage({ page }) {
             <div className="n-price-grid">
               <div>
                 <div className="n-table-card">
-                  <h3>2 BHK Flats in Noida – Price Overview</h3>
+                  <h3>{cfg.priceTableTitle}</h3>
                   <div className="n-table-scroll">
                     <table>
                       <thead>
                         <tr><th>Location</th><th>Project Type</th><th>Configuration</th><th>Price (Indicative)</th></tr>
                       </thead>
                       <tbody>
-                        {priceRows.map(([loc, type, ongoing, config]) => (
+                        {cfg.priceRows.map(([loc, type, ongoing, config]) => (
                           <tr key={loc}>
                             <td><strong>{loc}</strong></td>
                             <td><span className={`n-status${ongoing ? " n-status-ongoing" : ""}`}>{type}</span></td>
@@ -480,19 +741,14 @@ function Noida2BhkPage({ page }) {
                     </table>
                   </div>
                 </div>
-                <p className="n-note">
-                  ⓘ Prices and availability are subject to change. Get the latest details for{" "}
-                  <strong>2 BHK flats in Noida</strong> by connecting with our team.
-                </p>
+                <p className="n-note">ⓘ {cfg.priceNote}</p>
               </div>
               <article className="n-ready">
-                <img src="/assets/images/landing/2bhk-ready.webp" alt="Ready-to-move 2 BHK flat living room in Noida" loading="lazy" />
+                <img src={cfg.ready.img} alt={cfg.ready.alt} loading="lazy" />
                 <div className="n-ready-body">
-                  <h3>Ready-to-Move 2 BHK Flats in Noida</h3>
-                  <p>
-                    Explore completed Eldeco projects with resale and immediate possession options in prime locations.
-                  </p>
-                  <a className="n-btn n-btn-white" href="#enquire">Check Availability →</a>
+                  <h3>{cfg.ready.title}</h3>
+                  <p>{cfg.ready.body}</p>
+                  <a className="n-btn n-btn-white" href="#enquire">{cfg.ready.btn}</a>
                 </div>
               </article>
             </div>
@@ -505,14 +761,11 @@ function Noida2BhkPage({ page }) {
             <div className="n-center">
               <p className="n-eyebrow">Have Questions?</p>
               <h2>Frequently Asked Questions</h2>
-              <p>
-                Get answers to common queries about 2 BHK flats in Noida, Eldeco projects, pricing, availability and
-                buying process.
-              </p>
+              <p>{cfg.faqSub}</p>
             </div>
             <div className="n-faq-grid">
               <div>
-                {NOIDA_2BHK_FAQS.map((f, i) => (
+                {cfg.faqs.map((f, i) => (
                   <details key={f.q} open={i === 0 ? true : undefined}>
                     <summary>{f.q}</summary>
                     <div className="n-faq-a"><p>{f.a}</p></div>
@@ -521,7 +774,7 @@ function Noida2BhkPage({ page }) {
               </div>
               <aside id="enquire" className="n-enquire">
                 <div className="n-enquire-photo" aria-hidden="true">
-                  <img src={heroProject?.images.hero} alt="" loading="lazy" />
+                  <img src={enquireProject?.images.hero} alt="" loading="lazy" />
                 </div>
                 <div className="n-enquire-inner">
                   <h2><Ico name="building" size={32} />Enquire Now</h2>
@@ -529,7 +782,7 @@ function Noida2BhkPage({ page }) {
                     Get the latest price, floor plans, availability and project details.
                   </p>
                   <EnquiryForm
-                    project="2 BHK Flats in Noida"
+                    project={cfg.formProject}
                     variant="noida2"
                     options={matches.map((p) => p.name)}
                   />
@@ -549,11 +802,8 @@ function Noida2BhkPage({ page }) {
           <section className="n-cta">
             <div className="n-cta-copy">
               <p className="n-eyebrow">— Ready to Take the Next Step?</p>
-              <h2>Explore 2 BHK Flats in Noida</h2>
-              <p>
-                Get the latest price, floor plans, availability and site visit assistance for Eldeco projects in
-                Noida.
-              </p>
+              <h2>{cfg.ctaTitle}</h2>
+              <p>{cfg.ctaBody}</p>
               <div className="n-actions" style={{ marginBottom: 0 }}>
                 <a className="n-btn n-btn-white" href="#enquire">Enquire Now →</a>
                 <a className="n-btn n-btn-ghost" href={`tel:+91${PHONE}`}>
@@ -562,13 +812,13 @@ function Noida2BhkPage({ page }) {
               </div>
             </div>
             <div className="n-cta-photo">
-              <img src="/assets/images/landing/2bhk-cta.webp" alt="Eldeco residential towers in Noida at dusk" loading="lazy" />
+              <img src={cfg.ctaImg} alt={cfg.ctaAlt} loading="lazy" />
             </div>
           </section>
         </div>
       </main>
-      {/* Lead popup disabled on this page: it already has an enquiry form,
-          so the popup would cover the hero and duplicate the form. */}
+      {/* Lead popup disabled on BHK pages: they already have an enquiry
+          form, so the popup would cover the hero and duplicate the form. */}
       <Footer hidePopup />
     </>
   );
@@ -576,7 +826,7 @@ function Noida2BhkPage({ page }) {
 
 // All other landing pages retain the existing shared template.
 export default function LandingPage({ page }) {
-  if (page.slug === "2-bhk-flats-in-noida") return <Noida2BhkPage page={page} />;
+  if (BHK_PAGES[page.slug]) return <BhkLandingPage page={page} />;
   const matches = page.matches();
   const alternatives = page.alternatives ? page.alternatives() : [];
   return (

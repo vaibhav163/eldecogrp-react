@@ -59,6 +59,56 @@ export const NOIDA_2BHK_FAQS = [
   },
 ];
 
+// Visible FAQs on the 3 BHK Flats in Noida page — also used for its
+// FAQPage schema in routes.jsx, so the two always match.
+export const NOIDA_3BHK_FAQS = [
+  {
+    q: "What is the price of a 3 BHK flat in Noida?",
+    a: "The price of a 3 BHK flat in Noida varies based on the location, project, configuration and possession status. Prices on this page are on request — for the latest price and availability, get in touch with our team on 8799756026.",
+  },
+  {
+    q: "Which sectors are best for buying a 3 BHK flat in Noida?",
+    a: "Sector 150 (ongoing Live By The Greens), Sector 119 (completed Aamantran and Inspire) and Sector 93A Expressway (completed Olympia and Sylvan View) are the locations where Eldeco 3 BHK options are available on this page.",
+  },
+  {
+    q: "Are ready-to-move 3 BHK flats available in Noida?",
+    a: "Yes — completed Eldeco projects in Sector 119 and Sector 93A may have ready-to-move or resale 3 BHK options, subject to current availability. Call or WhatsApp 8799756026 to check before planning a visit.",
+  },
+  {
+    q: "Which Eldeco projects offer 3 BHK apartments in Noida?",
+    a: "Eldeco Live By The Greens (Sector 150, ongoing), Eldeco Aamantran and Eldeco Inspire (Sector 119, completed), and Eldeco Sylvan View and Eldeco Olympia (Sector 93A Expressway, completed) offer 3 BHK configurations.",
+  },
+  {
+    q: "What are the key things to check before buying a 3 BHK apartment?",
+    a: "Check the project's RERA registration at up-rera.in, carpet area, total cost including stamp duty and registration, possession or occupancy status, maintenance charges and connectivity to metro, schools and hospitals.",
+  },
+];
+
+// Visible FAQs on the 3 BHK Flats in Greater Noida page — also used for
+// its FAQPage schema in routes.jsx, so the two always match.
+export const GREATER_NOIDA_3BHK_FAQS = [
+  {
+    q: "What is the price of a 3 BHK flat in Greater Noida?",
+    a: "The price of a 3 BHK flat in Greater Noida varies based on the location, project, configuration and possession status. Prices on this page are on request — for the latest price and availability, get in touch with our team on 8799756026.",
+  },
+  {
+    q: "Which Eldeco 3 BHK projects are new launches in Greater Noida?",
+    a: "Eldeco 7 Peaks Residences in Omicron 1A and Eldeco Quintessence in Sigma 3 are the new launch 3 BHK projects on this page. Eldeco La Vida Bella in Sector 12 is ongoing.",
+  },
+  {
+    q: "Are ready-to-move 3 BHK flats available in Greater Noida?",
+    a: "Yes — completed Eldeco projects in Sector Omicron 1 and Sector Pi may have ready-to-move or resale 3 BHK options, subject to current availability. Call or WhatsApp 8799756026 to check before planning a visit.",
+  },
+  {
+    q: "Which Eldeco projects offer 3 BHK apartments in Greater Noida?",
+    a: "Eldeco 7 Peaks Residences (Omicron 1A, new launch), Eldeco Quintessence (Sigma 3, new launch), Eldeco La Vida Bella (Sector 12, ongoing), Eldeco Mystic Greens (Sector Omicron 1, completed), and Eldeco The Castle and Eldeco Riviera (Sector Pi, completed) offer 3 BHK configurations.",
+  },
+  {
+    q: "What are the key things to check before buying a 3 BHK apartment?",
+    a: "Check the project's RERA registration at up-rera.in, carpet area, total cost including stamp duty and registration, possession or occupancy status, maintenance charges and connectivity to metro, schools and hospitals.",
+  },
+];
+
 export const LANDING_PAGES = [
   {
     slug: "eldeco-new-launch-projects-in-greater-noida",

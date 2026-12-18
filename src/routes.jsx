@@ -1,7 +1,7 @@
 import React from "react";
 import { PROJECTS } from "./data/projects.js";
 import { CONTENT } from "./data/content.js";
-import { LANDING_PAGES, NOIDA_2BHK_FAQS, landingBySlug } from "./data/landing.js";
+import { LANDING_PAGES, NOIDA_2BHK_FAQS, NOIDA_3BHK_FAQS, GREATER_NOIDA_3BHK_FAQS, landingBySlug } from "./data/landing.js";
 import { BLOGS, blogBySlug } from "./data/blogs.js";
 import { DOMAIN } from "./config.js";
 import HomePage from "./pages/HomePage.jsx";
@@ -153,6 +153,8 @@ export function getRoute(rawPath) {
           ldBreadcrumb([["Home", "/"], [page.h1, path]]),
           projectListLd(page.h1, matches),
           ...(page.slug === "2-bhk-flats-in-noida" ? [faqLd(NOIDA_2BHK_FAQS)] : []),
+          ...(page.slug === "3-bhk-flats-in-noida" ? [faqLd(NOIDA_3BHK_FAQS)] : []),
+          ...(page.slug === "3-bhk-flats-in-greater-noida" ? [faqLd(GREATER_NOIDA_3BHK_FAQS)] : []),
         ],
       },
       element: <LandingPage page={page} />,
