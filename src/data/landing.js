@@ -34,6 +34,31 @@ function pick(filter) {
   return PROJECTS.filter(filter).sort(byStatus);
 }
 
+// Visible FAQs on the 2 BHK Flats in Noida page — also used for its
+// FAQPage schema in routes.jsx, so the two always match.
+export const NOIDA_2BHK_FAQS = [
+  {
+    q: "What is the price of a 2 BHK flat in Noida?",
+    a: "The price of a 2 BHK flat in Noida varies based on the location, project, configuration and possession status. For the latest price and availability, you can get in touch with our team on 8799756026.",
+  },
+  {
+    q: "Which sectors are best for buying a 2 BHK flat in Noida?",
+    a: "Sector 150, Sector 119 and the Noida Expressway belt (including Sector 93A) are the locations where Eldeco 2 BHK options are available on this page. The right sector depends on your budget, workplace connectivity and whether you want an ongoing or a ready-to-move home.",
+  },
+  {
+    q: "Are ready-to-move 2 BHK flats available in Noida?",
+    a: "Yes — completed Eldeco projects in Sector 119 and Sector 93A may have ready-to-move or resale 2 BHK options, subject to current availability. Call or WhatsApp 8799756026 to check before planning a visit.",
+  },
+  {
+    q: "Which Eldeco projects offer 2 BHK apartments in Noida?",
+    a: "Eldeco Live By The Greens (Sector 150, ongoing), Eldeco Aamantran, Eldeco Edge and Eldeco Inspire (Sector 119, completed) and Eldeco Olympia (Sector 93A Expressway, completed) offer 2 BHK configurations.",
+  },
+  {
+    q: "What are the key things to check before buying a 2 BHK apartment?",
+    a: "Check the project's RERA registration at up-rera.in, carpet area, total cost including stamp duty and registration, possession or occupancy status, maintenance charges and connectivity to metro, schools and hospitals.",
+  },
+];
+
 export const LANDING_PAGES = [
   {
     slug: "eldeco-new-launch-projects-in-greater-noida",
@@ -91,9 +116,9 @@ export const LANDING_PAGES = [
   {
     slug: "3-bhk-flats-in-noida",
     label: "3 BHK Flats in Noida",
-    h1: "3 BHK Flats in Noida by Eldeco",
+    h1: "3 BHK Flats in Noida  ",
     title:
-      "3 BHK Flats in Noida by Eldeco — Sector 150, 119 & 93A Options | Authorized Channel Partner",
+      "3 BHK Flats in Noida   — Sector 150, 119 & 93A Options | Authorized Channel Partner",
     desc: "Eldeco 3 BHK flats in Noida — ongoing Live By The Greens in Sector 150 plus completed 3 BHK options in Sector 119 and Sector 93A Expressway. Price on request; enquire on WhatsApp.",
     lead: "Every Eldeco project in Noida that offers a 3 BHK configuration — ongoing first, then completed.",
     matches: () => pick((p) => inArea("Noida")(p) && hasBhk(3)(p)),
@@ -112,9 +137,9 @@ export const LANDING_PAGES = [
   {
     slug: "4-bhk-flats-in-noida",
     label: "4 BHK Flats in Noida",
-    h1: "4 BHK Flats in Noida by Eldeco",
+    h1: "4 BHK Flats in Noida  ",
     title:
-      "4 BHK Flats in Noida by Eldeco — Sector 119 & 93A Options | Authorized Channel Partner",
+      "4 BHK Flats in Noida   — Sector 119 & 93A Options | Authorized Channel Partner",
     desc: "Eldeco 4 BHK flats in Noida — Aamantran in Sector 119 and Sylvan View duplex penthouses in Sector 93A, both completed, plus ongoing 4 BR options in Greater Noida. Price on request; enquire on WhatsApp.",
     lead: "Every Eldeco project in Noida that offers a 4 BHK configuration, with the nearest ongoing alternatives.",
     matches: () => pick((p) => inArea("Noida")(p) && hasBhk(4)(p)),
@@ -129,9 +154,9 @@ export const LANDING_PAGES = [
   {
     slug: "residential-projects-in-noida",
     label: "Residential Projects in Noida",
-    h1: "Residential Projects in Noida by Eldeco",
+    h1: "Residential Projects in Noida  ",
     title:
-      "Residential Projects in Noida by Eldeco Group — All 11 Projects | Authorized Channel Partner",
+      "Residential Projects in Noida   Group — All 11 Projects | Authorized Channel Partner",
     desc: "All 11 Eldeco residential projects in Noida — ongoing Live By The Greens in Sector 150 and completed homes in Sector 119, Sector 93A Expressway & Sector 48. RERA details, price on request, enquire on WhatsApp.",
     lead: "All 11 Eldeco Group residential projects in Noida — ongoing first, then completed.",
     matches: () => pick((p) => inArea("Noida")(p) && isResidential(p)),
@@ -149,9 +174,9 @@ export const LANDING_PAGES = [
   {
     slug: "2-bhk-flats-in-noida",
     label: "2 BHK Flats in Noida",
-    h1: "2 BHK Flats in Noida by Eldeco",
+    h1: "2 BHK Flats in Noida  ",
     title:
-      "2 BHK Flats in Noida by Eldeco — Sector 150, 119 & 93A Options | Authorized Channel Partner",
+      "2 BHK Flats in Noida   — Sector 150, 119 & 93A Options | Authorized Channel Partner",
     desc: "Eldeco 2 BHK flats in Noida — ongoing Live By The Greens in Sector 150 plus completed 2 BHK options in Sector 119 and Sector 93A Expressway. Price on request; enquire on WhatsApp.",
     lead: "Every Eldeco project in Noida that offers a 2 BHK configuration — ongoing first, then completed.",
     matches: () => pick((p) => inArea("Noida")(p) && hasBhk(2)(p)),
@@ -170,9 +195,9 @@ export const LANDING_PAGES = [
   {
     slug: "3-bhk-flats-in-greater-noida",
     label: "3 BHK Flats in Greater Noida",
-    h1: "3 BHK Flats in Greater Noida by Eldeco",
+    h1: "3 BHK Flats in Greater Noida  ",
     title:
-      "3 BHK Flats in Greater Noida by Eldeco — New Launch, Ongoing & Completed | Authorized Channel Partner",
+      "3 BHK Flats in Greater Noida   — New Launch, Ongoing & Completed | Authorized Channel Partner",
     desc: "Eldeco 3 BHK flats in Greater Noida — new launches 7 Peaks Residences (Omicron 1A) and Quintessence (Sigma 3), ongoing La Vida Bella, plus completed options. Price on request; enquire on WhatsApp.",
     lead: "Every Eldeco project in Greater Noida that offers a 3 BHK configuration — new launch first, then ongoing and completed.",
     matches: () => pick((p) => inArea("Greater Noida")(p) && hasBhk(3)(p)),
@@ -192,9 +217,9 @@ export const LANDING_PAGES = [
   {
     slug: "4-bhk-flats-in-greater-noida",
     label: "4 BHK Flats in Greater Noida",
-    h1: "4 BHK Flats in Greater Noida by Eldeco",
+    h1: "4 BHK Flats in Greater Noida  ",
     title:
-      "4 BHK Flats in Greater Noida by Eldeco — 7 Peaks, Quintessence & La Vida Bella | Authorized Channel Partner",
+      "4 BHK Flats in Greater Noida   — 7 Peaks, Quintessence & La Vida Bella | Authorized Channel Partner",
     desc: "Eldeco 4 BHK flats in Greater Noida — new launches 7 Peaks Residences in Omicron 1A and Quintessence in Sigma 3, plus ongoing La Vida Bella in Sector 12. Price on request; enquire on WhatsApp.",
     lead: "Every Eldeco project in Greater Noida that offers a 4 BHK configuration — new launch first, then ongoing.",
     matches: () => pick((p) => inArea("Greater Noida")(p) && hasBhk(4)(p)),

@@ -50,7 +50,8 @@ export function projectTitle(p) {
 export function projectDesc(p) {
   const rera = firstRera(p.rera);
   return (
-    `Explore ${p.name} at ${p.location} — ${p.config} by Eldeco Group. Status: ${p.status}.` +
+    `Explore ${p.name} at ${p.location} — ${p.config} .
+     Status: ${p.status}.` +
     (rera ? ` RERA: ${rera}.` : "") +
     ` Price on Request. View floor plans, amenities, gallery & location advantages. Enquire: +91 8799756026.`
   );

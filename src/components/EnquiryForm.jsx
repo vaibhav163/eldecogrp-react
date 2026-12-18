@@ -5,11 +5,12 @@ import { enquiryWhatsAppUrl, sendEnquiryEmail, showToast, trackConversion } from
 // Enquiry form — submits through EmailJS so the lead arrives by email.
 // If the email send fails, it falls back to opening WhatsApp with the same
 // details (the site's original behaviour), so no enquiry is ever lost.
-export default function EnquiryForm({ project = "", variant = "standard", onSuccess = null }) {
+export default function EnquiryForm({ project = "", variant = "standard", onSuccess = null, options = null }) {
   const formRef = useRef(null);
   const [sending, setSending] = useState(false);
   const proj = variant === "proj";
   const popup = variant === "popup";
+  const noida2 = variant === "noida2";
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -71,6 +72,63 @@ export default function EnquiryForm({ project = "", variant = "standard", onSucc
       </label>
     </>
   );
+
+  if (noida2) {
+    return (
+      <form ref={formRef} className="enquiry-form n2-form" data-project={project} onSubmit={onSubmit}>
+        <div className="n2-form-row">
+          <label>
+            <span className="n2-sr">Your Name</span>
+            <input type="text" name="name" required placeholder="Your Name" autoComplete="name" />
+          </label>
+          <label>
+            <span className="n2-sr">Mobile Number</span>
+            <input
+              type="tel"
+              name="phone"
+              required
+              pattern="[0-9]{10}"
+              title="Please enter a 10-digit mobile number"
+              inputMode="numeric"
+              maxLength="10"
+              placeholder="Mobile Number"
+              autoComplete="tel"
+            />
+          </label>
+        </div>
+        <label>
+          <span className="n2-sr">Email (Optional)</span>
+          <input type="email" name="email" placeholder="Email (Optional)" autoComplete="email" />
+        </label>
+        <label>
+          <span className="n2-sr">Interested in</span>
+          <select name="interest" defaultValue="" aria-label="Interested in">
+            <option value="">Interested in</option>
+            {(options || []).map((o) => (
+              <option key={o} value={o}>
+                {o}
+              </option>
+            ))}
+            <option value="General Enquiry — 2 BHK Flats in Noida">General Enquiry</option>
+          </select>
+        </label>
+        <label>
+          <span className="n2-sr">Your Message (Optional)</span>
+          <textarea name="message" rows="3" placeholder="Your Message (Optional)"></textarea>
+        </label>
+        <label className="n2-consent">
+          <input type="checkbox" name="consent" defaultChecked required />
+          <span>
+            I authorize company representatives to Call, SMS, Email or WhatsApp me about its products and offers.
+            This consent overrides any registration for DNC/NDNC.
+          </span>
+        </label>
+        <button type="submit" className="n2-submit" disabled={sending}>
+          {sending ? "Sending…" : "Get Details Now →"}
+        </button>
+      </form>
+    );
+  }
 
   if (proj) {
     return (

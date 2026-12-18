@@ -1,7 +1,7 @@
 import React from "react";
 import { PROJECTS } from "./data/projects.js";
 import { CONTENT } from "./data/content.js";
-import { LANDING_PAGES, landingBySlug } from "./data/landing.js";
+import { LANDING_PAGES, NOIDA_2BHK_FAQS, landingBySlug } from "./data/landing.js";
 import { BLOGS, blogBySlug } from "./data/blogs.js";
 import { DOMAIN } from "./config.js";
 import HomePage from "./pages/HomePage.jsx";
@@ -149,7 +149,11 @@ export function getRoute(rawPath) {
       head: {
         title: page.title, desc: page.desc, path,
         ogImage: matches.length ? DOMAIN + matches[0].images.hero : CONTENT.home.ogImage,
-        lds: [ldBreadcrumb([["Home", "/"], [page.h1, path]]), projectListLd(page.h1, matches)],
+        lds: [
+          ldBreadcrumb([["Home", "/"], [page.h1, path]]),
+          projectListLd(page.h1, matches),
+          ...(page.slug === "2-bhk-flats-in-noida" ? [faqLd(NOIDA_2BHK_FAQS)] : []),
+        ],
       },
       element: <LandingPage page={page} />,
     };

@@ -100,7 +100,7 @@ export default function ProjectPage({ p }) {
             {completed ? <div dangerouslySetInnerHTML={{ __html: p.completedHtml.overviewExtra }} /> : null}
             <table className="fact-table p-facts">
               <tbody>
-                <tr><th>Project</th><td>{p.name} by Eldeco Group</td></tr>
+                <tr><th>Project</th><td>{p.name}</td></tr>
                 <tr><th>Location</th><td>{p.location}</td></tr>
                 <tr><th>Configurations</th><td>{p.config}</td></tr>
                 <tr><th>Status</th><td>{p.status}</td></tr>

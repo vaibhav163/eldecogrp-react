@@ -67,7 +67,7 @@ function Toast() {
   );
 }
 
-export function Footer() {
+export function Footer({ hidePopup = false }) {
   const links1 = PROJECTS.slice(0, 11);
   const links2 = PROJECTS.slice(11);
   return (
@@ -140,7 +140,7 @@ export function Footer() {
         <a className="fc-wa" href={`https://wa.me/${WA}`} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
       </div>
       <Toast />
-      <LeadPopup />
+      {!hidePopup && <LeadPopup />}
     </>
   );
 }
