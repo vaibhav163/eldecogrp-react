@@ -78,7 +78,7 @@ const CSS = `
 /* subnav */
 .lg-subnav{position:sticky;top:76px;z-index:55;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(6,78,53,.06)}
 .lg-subnav .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-.lg-subnav a{padding:16px 18px;color:#1d2b24;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
+.lg-subnav a{padding:16px 18px;color:#1d2b24;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;flex:0 0 auto}
 .lg-subnav a.active{color:var(--g);border-bottom-color:var(--gold)}
 /* overview */
 .lg-ov{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:44px;align-items:start}
@@ -282,6 +282,58 @@ const CSS = `
  .lg-visit-feats div+div{border-left:none}
  .lg-ptable{overflow-x:auto}
  .lg-check div+div{border-left:none;padding-left:0}
+}
+@media(max-width:640px){
+ .lg .wrap{width:calc(100% - 32px)}
+ .lg-logo b{font-size:1.02rem;letter-spacing:.4px}
+ .lg-logo span{font-size:.56rem;letter-spacing:1.6px;gap:6px;white-space:nowrap}
+ .lg-logo span:before,.lg-logo span:after{width:14px;flex:none}
+ .lg-head .wrap{gap:12px;padding:10px 0}
+ .lg-burger{padding:5px 10px;font-size:1.05rem}
+ .lg-subnav{top:62px}
+ .lg-subnav .wrap{gap:2px}
+ .lg-subnav a{padding:13px 11px;font-size:.92rem}
+ .lg section{scroll-margin-top:118px}
+ .lg-hero-copy{padding:34px 18px}
+ .lg-hero-copy h1{font-size:2.05rem}
+ .lg-hero-copy p{font-size:1rem}
+ .lg-price{font-size:1.45rem}
+ .lg-call{font-size:1.15rem}
+ .lg .btn{padding:12px 18px;font-size:.94rem}
+ .lg-strip-item{font-size:.9rem;justify-content:flex-start}
+ .lg-sec-head h2,.lg-ov h2{font-size:1.8rem;line-height:1.25}
+ .lg-formcard{padding:20px}
+ .lg-glance th,.lg-glance td{padding:11px 12px;font-size:.92rem}
+ .lg-rera{padding:14px;gap:10px}
+ .lg-hl-item{padding:18px 14px}
+ .lg-hl-item h3{font-size:1.12rem}
+ .lg-hl-item p{font-size:.93rem}
+ .lg-amen figcaption{font-size:.98rem;padding:6px 12px}
+ .lg-tabs button{padding:11px 12px;font-size:.92rem}
+ .lg-fp-side{padding:22px 18px;border-left:none}
+ .lg-fp-side h3{font-size:1.45rem}
+ .lg-fp-row{flex-direction:column;align-items:flex-start;gap:5px;padding:13px 15px;font-size:.96rem}
+ .lg-fp-row a{white-space:normal;font-size:.94rem}
+ .lg-fp-req{padding:26px 18px}
+ .lg-ptable{overflow:hidden}
+ .lg-ptable th{font-size:.98rem;padding:12px 10px}
+ .lg-ptable td{padding:13px 10px;font-size:.94rem}
+ .lg-ptable .get{padding:8px 9px;font-size:.86rem;white-space:normal;text-align:center;line-height:1.3}
+ .lg-ptable .foot{padding:13px 12px;font-size:.92rem}
+ .lg-cost{padding:22px 18px}
+ .lg-check{padding:18px;gap:14px}
+ .lg-loc-head{padding:38px 16px 32px}
+ .lg-loc-head h2{font-size:2rem}
+ .lg-land{padding:20px 16px}
+ .lg-land-row{font-size:.94rem;gap:10px}
+ .lg-land-row b{padding-left:10px}
+ .lg-gal-tabs{gap:6px}
+ .lg-gal-tabs button{padding:9px 12px;font-size:.94rem}
+ .lg-faq-q{padding:16px;font-size:.98rem}
+ .lg-questions{padding:26px 18px}
+ .lg-visit-panel,.lg-visit-form{padding:28px 18px}
+ .lg-visit-panel h2{font-size:2rem}
+ .lg-status h3{font-size:1.6rem}
 }
 @media(max-width:520px){
  .lg-sim,.lg-foot-grid{grid-template-columns:minmax(0,1fr)}
