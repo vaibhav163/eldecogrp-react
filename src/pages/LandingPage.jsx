@@ -15,7 +15,8 @@ const noidaStyles = `
 .noida2 *{box-sizing:border-box}
 .noida2 .n-wrap{max-width:1240px;width:calc(100% - 48px);margin:0 auto}
 .noida2 .n-section{padding:64px 0}
-.noida2 h1,.noida2 h2,.noida2 h3{color:var(--n-ink);line-height:1.16;margin:0 0 14px}
+.noida2 h1,.noida2 h2,.noida2 h3{color:var(--n-ink);line-height:1.16;margin:0 0 14px;overflow-wrap:break-word}
+.noida2 img{max-width:100%}
 .noida2 h1{font-size:clamp(36px,3.7vw,53px);font-weight:800;letter-spacing:-1.2px;white-space:nowrap}
 .noida2 h2{font-size:clamp(28px,3.1vw,40px);font-weight:800;letter-spacing:-.6px}
 .noida2 h3{font-size:19px;font-weight:750}
@@ -38,7 +39,7 @@ const noidaStyles = `
 .noida2 #projects,.noida2 #enquire,.noida2 #noida-price{scroll-margin-top:96px}
 /* Hero */
 .noida2 .n-hero{position:relative;overflow:hidden;background:linear-gradient(100deg,#f4f8ef 0%,#e9f2e4 55%,#dfeccf 100%)}
-.noida2 .n-hero-grid{display:grid;grid-template-columns:46% 54%;min-height:520px}
+.noida2 .n-hero-grid{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:520px}
 .noida2 .n-hero-copy{padding:26px 10px 44px max(24px,calc((100vw - 1240px)/2));align-self:center;position:relative;z-index:2}
 .noida2 .n-crumb{font-size:13.5px;color:var(--n-muted);margin-bottom:38px}
 .noida2 .n-crumb a{color:var(--n-muted);text-decoration:none}
@@ -50,17 +51,18 @@ const noidaStyles = `
 .noida2 .n-hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 /* Feature strip */
 .noida2 .n-strip{background:var(--n-dark);color:#fff}
-.noida2 .n-strip .n-wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.noida2 .n-strip .n-wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .noida2 .n-strip-item{display:flex;align-items:center;justify-content:center;gap:14px;padding:22px 12px;font-weight:700;font-size:16px;line-height:1.3}
 .noida2 .n-strip-item + .n-strip-item{border-left:1px solid rgba(255,255,255,.22)}
 .noida2 .n-strip-item svg{color:#cfe3c8;flex:none}
 /* Why choose */
-.noida2 .n-split{display:grid;grid-template-columns:44% 56%;gap:56px;align-items:center}
+.noida2 .n-split{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:56px;align-items:center}
+.noida2 .n-split>*{min-width:0}
 .noida2 .n-why-photo{position:relative;margin:18px 0 0 18px}
 .noida2 .n-why-photo::before{content:"";position:absolute;inset:-18px auto auto -18px;width:180px;height:180px;border-top:22px solid var(--n-green);border-left:22px solid var(--n-green);border-top-left-radius:34px}
 .noida2 .n-why-photo img{width:100%;height:430px;object-fit:cover;border-radius:22px;display:block;position:relative}
-.noida2 .n-benefits{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;margin-top:30px}
-.noida2 .n-benefit{display:flex;gap:14px}
+.noida2 .n-benefits{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 30px;margin-top:30px}
+.noida2 .n-benefit{display:flex;gap:14px;min-width:0}
 .noida2 .n-benefit .n-ico{width:52px;height:52px;flex:none;border-radius:12px;background:#e3efe0;color:var(--n-green);display:flex;align-items:center;justify-content:center}
 .noida2 .n-benefit h3{font-size:16.5px;margin-bottom:4px}
 .noida2 .n-benefit p{font-size:14px;margin:0;line-height:1.55}
@@ -95,15 +97,15 @@ const noidaStyles = `
 .noida2 .n-lcard-media .n-badge{top:16px;left:16px;background:var(--n-green);color:#fff;display:inline-flex;align-items:center;gap:6px;padding:7px 16px;font-size:13px}
 .noida2 .n-lcard-body{padding:22px;display:flex;flex-direction:column;flex:1}
 .noida2 .n-lcard-body p{font-size:14.5px}
-.noida2 .n-lfeats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--n-bg);border-radius:12px;padding:14px 8px;margin:6px 0 20px;text-align:center}
+.noida2 .n-lfeats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--n-bg);border-radius:12px;padding:14px 8px;margin:6px 0 20px;text-align:center}
 .noida2 .n-lfeats div{font-size:12px;font-weight:650;color:var(--n-ink);line-height:1.35}
 .noida2 .n-lfeats svg{color:var(--n-green);display:block;margin:0 auto 6px}
 .noida2 .n-lcard .n-btn{margin:auto auto 0;min-width:190px}
 /* Price */
-.noida2 .n-price-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1080px;margin:0 auto 40px}
+.noida2 .n-price-feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1080px;margin:0 auto 40px}
 .noida2 .n-price-feat{display:flex;align-items:center;gap:14px;font-weight:700;font-size:15.5px;line-height:1.35}
 .noida2 .n-price-feat .n-ico{width:54px;height:54px;flex:none;border-radius:13px;background:#e3efe0;color:var(--n-green);display:flex;align-items:center;justify-content:center}
-.noida2 .n-price-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:stretch}
+.noida2 .n-price-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:28px;align-items:stretch}
 .noida2 .n-price-grid>*{min-width:0}
 .noida2 .n-table-card{border:1px solid var(--n-line);border-radius:16px;overflow:hidden;background:#fff;align-self:start}
 .noida2 .n-table-card h3{background:var(--n-green);color:#fff;margin:0;padding:17px 22px;font-size:18px}
@@ -114,6 +116,8 @@ const noidaStyles = `
 .noida2 .n-status{display:inline-block;background:#e7f3e2;color:var(--n-green);font-weight:650;font-size:13px;padding:5px 14px;border-radius:999px;white-space:nowrap}
 .noida2 .n-status-ongoing{background:#fbf0d2;color:#7a5a05}
 .noida2 .n-onreq{font-weight:800;color:var(--n-green);white-space:nowrap}
+.noida2 .n-onreq a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;cursor:pointer}
+.noida2 .n-onreq a:hover{color:var(--n-green2)}
 .noida2 .n-note{font-size:13.5px;margin-top:16px}
 .noida2 .n-ready{border-radius:18px;overflow:hidden;background:var(--n-dark);color:#fff;display:flex;flex-direction:column}
 .noida2 .n-ready img{width:100%;height:228px;object-fit:cover;display:block}
@@ -122,7 +126,7 @@ const noidaStyles = `
 .noida2 .n-ready p{color:#d7e8d8;font-size:14.5px}
 .noida2 .n-ready .n-btn{margin-top:8px}
 /* FAQ + form */
-.noida2 .n-faq-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:start}
+.noida2 .n-faq-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px;align-items:start}
 .noida2 details{border:1px solid var(--n-line);border-radius:11px;margin-bottom:12px;overflow:hidden;background:#fff}
 .noida2 summary{cursor:pointer;padding:17px 20px;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--n-ink)}
 .noida2 summary::-webkit-details-marker{display:none}
@@ -140,7 +144,7 @@ const noidaStyles = `
 .noida2 .n-enquire .n-enquire-sub{color:#d7e8d8;font-size:14.5px;margin-bottom:20px}
 .noida2 .n2-form{display:flex;flex-direction:column;gap:13px;background:transparent;border:0;box-shadow:none;padding:0;border-radius:0}
 .noida2 .n2-form label{margin:0;font-weight:400}
-.noida2 .n2-form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.noida2 .n2-form-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px}
 .noida2 .n2-form label{display:block;margin:0}
 .noida2 .n2-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .noida2 .n2-form input[type="text"],.noida2 .n2-form input[type="tel"],.noida2 .n2-form input[type="email"],.noida2 .n2-form select,.noida2 .n2-form textarea{width:100%;border:0;border-radius:9px;padding:14px 16px;margin:0;font:inherit;font-size:14.5px;color:var(--n-ink);background:#fff;min-height:50px}
@@ -149,11 +153,11 @@ const noidaStyles = `
 .noida2 .n2-consent input{margin-top:2px;flex:none;width:16px;height:16px;accent-color:var(--n-gold)}
 .noida2 .n2-submit{border:0;border-radius:9px;background:linear-gradient(90deg,#e8c15c,#d9a93f);color:#2c2103;font:inherit;font-size:16px;font-weight:800;padding:15px 20px;min-height:54px;cursor:pointer}
 .noida2 .n2-submit:disabled{opacity:.65;cursor:wait}
-.noida2 .n-faq-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;background:var(--n-bg);border-radius:16px;padding:20px 26px;margin-top:44px}
+.noida2 .n-faq-feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;background:var(--n-bg);border-radius:16px;padding:20px 26px;margin-top:44px}
 .noida2 .n-faq-feat{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14.5px;line-height:1.35}
 .noida2 .n-faq-feat svg{color:var(--n-green);flex:none}
 /* CTA */
-.noida2 .n-cta{display:grid;grid-template-columns:56% 44%;overflow:hidden;border-radius:20px;background:linear-gradient(100deg,#0a5c3c,#0b3d2a);margin:8px 0 64px}
+.noida2 .n-cta{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);overflow:hidden;border-radius:20px;background:linear-gradient(100deg,#0a5c3c,#0b3d2a);margin:8px 0 64px}
 .noida2 .n-cta-copy{padding:46px 48px}
 .noida2 .n-cta .n-eyebrow{color:#cfe3c8}
 .noida2 .n-cta h2{color:#fff}
@@ -163,8 +167,8 @@ const noidaStyles = `
 @media(max-width:1020px){
   .noida2 .n-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .noida2 .n-split{gap:36px}
-  .noida2 .n-price-feats{grid-template-columns:repeat(2,1fr)}
-  .noida2 .n-faq-feats{grid-template-columns:repeat(2,1fr)}
+  .noida2 .n-price-feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .noida2 .n-faq-feats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
   .noida2 .n-wrap{width:calc(100% - 32px)}
@@ -184,8 +188,9 @@ const noidaStyles = `
   .noida2 .n-pcard-media img{height:210px}
   .noida2 .n-price-feats{grid-template-columns:1fr}
   .noida2 table{min-width:0}
-  .noida2 th,.noida2 td{padding:12px 10px;font-size:13px}
-  .noida2 .n-status{white-space:normal}
+  .noida2 th,.noida2 td{padding:11px 8px;font-size:12.5px;overflow-wrap:break-word}
+  .noida2 .n-status{white-space:normal;padding:4px 9px}
+  .noida2 .n-onreq{white-space:normal}
   .noida2 .n-enquire-photo{display:none}
   .noida2 .n-enquire-inner{padding:26px 20px}
   .noida2 .n2-form-row{grid-template-columns:1fr}
@@ -468,7 +473,7 @@ function Noida2BhkPage({ page }) {
                             <td><strong>{loc}</strong></td>
                             <td><span className={`n-status${ongoing ? " n-status-ongoing" : ""}`}>{type}</span></td>
                             <td>{config}</td>
-                            <td className="n-onreq">On Request</td>
+                            <td className="n-onreq"><a href="#enquire" aria-label={`Enquire for price — ${loc}`}>On Request</a></td>
                           </tr>
                         ))}
                       </tbody>
