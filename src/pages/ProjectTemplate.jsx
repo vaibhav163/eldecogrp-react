@@ -8,8 +8,8 @@ import { LG_CSS, LG_ICONS as I, LG_FAQS } from "./LiveGreensPage.jsx";
 // By The Greens design (18 Dec 2026). Every fact comes from projects.js:
 // no invented price / RERA / amenities / distances. Completed projects have
 // no amenities, landmarks or gallery in the data, so those sections render
-// honest completed/resale content instead. LeadPopup is off on project
-// pages (two forms on the page); new header/footer apply to project pages.
+// honest completed/resale content instead. LeadPopup runs site-wide
+// from App.jsx (user order 2026-12-19); new header/footer apply here too.
 
 const bySlug = Object.fromEntries(PROJECTS.map((p) => [p.slug, p]));
 const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;

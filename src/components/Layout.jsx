@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { PROJECTS } from "../data/projects.js";
 import { LANDING_PAGES } from "../data/landing.js";
 import { DISCLAIMER, PHONE, WA } from "../config.js";
-import LeadPopup from "./LeadPopup.jsx";
 
 export function Header() {
   return (
@@ -140,7 +139,7 @@ export function Footer({ hidePopup = false }) {
         <a className="fc-wa" href={`https://wa.me/${WA}`} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
       </div>
       <Toast />
-      {!hidePopup && <LeadPopup />}
+      {/* LeadPopup renders once from App.jsx (all pages) */}
     </>
   );
 }

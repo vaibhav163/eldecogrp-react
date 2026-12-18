@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { PROJECTS } from "../data/projects.js";
 import { PHONE, WA } from "../config.js";
-import LeadPopup from "./LeadPopup.jsx";
 
 // Shared new-design layout (18 Dec 2026 redesign): same header/footer,
 // colours and typography as the redesigned homepage (hp-*) and landing
@@ -279,7 +278,7 @@ export function NewFooter({ hidePopup = false }) {
         </div>
       </footer>
       <NdToast />
-      {!hidePopup && <LeadPopup />}
+      {/* LeadPopup renders once from App.jsx (all pages) */}
     </>
   );
 }
