@@ -34,9 +34,11 @@ export function buildHead({ title, desc, path, ogImage, robots, lds = [], projec
 <meta property="og:url" content="${DOMAIN}${path}"><meta property="og:image" content="${esc(ogImage)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(ogImage)}">
-<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/assets/images/favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
 ${preloadImage ? `<link rel="preload" as="image" href="${esc(preloadImage)}" fetchpriority="high">` : ""}
 <link rel="stylesheet" href="/css/style.css">
 ${ldHtml}${fonts}`;
