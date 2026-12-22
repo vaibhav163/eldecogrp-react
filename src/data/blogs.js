@@ -11,8 +11,8 @@ export const BLOGS = [
     desc: "Eldeco 7 Peaks Residences in Omicron 1A, Greater Noida offers 3 & 4 BHK oxy-rich homes across seven towers. Launched 28 January 2026, RERA UPRERAPRJ106523/01/2026, price on request — location, amenities and FAQs inside.",
     date: "2026-12-22",
     dateLabel: "22 December 2026",
-    cover: "/assets/images/projects/eldeco-7-peaks-residences/hero.webp",
-    coverAlt: "Eldeco 7 Peaks Residences, Omicron 1A, Greater Noida — residential towers amid greenery, artistic impression",
+    cover: "/assets/images/blogs/eldeco-7-peaks-residences-cover.webp",
+    coverAlt: "Eldeco 7 Peaks Residences, Omicron 1A, Greater Noida — a new perspective on luxury living, artistic impression",
     excerpt:
       "Eldeco 7 Peaks Residences brings 3 & 4 BHK oxy-rich homes to Omicron 1A, Greater Noida, with courtyard and orchard gardens, jogging and cycling tracks and a leisure park. Here are the verified project details, location advantages and RERA registration.",
     faqs: [
