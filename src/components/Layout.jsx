@@ -127,7 +127,7 @@ export function Footer({ hidePopup = false }) {
           <p>
             <strong>Disclaimer:</strong> {DISCLAIMER} All project details, images and RERA numbers on this site are sourced from the official Eldeco Group website (eldecogroup.com) and are for information only; they do not constitute an offer. Prices are on request. Please verify all details, including RERA registration, independently at up-rera.in before making any purchase decision.
           </p>
-          <p>© 2026 eldecogrp.com — Authorized Channel Partner. All rights reserved.</p>
+          <p>© 2026 eldecogrp.com —  . All rights reserved.</p>
         </div>
       </footer>
       <div className="sticky-cta">

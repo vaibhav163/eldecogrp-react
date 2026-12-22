@@ -112,8 +112,7 @@ export default function ProjectPage({ p }) {
             {p.rera ? (
               <p className="rera-line">
                 <strong>UP RERA Reg. No.: {p.rera}</strong> — Verify at{" "}
-                <a href="https://www.up-rera.in/" target="_blank" rel="noopener">up-rera.in</a>. Details sourced from the{" "}
-                <a href={p.official} target="_blank" rel="noopener">official Eldeco Group project page</a>.
+                <a href="https://www.up-rera.in/" target="_blank" rel="noopener">up-rera.in</a>.
               </p>
             ) : (
               <p className="rera-line">

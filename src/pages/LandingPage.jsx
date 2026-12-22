@@ -892,7 +892,7 @@ export default function LandingPage({ page }) {
       <main>
         <section className="hero">
           <div className="wrap">
-            <span className="badge badge-alt">Authorized Channel Partner</span>
+            <span className="badge badge-alt"> </span>
             <h1>{page.h1}</h1>
             <p className="lead">{page.lead}</p>
             <a className="btn btn-primary" href="#projects">View Projects</a>{" "}

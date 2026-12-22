@@ -27,7 +27,7 @@ export default function ProjectsPage() {
     <NdPage active="Projects">
       <section className="nd-hero"><div className="wrap">
         <NdCrumbs items={[["Home", "/"], ["All Eldeco Projects", ""]]} />
-        <span className="eyebrow">Authorized Channel Partner</span>
+        <span className="eyebrow"> </span>
         <h1>All Eldeco Group Projects in Noida, Greater Noida &amp; Yamuna Expressway</h1>
         <div className="gold-rule"></div>
         <p className="lead">All {PROJECTS.length} Eldeco Group projects listed here — {countIn("Noida")} in Noida, {countIn("Greater Noida")} in Greater Noida and {countIn("Yamuna Expressway")} on Yamuna Expressway. Prices are on request; enquire on WhatsApp for the latest price, floor plans and availability.</p>

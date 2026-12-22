@@ -11,7 +11,7 @@ export function BlogListPage() {
     <NdPage active="Blogs">
       <section className="nd-hero"><div className="wrap">
         <NdCrumbs items={[["Home", "/"], ["Blogs", ""]]} />
-        <span className="eyebrow">Authorized Channel Partner</span>
+        <span className="eyebrow"> </span>
         <h1>Eldeco Group Project Blogs</h1>
         <div className="gold-rule"></div>
         <p className="lead">Project overviews, launch updates and buying guides for Eldeco projects in Noida, Greater Noida and on the Yamuna Expressway — with verified details only.</p>
@@ -40,7 +40,7 @@ export function BlogPostPage({ post }) {
     <NdPage active="Blogs">
       <section className="nd-hero"><div className="wrap">
         <NdCrumbs items={[["Home", "/"], ["Blogs", "/blogs.html"], [post.title, ""]]} />
-        <span className="eyebrow">Authorized Channel Partner</span>
+        <span className="eyebrow"> </span>
         <h1>{post.title}</h1>
         <div className="gold-rule"></div>
         <p className="lead">{post.dateLabel}</p>

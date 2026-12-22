@@ -90,7 +90,7 @@ export function getRoute(rawPath) {
     return {
       path, file: "projects.html", bodyClass: "",
       head: {
-        title: "All Eldeco Group Projects in Noida, Greater Noida & Yamuna Expressway | Authorized Channel Partner",
+        title: "All Eldeco Group Projects in Noida, Greater Noida & Yamuna Expressway |  ",
         desc: "All 23 Eldeco Group projects in Noida, Greater Noida & Yamuna Expressway — new launch, ongoing and completed homes with RERA details. Price on request, enquire on WhatsApp.",
         path, ogImage: CONTENT.home.ogImage,
         lds: [
@@ -106,7 +106,7 @@ export function getRoute(rawPath) {
     return {
       path, file: "blogs.html", bodyClass: "",
       head: {
-        title: "Eldeco Group Project Blogs — Launches, Updates & Buying Guides | Authorized Channel Partner",
+        title: "Eldeco Group Project Blogs — Launches, Updates & Buying Guides |  ",
         desc: "Eldeco Group project blogs — new launch overviews, project updates and buying guides for Noida, Greater Noida & Yamuna Expressway, with verified details only.",
         path, ogImage: CONTENT.home.ogImage,
         lds: [ldBreadcrumb([["Home", "/"], ["Blogs", path]])],
@@ -131,7 +131,7 @@ export function getRoute(rawPath) {
             description: post.desc,
             image: DOMAIN + post.cover,
             datePublished: post.date,
-            author: { "@type": "Organization", name: "eldecogrp.com — Authorized Channel Partner" },
+            author: { "@type": "Organization", name: "eldecogrp.com —  " },
             mainEntityOfPage: `${DOMAIN}${path}`,
           },
           faqLd(post.faqs),

@@ -2,7 +2,7 @@
 // Shipped static copy of the site config (the React bundle uses src/config.js;
 // both carry the same values, including the EmailJS keys used for enquiries).
 window.SITE_CONFIG = {
-  siteName: "Eldeco Group Projects — Authorized Channel Partner",
+  siteName: "Eldeco Group Projects —  ",
   domain: "https://www.eldecogrp.com",
   phoneDisplay: "+91 8799756026",
   phoneIntl: "918799756026",          // WhatsApp / tel number for ALL leads

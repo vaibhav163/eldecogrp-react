@@ -418,7 +418,7 @@ function LeadForm({ kind }) {
       <label className="consent"><input type="checkbox" name="consent" required /><span>I agree to be contacted about this property enquiry.</span></label>
       <button type="submit" className="btn btn-solid" disabled={sending}>{sending ? "Sending…" : visit ? "Request a Site Visit" : "Request Details"}</button>
       {!visit ? <a className="btn wa-btn" href={wa(`Hi, I am interested in ${P.name}, Sector 150, Noida. Please share price, floor plans and site visit details.`)} target="_blank" rel="noopener">Chat on WhatsApp</a> : null}
-      <p className="fine">{visit ? "Visit appointments and unit availability are subject to confirmation." : "Enquiries handled by an authorized channel partner."}</p>
+      <p className="fine">{visit ? "Visit appointments and unit availability are subject to confirmation." : "Enquiries handled by an  ."}</p>
     </form>
   );
 }
@@ -478,7 +478,7 @@ export default function LiveGreensPage() {
       <style>{CSS}</style>
       <header className="lg-head">
         <div className="wrap">
-          <a className="lg-logo" href="/"><b>ELDECO PROPERTY GUIDE</b><span>Authorized Channel Partner</span></a>
+          <a className="lg-logo" href="/"><b>  ELDECO</b><span> </span></a>
           <button className="lg-burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>☰</button>
           <nav className={`lg-nav${menu ? " open" : ""}`}>
             <a href="/">Home</a><a href="/projects.html">Projects</a>
@@ -539,7 +539,7 @@ export default function LiveGreensPage() {
           </div>
           <div className="lg-rera">{I.doc}<div>
             <b>RERA details</b>
-            <p>UP RERA Reg. No.: {P.rera}. Verify phase-wise registration and possession details on <a href="https://www.up-rera.in/" target="_blank" rel="noopener">UP RERA</a>. Details sourced from the <a href={P.official} target="_blank" rel="noopener">official Eldeco Group project page</a>.</p>
+            <p>UP RERA Reg. No.: {P.rera}. Verify phase-wise registration and possession details on <a href="https://www.up-rera.in/" target="_blank" rel="noopener">UP RERA</a>.</p>
           </div></div>
         </div>
         <aside className="lg-formcard" id="enquire">
@@ -569,11 +569,11 @@ export default function LiveGreensPage() {
           <p>Designed for active living, these <strong>2 &amp; 3 BHK apartments in Sector 150, Noida</strong> bring together outdoor recreation, fitness and social spaces.</p>
         </div>
         <div className="lg-amen">
-          <figure className="big"><img src={`${IMG}/amen-cricket.webp`} alt="Cricket pitch — illustrative image" loading="lazy" /><figcaption>Cricket Pitch</figcaption><span className="lg-illus">Illustrative image</span></figure>
-          <figure><img src={`${IMG}/amen-clubhouse.webp`} alt="Clubhouse — illustrative image" loading="lazy" /><figcaption>Clubhouse</figcaption><span className="lg-illus">Illustrative image</span></figure>
-          <figure><img src={`${IMG}/amen-pool.webp`} alt="Swimming pool — illustrative image" loading="lazy" /><figcaption>Swimming Pool</figcaption><span className="lg-illus">Illustrative image</span></figure>
-          <figure><img src={`${IMG}/amen-gym.webp`} alt="Gym — illustrative image" loading="lazy" /><figcaption>Gym</figcaption><span className="lg-illus">Illustrative image</span></figure>
-          <figure><img src={`${IMG}/amen-tennis.webp`} alt="Lawn tennis court — illustrative image" loading="lazy" /><figcaption>Lawn Tennis Court</figcaption><span className="lg-illus">Illustrative image</span></figure>
+          <figure className="big"><img src={`${IMG}/amen-cricket.webp`} alt="Cricket pitch —  " loading="lazy" /><figcaption>Cricket Pitch</figcaption><span className="lg-illus"> </span></figure>
+          <figure><img src={`${IMG}/amen-clubhouse.webp`} alt="Clubhouse —  " loading="lazy" /><figcaption>Clubhouse</figcaption><span className="lg-illus"> </span></figure>
+          <figure><img src={`${IMG}/amen-pool.webp`} alt="Swimming pool —  " loading="lazy" /><figcaption>Swimming Pool</figcaption><span className="lg-illus"> </span></figure>
+          <figure><img src={`${IMG}/amen-gym.webp`} alt="Gym —  " loading="lazy" /><figcaption>Gym</figcaption><span className="lg-illus"> </span></figure>
+          <figure><img src={`${IMG}/amen-tennis.webp`} alt="Lawn tennis court —  " loading="lazy" /><figcaption>Lawn Tennis Court</figcaption><span className="lg-illus"> </span></figure>
         </div>
         <div className="lg-amen-strip">
           <div>{I.ball} Half Basketball Court</div>
@@ -732,7 +732,7 @@ export default function LiveGreensPage() {
         <div className="lg-sim">
           {related.map((r) => (
             <div className="lg-card" key={r.slug}>
-              <div className="lg-card-img"><img src={r.images.hero} alt={`${r.name}, ${r.location}`} loading="lazy" /><span className="lg-illus">Illustrative image</span></div>
+              <div className="lg-card-img"><img src={r.images.hero} alt={`${r.name}, ${r.location}`} loading="lazy" /><span className="lg-illus"> </span></div>
               <div className="lg-card-body">
                 <h3>{r.name}</h3>
                 <div className="lg-card-meta">📍 {r.location}</div>
@@ -786,7 +786,7 @@ export default function LiveGreensPage() {
         </div>
         <div className="lg-foot-grid">
           <div>
-            <h3>Eldeco Property Guide</h3><div className="cp">Authorized Channel Partner</div><div className="gold-rule"></div>
+            <h3>  ELDECO</h3><div className="cp"> </div><div className="gold-rule"></div>
             <p>Explore Eldeco residential projects across Noida, Greater Noida and Yamuna Expressway.</p>
             <p><strong>Call / WhatsApp: <a href={`tel:+91${PHONE}`}>+91 87997 56026</a></strong></p>
           </div>
@@ -815,11 +815,10 @@ export default function LiveGreensPage() {
             <li><a href="/residential-projects-in-noida.html">Residential Projects in Noida</a></li>
           </ul></div>
         </div>
-        <p className="lg-disclaimer"><strong>Disclaimer:</strong> eldecogrp.com is operated by an authorized channel partner and is not the official Eldeco Group website. Project details, prices, availability and images are for reference and should be independently verified before purchase.</p>
+        <p className="lg-disclaimer"><strong>Disclaimer:</strong> eldecogrp.com is operated by an   and is not the official Eldeco Group website. Project details, prices, availability and images are for reference and should be independently verified before purchase.</p>
         <div className="lg-legal">
           <span>© 2026 eldecogrp.com</span>
           <span className="ext">
-            <a href="https://www.eldecogroup.com/" target="_blank" rel="noopener">Official Developer Website ↗</a><span>|</span>
             <a href="https://www.up-rera.in/" target="_blank" rel="noopener">Verify UP RERA ↗</a>
           </span>
         </div>

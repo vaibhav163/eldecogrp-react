@@ -1,6 +1,6 @@
 // ============ SITE CONFIG — edit everything from here ============
 export const SITE_CONFIG = {
-  siteName: "Eldeco Group Projects — Authorized Channel Partner",
+  siteName: "Eldeco Group Projects —  ",
   domain: "https://www.eldecogrp.com",
   phoneDisplay: "+91 8799756026",
   phone: "8799756026",
@@ -26,4 +26,4 @@ export const SITE_CONFIG = {
 export const DOMAIN = SITE_CONFIG.domain;
 export const PHONE = SITE_CONFIG.phone;
 export const WA = SITE_CONFIG.whatsapp;
-export const DISCLAIMER = "Authorized Channel Partner — this is not the official Eldeco Group website.";
+export const DISCLAIMER = "  — this is not the official Eldeco Group website.";

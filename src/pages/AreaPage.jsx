@@ -20,7 +20,7 @@ function LegacyAreaPage({ area }) {
       <main>
         <section className="hero">
           <div className="wrap">
-            <span className="badge badge-alt">Authorized Channel Partner</span>
+            <span className="badge badge-alt"> </span>
             <h1>{area.h1}</h1>
             <p className="lead">{area.lead}</p>
             <a className="btn btn-primary" href="#projects">View Projects</a>{" "}

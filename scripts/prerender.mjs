@@ -20,7 +20,7 @@ for (const route of routes) {
     `<body${bodyClass ? ` class="${bodyClass}"` : ""}>\n` +
     // The baseline keeps the topbar line commented out (owner's instruction);
     // React cannot emit HTML comments, so it is injected here verbatim.
-    `<!-- <div class="topbar">Authorized Channel Partner — this is not the official Eldeco Group website.</div> -->\n` +
+    `<!-- <div class="topbar">  — this is not the official Eldeco Group website.</div> -->\n` +
     `<div id="root">${html}</div>\n` +
     `<script src="/js/config.js"></script>` +
     `<script type="module" src="/${clientJs}"></script>` +

@@ -169,9 +169,9 @@ export function NewHeader({ active = "" }) {
   return (
     <header className="nd-head">
       <div className="wrap">
-        <a className="nd-logo" href="/" aria-label="Eldeco Property Guide — Home">
-          <b>ELDECO</b>
-          <span>PROPERTY GUIDE</span>
+        <a className="nd-logo" href="/" aria-label="  ELDECO — Home">
+          <img src="/assets/images/logo/eldeco-logo.png" alt="Eldeco Logo" width="120" height="40" />
+           
         </a>
         <button className="nd-burger" aria-label="Open menu" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>☰</button>
         <nav className={`nd-nav${navOpen ? " open" : ""}`}>
@@ -217,8 +217,8 @@ export function NewFooter({ hidePopup = false }) {
           </div>
           <div className="nd-foot-grid">
             <div className="nd-foot-brand">
-              <h3>Eldeco Property Guide</h3>
-              <div className="cp">Authorized Channel Partner</div>
+              <h3>  ELDECO</h3>
+              <div className="cp"> </div>
               <div className="gold-rule"></div>
               <p>Explore Eldeco residential projects across Noida, Greater Noida and Yamuna Expressway.</p>
               <p><strong>Call / WhatsApp: <a href={`tel:+91${PHONE}`}>+91 87997 56026</a></strong></p>
@@ -265,13 +265,11 @@ export function NewFooter({ hidePopup = false }) {
             </div>
           </div>
           <p className="nd-disclaimer">
-            <strong>Disclaimer:</strong> eldecogrp.com is operated by an authorized channel partner and is not the official Eldeco Group website. Project details, prices, availability and images are for reference and should be independently verified before purchase.
+            <strong>Disclaimer:</strong> eldecogrp.com is operated by an   and is not the official Eldeco Group website. Project details, prices, availability and images are for reference and should be independently verified before purchase.
           </p>
           <div className="nd-legal">
             <span>© 2026 eldecogrp.com</span>
-            <span className="ext">
-              <a href="https://www.eldecogroup.com/" target="_blank" rel="noopener">Official Developer Website ↗</a>
-              <span>|</span>
+            |<span>
               <a href="https://www.up-rera.in/" target="_blank" rel="noopener">Verify UP RERA ↗</a>
             </span>
           </div>
